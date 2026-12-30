@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geometric Tensor Economics · YonedaAI</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f6f1;color:#192d2c;font:15px/1.5 system-ui,sans-serif}
+main{max-width:1130px;margin:auto;padding:36px 24px}
+header,nav{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header{font-size:14px;border-bottom:1px solid #c7cfc9;padding-bottom:18px}
+strong{letter-spacing:-.03em;font-size:18px}
+h1{font-size:clamp(26px,4vw,38px);font-weight:550;letter-spacing:-.045em;margin:28px 0 18px}
+nav{justify-content:flex-start;gap:8px;margin-bottom:12px}
+#outputs{display:flex;gap:5px 14px;flex-wrap:wrap;align-items:baseline;margin:0 0 17px;color:#526561;font-size:13px}
+#outputs button{border:0;background:none;color:#11645b;padding:3px 0;line-height:1.6;border-radius:0;font-size:13px}
+#outputs button:hover,#outputs button[aria-pressed=true]{text-decoration:underline;text-underline-offset:4px}
+#outputs button[aria-pressed=true]{font-weight:650}
+#outputs[hidden]{display:none}
+#outputs span{color:#526561}
+#outputs button:focus-visible,nav button:focus-visible,a:focus-visible{outline:2px solid #13675e;outline-offset:3px}
+button{font:inherit;font-size:14px;background:transparent;color:#385453;border:1px solid #c3ceca;border-radius:24px;padding:6px 14px;cursor:pointer}
+button[aria-pressed=true]{background:#193c39;border-color:#193c39;color:white}
+button:hover{border-color:#193c39}
+table{border-collapse:collapse;width:100%;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 0 0 1px #dde1db}
+td,th{padding:12px 16px;text-align:left;border-bottom:1px solid #e6e9e5}
+th{font-size:12px;letter-spacing:.05em;color:#526561;background:#edf0eb;font-weight:550}
+td:first-child{font-weight:550;overflow-wrap:anywhere}td:last-child{white-space:nowrap} @media(min-width:800px){th:first-child{width:54%}}
+td:last-child,th:last-child{text-align:right;font-variant-numeric:tabular-nums}
+td:nth-child(2),small{font-size:13px;color:#556966}
+small{display:block;font-weight:400}
+a{display:inline-block;color:#11645b;font-size:13px;font-weight:500;margin:3px 12px 0 0;text-underline-offset:3px;overflow-wrap:anywhere}
+.result{max-width:51ch;margin:4px 0 0;color:#364847}
+tr:last-child td{border:none}
+.Running,#live{color:#00735b}
+.Failed,#live.off{color:#ad3a25}
+.Blocked,.Retrying,.Unknown{color:#885912}
+.Superseded,.Completed{color:#526561}
+td:nth-child(3)::before,#live::before{content:"";display:inline-block;background:currentColor;border-radius:50%;width:7px;height:7px;margin-right:8px;vertical-align:2px}
+#live{font-size:13px;font-variant-numeric:tabular-nums}
+#empty{color:#526561}
+@media(max-width:600px){
+main{padding:20px 12px}td,th{padding:11px 8px}td{font-size:13px}button{font-size:13px;padding:5px 10px}
+td:nth-child(2),th:nth-child(2){display:none}
+small{font-size:11px}header{gap:6px}td:nth-child(3){white-space:nowrap}.mobile{display:block!important}
+}
+.mobile{display:none}
+</style>
+<main>
+<header><strong>YonedaAI</strong><span><a href="http://127.0.0.1:8767/" target="_blank" rel="noopener">View experiments</a><span id="live" role="status">Connecting</span></span></header>
+<h1>Geometric Tensor Economics</h1>
+<nav aria-label="Filter jobs"></nav>
+<div id="outputs" role="group" aria-label="Filter completed outputs" hidden><span>Completed work</span></div>
+<table>
+<thead><tr><th>Job</th><th>Model / tool</th><th>Status</th><th>Elapsed</th></tr></thead>
+<tbody></tbody>
+</table>
+<p id="empty" hidden>No jobs in this view.</p>
+</main>
+<script>
+const live = document.querySelector('#live')
+const tbody = document.querySelector('tbody')
+const buttons = new Map()
+const outputs = document.querySelector('#outputs')
+const kinds = new Map()
+let jobs = [], filter = 'All', kindFilter = ''
+for (const kind of ['Design review','Code review','Science review','Lean proof','Paper section','Research note','Other']) {
+  const button = document.createElement('button')
+  button.onclick = () => {filter = 'Completed'; kindFilter = kindFilter===kind ? '' : kind; render()}
+  kinds.set(kind,button)
+  outputs.append(button)
+}
+for (const state of ['All','Running','Retrying','Completed','Blocked','Failed','Superseded','Unknown']) {
+  const button = document.createElement('button')
+  button.onclick = () => {filter = state; kindFilter = ""; render()}
+  document.querySelector('nav').append(button)
+  buttons.set(state,button)
+}
+function elapsed(seconds) {
+  const parts = [Math.floor(seconds/60)%60, seconds%60].map(x=>String(x).padStart(2,'0'))
+  if(seconds>=3600) parts.unshift(Math.floor(seconds/3600))
+  return parts.join(':')
+}
+function render() {
+  for (const [state,button] of buttons) {
+    const count = jobs.filter(j=>state==='All'||j.state===state).length
+    button.hidden = ['Retrying','Blocked','Superseded','Unknown'].includes(state) && !count && state!==filter
+    button.textContent = state+'  '+count
+    button.setAttribute('aria-pressed',String(state===filter))
+  }
+  const finished = jobs.filter(j=>j.state==='Completed')
+  outputs.hidden = !finished.length
+  for (const [kind,button] of kinds) {
+    const count = finished.filter(j=>(j.kind||'Other')===kind).length
+    button.hidden = !count && kind!==kindFilter
+    button.textContent = count+' '+kind.toLowerCase()+(count===1||kind==='Other' ? '' : kind==='Research branch' ? 'es' : 's')
+    button.setAttribute('aria-pressed', String(kind===kindFilter))
+  }
+  tbody.replaceChildren()
+  for (const job of jobs) {
+    if(filter!=='All' && job.state!==filter) continue
+    if(kindFilter && job.kind!==kindFilter) continue
+    const row = tbody.insertRow()
+    const label = row.insertCell()
+    const titles = {root:'GTE research coordination',foundations:'Lean proofs of equilibrium and transport bounds',feeds:'Market data and publication times',economic_theory:'Shared information and dealer response',simulation:'Walk-forward validation and paper trading',analytics:'Empirical research dashboard',rotation:'Log odds under target rotation',monitor:'Live agent monitor'}
+    const title = document.createElement('div')
+    title.textContent = Object.hasOwn(titles,job.label) ? titles[job.label] : job.label.replaceAll('_',' ')
+    label.append(title)
+    const model = row.insertCell()
+    model.textContent = job.model
+    const mini = document.createElement('small')
+    mini.textContent = job.model
+    mini.className = 'mobile'
+    label.append(mini)
+    if(job.summary){
+      const result = document.createElement('small')
+      result.className = 'result'
+      result.textContent = job.summary
+      label.append(result)
+    }
+    job.links?.forEach((name,index)=>{
+      const link = document.createElement('a')
+      link.href = '/results/'+job.id+'/'+index
+      link.textContent = name
+      link.target = '_blank'
+      link.rel = 'noopener'
+      label.append(link)
+    })
+    const extra = document.createElement('small')
+    extra.textContent = [job.effort, job.pid ? 'PID '+job.pid : ''].filter(Boolean).join(' · ')
+    model.append(extra)
+    const status = row.insertCell()
+    status.textContent = job.state
+    status.className = job.state
+    const note = document.createElement('small')
+    note.textContent = [job.detail].filter(Boolean).join(' · ')
+    status.append(note)
+    if (job.previous) {
+      const prior = document.createElement('small')
+      prior.textContent = job.previous
+      label.append(prior)
+    }
+    row.insertCell().textContent = elapsed(job.elapsed)
+  }
+  document.querySelector('#empty').hidden = Boolean(tbody.rows.length)
+}
+async function refresh() {
+  try {
+    const response = await fetch('/api/jobs',{cache:'no-store',signal:AbortSignal.timeout(5000)})
+    if (!response.ok) throw Error()
+    jobs = (await response.json()).sort((a,b)=>Number(b.state==='Running')-Number(a.state==='Running'))
+    render()
+    live.textContent = 'Live · '+new Date().toLocaleTimeString()
+    live.className = ''
+  } catch {
+    live.textContent = 'Offline · retrying'
+    live.className = 'off'
+  } finally {
+    setTimeout(refresh,3000)
+  }
+}
+refresh()
+</script>
+</html>

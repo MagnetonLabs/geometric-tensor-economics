@@ -1,0 +1,270 @@
+\section{Empirical results}
+
+\subsection{Forecast errors}
+
+Of 334 test hours, 274 support forecasts. The missing Coinbase
+observation removes 60 decisions, including all subsequent hours
+whose windows still contain it. We use the same 274 observations
+for every loss comparison. The zero forecast yields the lowest sample
+mean squared error among the eleven original specifications in
+Table~\ref{tab:models}. The direct price adjustment comes within
+$0.32$ squared basis points of that forecast. The fitted shared model
+has a considerably larger error despite a higher frequency of correct
+signs. Large errors matter more to squared loss than a small edge in
+the number of correct calls. Relative to zero, all four ridge models have
+negative out-of-sample $R^2=1-\mathrm{MSE}/\mathrm{MSE}_0$, ranging
+from about $-7.0\%$ to $-9.6\%$. Moving from plain to pair increases
+loss by 104.53 squared basis points. The selected penalty may be too
+small for this sample, but the comparison does not isolate its effect.
+
+\begin{table}[tb]
+\centering
+\caption{Hourly forecasts and paper execution. Loss is mean squared error in
+squared basis points. Hit rates exclude tied signs. Gross and net profit,
+cost and peak-to-trough drawdown are percentages of starting capital.
+Turnover is in multiples of starting capital. The direct pair rule
+was added as a diagnostic after the original comparison.}
+\label{tab:models}
+\small
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Model & Loss & Hit (\%) & Gross & Cost & Net & Turnover & Drawdown\\
+\midrule
+Shared &4517.51&54.38&8.75&5.47&3.28&54.67&4.35\\
+Pair &4517.73&52.92&8.60&5.46&3.14&54.60&4.36\\
+Plain &4413.20&50.00&6.43&6.32&0.11&63.21&5.02\\
+Full &4516.69&54.01&8.74&5.47&3.27&54.69&4.36\\
+Direct pricing &4123.01&44.53&$-0.001$&0.73&$-0.74$&7.34&0.79\\
+Direct pair &4123.05&44.53&$-0.006$&0.70&$-0.71$&6.99&0.76\\
+Market factor &4149.59&49.64&$-1.30$&1.99&$-3.29$&19.90&4.33\\
+Momentum &8254.11&47.45&1.22&13.26&$-12.04$&132.63&14.20\\
+Reversal &8379.63&52.55&$-1.22$&13.26&$-14.48$&132.63&15.36\\
+Raw spread &4124.02&44.53&$-0.003$&1.52&$-1.53$&15.25&1.63\\
+Forest &4170.56&54.01&8.41&9.01&$-0.61$&90.14&5.36\\
+Zero &4122.69&---&0&0&0&0&0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The primary shared-minus-pair loss difference is $-0.225$ squared
+basis points. The 24-hour interval is $[-5.108,4.646]$. Using twelve
+hours gives $[-4.719,4.079]$ and using 48 gives $[-5.213,4.391]$.
+All three include zero. The uncompressed shared score also produces a
+slightly smaller loss than the compressed version. The discarded
+singular value has sample mean $0.00650$, so the comparison does
+change the representation.
+
+\begin{table}[tb]
+\centering
+\caption{Chronological differences in mean squared error. Negative values
+favor adding the shared signal. Each row begins at midnight UTC. The
+last fold ends two hours early because the label requires two later closes.}
+\label{tab:folds}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+First decision & Scheduled & Eligible & Difference (bp$^2$)\\
+\midrule
+15 December &48&48&$-11.520$\\
+17 December &48&48&2.444\\
+19 December &48&17&4.195\\
+21 December &48&19&$-9.091$\\
+23 December &48&48&6.576\\
+25 December &48&48&3.225\\
+27 December &46&46&0.110\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The small average conceals reversals. The shared feature reduces loss
+in two folds and raises it in five (Table~\ref{tab:folds}). The
+largest improvement comes from the first 48 decisions. Pooling
+observations gives two partially observed folds less weight than the
+complete folds. The calendar in Figure~\ref{fig:path} preserves
+the interruption so that a change in the cumulative series cannot be
+mistaken for a new observation during the gap.
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\linewidth]{figures/pilot.pdf}
+\caption{Copy cost, cumulative shared-minus-pair squared loss and net
+profit over test decisions. Shading marks the missing window. Loss
+differences accrue only on jointly eligible hours. Positions go flat
+on invalid decisions. The shared and pair profit curves nearly coincide.}
+\label{fig:path}
+\end{figure}
+
+\subsection{Distortion of the venue triangle}
+
+The pilot's compression substantially changes the shape of the
+triangle. To quantify the change, center the three coordinates and
+divide the second singular value by the first. Compute this ratio
+separately before and after the uncentered compression. A collinear
+configuration with distinct points gives zero. We omit four windows
+where the largest centered singular value is at most $10^{-10}$.
+Over the other 270 decisions the median ratio falls from $0.2724$
+to $0.0035$. A small absolute reconstruction error can thus eliminate
+most of the variation in a direction that matters to copying cost.
+
+In a post-hoc check we recompute all three distance controls and both
+scores from the original Hellinger coordinates, refitting the pair and
+shared models. This is the geometrically faithful comparison. It differs
+from the original full variant, which changes only one feature. The
+mean copy cost increases from $0.00984$ to $0.01187$. Shared and pair
+losses are 4520.05 and 4520.43 squared basis points. The difference is
+$-0.376$ with a descriptive daily-block interval of $[-4.591,3.780]$.
+At ten basis points their respective net profits are 3.20 and 3.12
+percent. Restoring the triangle changes neither the sign of the small
+difference nor the uncertainty about its interpretation.
+
+The compressed graph's directional transport sum $\mathcal H$ has
+mean $0.00108$ distance-bits and median zero. When the venue directions
+coincide throughout a window, conditioning on the recipient's previous
+direction already reveals the sender's previous direction. All six
+conditional information estimates then vanish even if the venues have
+different magnitudes of price changes. A zero load need not mean that
+communication was free.
+
+\subsection{The adjustment magnitude}
+
+The mean marginal copy cost is $0.00984$. The mean absolute difference
+between the two direct adjustments is $0.0209$ basis points, while the
+correlation between $q_c$ and the raw gap is $0.9990$. At the mean cost, $\lambda c$ is approximately $0.079$.
+Near zero, $\alpha(s)=1/2-\lambda s/4+O((\lambda s)^3)$, so to first
+order $q_c-q_b=\lambda d_{01}G/8=d_{01}G$ at the chosen sensitivity.
+The adjustment difference is small relative to the root mean squared
+target return of 64.2 basis points. The direct forecasts from the shared rule and the raw gap have identical signs,
+as the positive response share requires. For the shared score, the
+correlations with simple returns over one, four and twelve hours after
+the execution delay are $0.0067$, $-0.0024$ and $-0.1290$, on 274,
+271 and 263 observations. The longer horizons overlap and lose the
+last few labels. There is no evidence here of a positive signal that
+decays smoothly with time.
+
+The small change in the score poses a problem for interpretation.
+A standardized ridge predictor already in the model can affect the fit
+a second time even if its duplicate adds no information. To see this,
+let $\gamma$ be the combined coefficient of two identical columns.
+Holding the fitted values fixed, the smallest penalty contribution is
+\[
+ \min_{\beta_1+\beta_2=\gamma}(\beta_1^2+\beta_2^2)=\gamma^2/2.
+\]
+The equality follows by setting both coefficients to $\gamma/2$.
+Duplicating a column therefore halves its effective penalty at the
+same nominal regularization parameter.
+
+After inspecting the primary result we repeated the shared fit twice,
+substituting an exact copy of $q_b$ and then an exact copy of $G$ for
+the added feature. Their signed loss differences relative to the pair
+model were $-1.131$ and $-0.971$ squared basis points. Both reductions
+exceed the one from $q_c$. This post-hoc comparison gives a concrete
+alternative explanation for a small gain from adding a nearly redundant
+column. It cannot determine how much of the original change came from
+the altered penalty.
+
+\subsection{A check on the economic response}
+
+The conditional prediction in Section~\ref{sec:identification} implies
+a moment restriction after multiplying by the gap. Write
+$Y_t^\ell=\log(1+Y_t)$. If the adjustment carries over to the delayed
+return with zero conditional mean residual, then
+\[
+ \frac{\mathbb E[G_tY_t^\ell]}{\mathbb E[G_t^2]}
+ =
+ \frac{\mathbb E[G_t^2\alpha(c_t)]}{\mathbb E[G_t^2]}.
+\]
+On the eligible hours the sample left side is $0.0106$ and the right
+side is $0.4810$. The direct shared-minus-pair squared loss difference
+in log units scaled by $10^8$ is $-0.0400$. A small relative loss
+difference can coexist with poor calibration of the level of both
+responses. A pooled slope below the midpoint in the conditional loss criterion
+does not determine the sign of the aggregate loss difference.
+That criterion applies at fixed distances and gap. In the average
+of the loss identity the slope discrepancy is weighted by
+$G_t^2(\alpha(c_t)-\alpha(b_t))$, which varies across hours even
+after fixing the gap size. The pooled slope uses only $G_t^2$.
+Noise and covariance with the varying response difference can dominate
+a loss gap this small. Both direct rules lose to the zero forecast.
+The discrepancy is descriptive. With small gaps, the
+denominator is small and the sample slope can be noisy. The post-hoc
+moment check leaves open faster adjustment within the delay, an
+incorrect placement and a failure of the common-message assumption.
+
+\subsection{Trading costs and risk}
+
+At ten basis points the shared fit earns 3.284 percent of starting
+capital, compared with 3.137 percent for the pair fit. Their difference
+is 0.147 percentage points over the entire test. The shared fit turns
+over 54.67 times starting capital, so one extra basis point per dollar
+traded costs about 0.547 percentage points. The direct rule has a gross
+loss of about 0.0013 percent before fees. Its smaller turnover relative
+to the raw gap mechanically reduces its simulated losses.
+
+\begin{table}[tb]
+\centering
+\caption{Net profit in percent of starting capital for fixed positions at
+different one-way charges. The last two columns annualize daily ratios
+at ten basis points.}
+\label{tab:costs}
+\small
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Model & 0 bp & 5 bp & 10 bp & 25 bp & 50 bp & Sharpe & Sortino\\
+\midrule
+Shared &8.75&6.02&3.28&$-4.92$&$-18.59$&3.01&6.36\\
+Pair &8.60&5.87&3.14&$-5.05$&$-18.70$&2.89&6.01\\
+Plain &6.43&3.27&0.11&$-9.37$&$-25.18$&0.09&0.17\\
+Direct pricing &$-0.001$&$-0.37$&$-0.74$&$-1.84$&$-3.67$&$-12.66$&$-11.40$\\
+Forest &8.41&3.90&$-0.61$&$-14.13$&$-36.66$&$-0.58$&$-1.15$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We attribute each holding to the UTC date of bar $t+2$, including
+the partial first day, and sum its profit in initial capital units.
+Sharpe is the daily mean divided by the sample standard deviation.
+Sortino replaces that denominator by the root mean square of the
+negative parts of all daily observations. Both ratios use a factor
+of $\sqrt{365}$. There are only fourteen daily values, including the
+interruption. On 20 and 21 December the strategy holds no position
+throughout either UTC day. Both zeros enter the daily statistics.
+The ratios in Table~\ref{tab:costs} describe this path
+and give no reliable annual performance estimate.
+
+\section{Limitations and future tests}
+
+Three distinct hypotheses remain open. The first is that repeated news
+can be identified and assigned a common tensor label. A useful test
+would use sequenced releases with a stable identifier and separate
+receipt timestamps. The same price on two exchanges is insufficient
+evidence of a shared message. The second is that the proposed coordinates
+measure economic frictions. One could compare a lagged placement with
+a placement based on measured latency and repeat the comparison with
+prices excluded from the features. The third is that the implied
+adjustment remains available after execution costs. That question calls
+for contemporaneous depth, venue-specific fees, borrow availability
+and a rule for partial fills.
+
+A discriminating test of Theorem~\ref{thm:rotation} would use more
+than three venues. Fix two of them, change the third holder and estimate
+both response slopes without imposing the logit form. For an admissible
+pair of slopes, transform them to log odds and compare their sum across
+choices of the third holder. Estimate the coordinates on a separate
+time interval. A change in the sum at fixed pair distance would
+contradict the restricted model. A response share persistently above
+one half would challenge the equal baseline allocation even if the
+geometric pricing rule were retained.
+
+The current evidence is a single exploratory time series. Selecting
+venues that remain active creates survivorship risk. Fixing the panel
+prevents switching to winners during evaluation but cannot repair that
+selection. A broader study should retain point-in-time listings,
+suspensions and exits. A further holdout should fix the feature penalty
+and duplication controls before observing outcomes and should compare
+the shared model with flexible functions of all three distances.
+A replacement of $q_b$ by $q_c$ at fixed predictor count would
+separate a change of rule from the addition of another column. Receipt
+times and executable quotes would also allow tests at delays shorter
+than one hour, where adjustment may already be complete by our first
+eligible trade.
+The present results establish neither a unique economic origin for
+the signal nor profitable alpha attributable to tensor pricing.

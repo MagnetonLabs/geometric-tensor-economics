@@ -1,0 +1,477 @@
+\section{Dispersed information and prices}
+\label{sec:dispersed}
+
+A dealer observes the same news on two feeds. Buying access to the second
+feed may have been expensive. Once both feeds carry the news, the dealer
+faces a different question. How much does it cost to incorporate that
+message at a third venue? We separate the cost of extending the reach of
+a message from the precision of the information it conveys. A second
+report can make the message easier to obtain even if it adds no evidence
+about the underlying event.
+
+The Austrian account of dispersed knowledge gives the economic reason to
+study this distinction. In Hayek's tin example, users can economize on a
+scarce input by responding to its price while remaining ignorant of the
+origin of the shortage \cite{Hayek1945}. The observable adjustment can
+therefore travel further than the explanation. The Chicago efficient
+markets tradition asks which information prices already reflect
+\cite{Fama1970}. Applied to fragmented markets, that question requires a
+clock and an information set. Two exchanges can record an event in a
+different order from the one in which a dealer receives their reports.
+A test that gives the dealer a report before receipt changes the economic
+question.
+
+Costly information acquisition can sustain a gap between informed and
+uninformed traders. In the noisy rational expectations model of Grossman
+and Stiglitz, noise limits what outsiders infer from prices and preserves
+an incentive to pay for information \cite{GrossmanStiglitz1980}. Here the
+number of informed traders and the content of their signals are given.
+The choice concerns the intensity with which a dealer uses an outside
+reference. The resulting equilibrium clears a local market conditional
+on those references. It leaves the entry decision of the informed trader
+open.
+
+The distinction matters for price discovery. Kyle's market makers infer
+value from aggregate order flow in a market with strategic informed
+trading \cite{Kyle1985}. A venue that updates its quotes rapidly can
+therefore lead another venue even when both have the same communication
+technology. Albers and coauthors document lead and lag relations across
+Bitcoin markets using short histories of trades and order books. They
+also find that fees matter for leadership and for the profitability of
+trading on their forecasts \cite{Albers2021}. Hasbrouck measures each market's contribution to a common efficient
+price innovation \cite{Hasbrouck1995}. Our dependent variable is the
+delayed return of one venue, so the fitted coefficients are not
+information shares. Makarov and Schoar document persistent differences
+in cryptocurrency prices across markets \cite{Makarov2020}. A common
+numeraire need not eliminate barriers to moving capital.
+A useful empirical comparison
+must allow for ordinary lead and lag effects. Predicting a delayed quote
+and earning a return after trading costs are separate tests.
+
+\section{The cost of a shared label}
+\label{sec:shared-label}
+
+\subsection{Spectral prices}
+
+Let \(z_0,z_1,z_2\) be points in a real Hilbert space \(K\), with
+\(d_{ij}=\|z_i-z_j\|\). A site represents a location in a specified
+feature space. Its coordinates need not be geographical. We use \(x_i\)
+for a log price, reserving \(z_i\) for the placement. Changing the
+placement while holding prices fixed is a meaningful experiment only
+when the measurement rule permits such variation.
+
+In Strassen's asymptotic spectrum, a spectral point \(F\) assigns a
+nonnegative real number to a tensor, sends zero and the unit to zero and
+one, adds under direct sums, multiplies under tensor products and cannot
+increase under local linear maps \cite{Strassen1988}. A positive multiple
+of \(\log_2 F\) therefore assigns additive resource costs to tensor
+products. A direct sum represents a different operation. Its cost is
+the logarithm of a sum on the original scale.
+
+Index the tensor modes by a nonempty finite set \(L\), with placement
+\(i\mapsto z_i\) and image \(S\subset K\). Several modes may occupy
+one point. The diagonal tensor
+\(\Delta_L(q)=\sum_{\ell=1}^q\bigotimes_{i\in L}e_\ell\) carries a single
+label with \(q\) possible values. The basis index is the same at every
+site. Over any field, Theorem~1.1 of \cite{OpenAI2026} supplies compatible
+prices \(H\) for placements in \(K\). On each finite set \(S\) of positive
+diameter the price is \(W(S)\log_2 F_S\) for a spectral point \(F_S\).
+Enlarging the set of sites leaves the price of a placed tensor unchanged.
+In particular,
+\[
+ H(\Delta_L(q))=W(S)\log_2 q,\qquad
+ W(S)=\sqrt{2\pi}\,\mathbb E\max_{s\in S}\langle g,s\rangle ,
+\]
+where \(g\) is standard Gaussian in the finite-dimensional span of \(S\).
+The width here is normalized to equal the first intrinsic volume of the
+convex hull, independent of ambient dimension. Modes at the same
+point are grouped. A wire between two such modes has zero cost even
+when a third mode lies elsewhere. The normalized width gives a segment its length
+and a singleton width zero. We use its diagonal formula. After the wire and diagonal formulas we use only Euclidean geometry.
+The following calculations can equally start from the displayed width
+as a definition. The economic interpretation of \(H\) requires additional assumptions.
+
+\begin{lemma}[Triangle cost]\label{lem:width}
+Write \(P=d_{01}+d_{02}+d_{12}\). A common bit on the three sites
+costs \(P/2\). A tensor product of three independent binary wires, one
+on each edge, costs \(P\).
+\end{lemma}
+\begin{proof}
+Set \(Y_i=\langle g,z_i\rangle\). For three real numbers the sum of
+their absolute pairwise differences equals twice their range, as one
+sees by sorting them. Symmetry gives
+\(\mathbb E\min_i Y_i=-\mathbb E\max_i Y_i\), so
+\[
+ 4\mathbb E\max_i Y_i
+   =\sum_{i<j}\mathbb E|Y_i-Y_j|
+   =\sqrt{2/\pi}\sum_{i<j}d_{ij}.
+\]
+The last equality uses the absolute first moment of a centered normal
+with standard deviation \(d_{ij}\), including the zero case.
+Multiplication by \(\sqrt{2\pi}/4\) gives the width. Compatibility lets
+us evaluate each wire in the same ambient set. Their prices add by
+multiplicativity of the spectral point. If all sites coincide both
+costs vanish.
+\end{proof}
+
+\subsection{Incremental cost}
+
+Suppose sites 0 and 1 already carry a common binary label. Extending
+that label to site 2 increases its spectral price by
+\begin{equation}
+ c=\tfrac12 P-d_{01}
+   =\frac{d_{02}+d_{12}-d_{01}}{2},
+ \qquad b=\frac{d_{02}+d_{12}}{2}.
+ \label{eq:copy-cost}
+\end{equation}
+The comparison \(b\) is the average cost per bit of two independent
+wires to the target. Sending both bits costs \(2b\). Equivalently, \(b\)
+is the expected cost of selecting one source uniformly and sending its
+bit. Comparing \(c\) with \(b\) holds the unit of account at one bit.
+The difference \(b-c=d_{01}/2\) depends on the cost already incurred
+at the sources.
+
+Equality in \eqref{eq:copy-cost} concerns the change in price of the
+diagonal tensor itself. For a general tensor containing the label,
+Proposition~5.2 of \cite{OpenAI2026} gives an upper bound on the increment
+under its copying hypotheses. Neither statement supplies a physical
+routing algorithm. Two numerically similar quotes need not contain
+copies of a common label. Conversely, venues can attach different
+prices to the same news. The assumption that a particular pair of
+reports warrants the shared cost belongs to the economic model.
+
+In metric geometry \(c\) is the Gromov product of \(z_0,z_1\) based at
+\(z_2\) \cite{Bridson1999}. The triangle and reverse triangle
+inequalities give
+\[
+ 0\le c\le \min(d_{02},d_{12})\le b.
+\]
+In Hilbert space \(c=0\) exactly when the target lies on the closed
+segment joining the sources. When the sources coincide, \(c=b\).
+For fixed positive distances to the target, moving the sources farther
+apart reduces \(c\). The total cost \(P/2\) increases in the same
+experiment. Confusing the total with the increment reverses the
+comparative static.
+
+\subsection{Additional holders of the message}
+
+For a finite nonempty set \(S\) of existing holders and a prospective
+target \(z\), define \(c(S,z)=W(S\cup\{z\})-W(S)\). The benefit of
+another holder depends on which directions that holder covers. Write
+\([u]_+=\max\{u,0\}\) and \(M_S(g)=\max_{s\in S}\langle g,s\rangle\).
+
+\begin{proposition}[Marginal copying cost]\label{prop:holders}
+If \(S\subseteq T\) are finite and nonempty, then
+\[
+ 0\le c(T,z)\le c(S,z)\le\min_{s\in S}\|z-s\|.
+\]
+Moreover, \(c(S,z)=0\) exactly when \(z\) belongs to the convex hull
+of \(S\). For a new holder \(u\), the saving \(c(S,z)-c(S\cup\{u\},z)\)
+equals
+\[
+ \sqrt{2\pi}\,\mathbb E\min\big\{
+ [\langle g,z\rangle-M_S(g)]_+,\,
+ [\langle g,u\rangle-M_S(g)]_+\big\}.
+\]
+\end{proposition}
+\begin{proof}
+Use a common Gaussian in the span of all the points. The width
+difference is \(\sqrt{2\pi}\,\mathbb E\big([\langle g,z\rangle-M_S(g)]_+\big)\).
+As \(S\) grows, \(M_S\) weakly increases. Taking a singleton subset
+gives the upper bound. Every convex combination of points in \(S\)
+has projection at most \(M_S(g)\). Conversely, for \(z\) outside
+the compact convex hull, the vector from its nearest point in the
+hull to \(z\) strictly separates \(z\) from the hull. The inequality
+persists on an open ball of directions of positive Gaussian measure.
+For the saving, adding \(u\) raises the old maximum by
+\([\langle g,u\rangle-M_S(g)]_+\). Subtract the resulting positive
+part from the original one.
+\end{proof}
+
+An extra holder inside the old hull leaves every copying cost unchanged.
+An outside holder saves resources for a given target precisely when
+some direction puts both beyond every existing holder. This condition
+concerns a single label replicated across venues. A new independent
+report changes the resource being priced.
+
+\subsection{Statistical coordinates}
+
+A placement can encode distributions. For example, let \(r_i\) be a
+strictly positive probability vector over the same finite event
+alphabet at each venue. Place \(z_i=2\sqrt{r_i}\) in Euclidean space,
+taking roots componentwise. Along a perturbation \(h\) with
+\(\sum_a h_a=0\), the squared norm of the derivative is
+\(\sum_a h_a^2/r_{ia}\), the Fisher metric on the simplex
+\cite{Amari2021}. The distances used in \eqref{eq:copy-cost} are chords.
+An intrinsic length along the sphere would give a different construction.
+This example exhibits one connection to information geometry. The
+spectral theorem also permits ordinary feature vectors and supplies no
+criterion for choosing among them. All coordinates in a forecasting
+application must be obtainable at the decision time.
+
+\section{Dealer response and local equilibrium}
+\label{sec:dealer}
+
+\subsection{Allocation of attention}
+
+Take \(x_0,x_1,x_2\) in a common numeraire and write
+\(m=(x_0+x_1)/2\) and \(G=m-x_2\). Equal weights within the outside
+reference express a symmetry assumption. A dealer allocates a fraction
+\(a\) of processing capacity to this reference and the rest to the local
+quote. A unit of outside capacity costs \(\kappa s\) relative to local
+capacity, where \(s=c\) for the shared label and \(s=b\) for the
+comparison. Both \(\kappa\ge0\) and the scale \(\tau>0\) below are fixed.
+The desk first minimizes its processing cost, including a penalty for
+deviating from an equal allocation,
+\begin{equation}
+ J_s(a)=\kappa s a+
+ \tau\{a\log(2a)+(1-a)\log(2(1-a))\},\qquad 0\le a\le1.
+ \label{eq:capacity}
+\end{equation}
+Here \(\log\) is natural and \(0\log 0=0\). The penalty is relative
+entropy against a fixed reference allocation. An operational
+interpretation is a desk that pays to reassign a balanced pool of
+processors. The marginal reassignment penalty is proportional to the
+log ratio of the two staffing shares.
+
+This specification borrows the Gibbs variational form of statistical
+mechanics \cite{Jaynes1957}. Sims constrains the information capacity of
+a channel \cite{Sims2003}, and Mat\v{e}jka and McKay derive choice
+probabilities that depend on payoffs and prior beliefs
+\cite{MatejkaMcKay2015}. In \eqref{eq:capacity} the reference shares
+are exogenous. There is no payoff for acquiring information in this objective. Positive
+outside attention comes from the penalty for departing from the balanced
+reference. When \(\kappa s>0\), deleting that penalty would give zero
+outside attention. We impose the link from attention to demand slopes
+as an additional behavioral assumption.
+The desk commits to the allocation given costs before
+using the size of the quote gap. Allowing it to reprioritize reports
+after seeing \(G\) could make the share depend on the size of the news.
+
+\begin{proposition}[Local clearing]\label{prop:clearing}
+Let \(\lambda=\kappa/\tau\). Suppose local and outside demands in
+log-price coordinates are proportional to \(x_2-p\) and \(m-p\),
+respectively, with slopes in magnitude equal to the assigned capacity
+shares. At zero net supply the unique sequential allocation and clearing
+quote satisfy
+\begin{equation}
+ w(s)=e^{-\lambda s},\qquad
+ \alpha(s)=\frac{w(s)}{1+w(s)},\qquad
+ p^*(s)=x_2+\alpha(s)G .
+ \label{eq:quote}
+\end{equation}
+The dealer obtains the same quote by minimizing
+\((p-x_2)^2+w(s)(p-m)^2\) over \(p\in\mathbb R\).
+\end{proposition}
+\begin{proof}
+On the interior \(J_s'(a)=\kappa s+\tau\log(a/(1-a))\) and
+\(J_s''(a)=\tau/[a(1-a)]>0\). The derivative ranges from negative
+to positive infinity. Its unique zero is \(a=\alpha(s)\). Aggregate
+demand \((1-a)(x_2-p)+a(m-p)\) has slope \(-1\) and vanishes at the
+stated quote. Dividing the clearing equation by \(1-a\) gives the
+first-order condition for the quadratic, whose curvature is \(2(1+w)>0\).
+\end{proof}
+
+The weight \(w\) measures outside demand relative to local demand.
+The fraction of the gap closed is \(\alpha\), at most one half even
+when copying is free. This ceiling comes from the equal allocation at
+zero cost. A desk with a different baseline allocation would have
+different odds at zero and a different testable intercept. This
+equilibrium conditions on the reference prices and on local supply.
+A claim about Bayesian precision, inventory risk or social welfare
+would require further primitives.
+
+\subsection{Sensitivity and stability}
+
+\begin{proposition}[Adjustment bounds]\label{prop:adjustment}
+For fixed quotes and \(\lambda\ge0\),
+\[
+ 0\le\alpha(c)-\alpha(b)\le\lambda d_{01}/8,\qquad
+ |p^*(c)-p^*(b)|\le |G|\min\{1/2,\lambda d_{01}/8\}.
+\]
+The first difference is positive if \(\lambda d_{01}>0\). Holding
+\(d_{02},d_{12}\) fixed, the derivative of the shared quote along
+feasible changes of \(d_{01}\) in the interior is
+\(\lambda G\alpha(c)(1-\alpha(c))/2\).
+If each distance changes by at most \(\epsilon\) and each log price by
+at most \(\delta\), the change in the shared quote is at most
+\(\delta+3\lambda |G|\epsilon/8\), using the original gap.
+\end{proposition}
+\begin{proof}
+Differentiation gives \(\alpha'(s)=-\lambda\alpha(s)(1-\alpha(s))\),
+of magnitude at most \(\lambda/4\). Apply the mean value theorem over
+the interval of length \(b-c=d_{01}/2\) and use
+\(0<\alpha\le1/2\). The partial derivative follows from
+\(\partial c/\partial d_{01}=-1/2\). Perturbing the three distances
+first changes \(c\) by at most \(3\epsilon/2\). With the resulting
+weight fixed, the quote is a convex combination of the three prices,
+so changing those prices contributes at most \(\delta\).
+\end{proof}
+
+Greater source separation moves the quote toward \(m\) at fixed
+distances to the target. For a negative gap the quote falls. If the
+placement uses prices, an actual price shock also changes the gap and
+possibly all three distances. The derivative in the proposition holds
+the gap fixed and need not describe such a shock.
+
+\begin{proposition}[Repeated clearing]\label{prop:repeated}
+Suppose the new local quote becomes the next local reference,
+\(y_{t+1}=y_t+\alpha(s_t)(m_t-y_t)\). For fixed \(m_t=m\) and
+finite nonnegative costs,
+\[
+ y_n-m=(y_0-m)\prod_{t=0}^{n-1}(1-\alpha(s_t)).
+\]
+Convergence to \(m\) from every initial quote along a given cost path
+is equivalent to \(\sum_{t\ge0}\alpha(s_t)=\infty\).
+If \(s_t\le C<\infty\) and \(|m_{t+1}-m_t|\le D\), then with
+\(\rho=1-\alpha(C)<1\),
+\[
+ |y_n-m_n|\le \rho^n|y_0-m_0|+D(1-\rho^n)/(1-\rho).
+\]
+\end{proposition}
+\begin{proof}
+Subtract \(m\) and iterate the recursion. For \(0\le u\le1/2\),
+integrating \(1/(1-u)\) between zero and \(u\) gives
+\(u\le-\log(1-u)\le2u\). Thus the product vanishes exactly under
+the stated divergence condition. For a moving reference the absolute
+gap at \(t+1\) is at most \(\rho|y_t-m_t|+D\). Summing the geometric
+progression proves the bound.
+\end{proof}
+
+With fixed outside prices and paired paths satisfying \(c_t\le b_t\),
+the shared rule leaves a weakly smaller absolute gap at every iteration
+from a common initial quote. This comparison allows each new observation
+to trigger another round of clearing. Repeatedly processing a single
+unchanged message would require a separate justification for treating
+the same reference as fresh demand.
+
+\section{Identification across venues}
+\label{sec:identification}
+
+\subsection{A restriction under target rotation}
+
+The quote rule imposes a restriction across markets even if we leave
+the cost response unspecified. For a target \(i\) and sources \(j,k\),
+let
+\[
+ c_{i\mid jk}=\tfrac12(d_{ij}+d_{ik}-d_{jk}),\qquad
+ L_{i\mid jk}=\log\frac{1-A(c_{i\mid jk})}{A(c_{i\mid jk})},
+\]
+where \(A\) is a common function giving the fraction of the outside
+gap closed. These are the log odds of local relative to outside demand.
+Rotating the target changes which part of the total cost has already
+been paid.
+
+\begin{theorem}[Rotation and exponential weights]\label{thm:rotation}
+Let \(A:[0,\infty)\to(0,1/2]\) satisfy \(A(0)=1/2\). On the class
+of all triples of placements in a nonzero real Hilbert space, allowing
+coincident points, the following statements are equivalent.
+\begin{enumerate}
+\item For each fixed pair \(z_i,z_j\), the sum
+\(L_{i\mid jk}+L_{j\mid ik}\) is invariant to \(z_k\).
+\item For some \(\lambda\ge0\), \(A(s)=(1+e^{\lambda s})^{-1}\)
+for every \(s\ge0\).
+\end{enumerate}
+In either case the restriction is
+\begin{equation}
+ L_{i\mid jk}+L_{j\mid ik}=\lambda d_{ij}.
+ \label{eq:rotation}
+\end{equation}
+\end{theorem}
+\begin{proof}
+The costs satisfy \(c_{i\mid jk}+c_{j\mid ik}=d_{ij}\).
+The exponential specification therefore gives \eqref{eq:rotation}.
+Conversely write \(f(s)=\log((1-A(s))/A(s))\), so \(f(0)=0\)
+and \(f\ge0\). Choose a unit vector \(v\), put \(z_i=0\),
+\(z_j=(u+t)v\) and \(z_k=uv\) for arbitrary \(u,t\ge0\).
+The two costs are \(u,t\). Moving \(z_k\) to \(z_i\) changes them
+to \(0,u+t\). Invariance gives \(f(u)+f(t)=f(u+t)\).
+Nonnegativity then implies monotonicity. Additivity gives
+\(f(r)=rf(1)\) for nonnegative rational \(r\). Bounding each real
+argument by converging rational sequences yields the same equality
+on the half-line. Solve for \(A\) with \(\lambda=f(1)\).
+\end{proof}
+
+A test can hold two venues fixed and change the third. The independent
+proxy with exponential weights predicts the corresponding sum
+\(\lambda[d_{ij}+(d_{ik}+d_{jk})/2]\). Moving the third site off
+the segment increases this sum for \(\lambda>0\), while
+\eqref{eq:rotation} predicts no change. Variation confined to the
+segment cannot distinguish those two predictions by invariance alone.
+With three venues and a single placement one can instead compare the
+three ratios of the sums in \eqref{eq:rotation} to their positive edge
+lengths. All must agree. A common rescaling of the distances rescales
+the fitted \(\lambda\) inversely.
+
+\subsection{Observable implications}
+
+Using \eqref{eq:rotation} requires estimates of response shares
+independent of the proposed formula. Consider the additional hypothesis
+that the next log-price change \(Y\) at a specified horizon obeys
+\[
+ Y=\alpha(c)G+\eta,\qquad
+ \mathbb E[\eta\mid G,d_{01},d_{02},d_{12}]=0.
+\]
+For a fixed distance triple \(d\) and finite second moments, the
+conditional slope \(\mathbb E[GY\mid d]/\mathbb E[G^2\mid d]\)
+identifies the response wherever the denominator is positive. One can
+estimate these slopes for each target before imposing the common
+parameter. Slopes outside \((0,1/2]\) contradict the population model.
+Transforming individual noisy returns into log odds would generally
+be undefined. Estimates on finitely many triples can reject the
+restriction on their support but cannot establish the converse of
+Theorem~\ref{thm:rotation} on the full half-line.
+
+\begin{proposition}[Information lost by omitting an edge]\label{prop:edge}
+Under this conditional mean hypothesis and finite second moments, let
+\(R=(G,d_{02},d_{12})\). The reduction in minimum mean squared
+prediction error from adding \(d_{01}\) to \(R\) is
+\[
+ \mathbb E\!\left[G^2\operatorname{Var}(\alpha(c)\mid R)\right].
+\]
+For \(\lambda>0\) this excess is positive precisely when the
+conditional law of \(d_{01}\) given \(R\) is nondegenerate on a set
+of positive probability with \(G\ne0\).
+\end{proposition}
+\begin{proof}
+The conditional expectation minimizes expected squared error. The full forecast
+is \(G\alpha(c)\), and iterated expectation gives
+\(G\,\mathbb E[\alpha(c)\mid R]\) for the reduced one. The residual
+\(\eta\) is orthogonal to their difference. Squaring and averaging
+gives the displayed variance. Conditional on \(R\), the response is
+strictly increasing in \(d_{01}\) for \(\lambda>0\), so its variance
+vanishes exactly for a point mass.
+\end{proof}
+
+The proposition compares specified information sets. A forecaster
+given all pairwise distances can compute \(c\) exactly. Even a linear
+model of local log odds in those distances contains the shared rule
+with coefficients \((-\lambda/2,\lambda/2,\lambda/2)\) in the order
+\((01,02,12)\). If the underlying features already determine the
+missing distance, adding \(c\) cannot enlarge their information set.
+A gain against a flexible benchmark using those features would concern
+estimation or regularization. Evidence for the proposed economic
+mechanism would also require observing which reports carry the same
+message and ruling out competing explanations for the measured response.
+
+\subsection{Forecast loss under misspecification}
+
+There is a direct test of the shared rule against the independent
+proxy even if the conditional mean hypothesis fails. Fix a common
+\(\lambda\) before observing the outcome. Let \(q_c=G\alpha(c)\),
+\(q_b=G\alpha(b)\) and \(\mu=\mathbb E[Y\mid G,d_{01},d_{02},d_{12}]\).
+Subtracting the two squared errors and conditioning gives
+\[
+ \mathbb E[(Y-q_b)^2-(Y-q_c)^2\mid G,d_{01},d_{02},d_{12}]
+ =2(q_c-q_b)\left(\mu-\frac{q_c+q_b}{2}\right).
+\]
+Where \(q_c\ne q_b\), the shared rule improves conditional mean
+squared error exactly when
+\(\mu/G>(\alpha(c)+\alpha(b))/2\). This criterion applies to gaps of
+either sign. Under the shared conditional mean hypothesis the gain is
+\((q_c-q_b)^2\), bounded above by
+\(G^2\lambda^2 d_{01}^2/64\) by Proposition~\ref{prop:adjustment}.
+Thus small source distances leave little room to distinguish the rules
+on squared loss, even when their common directional prediction is
+accurate. Evaluating only the sign of the forecast cannot distinguish
+them at any finite cost.

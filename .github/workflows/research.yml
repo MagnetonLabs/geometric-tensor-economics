@@ -1,0 +1,51 @@
+name: Research checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+      - run: uv sync --locked
+      - run: uv run ruff check src tests experiments dashboard
+      - run: uv run python -m pytest -q
+      - name: Replay the original panel when available
+        if: ${{ hashFiles('data/pilot/bars.csv') != '' }}
+        run: |
+          mv benchmarks "$RUNNER_TEMP/reference"
+          uv run python experiments/pilot.py
+          uv run python experiments/diagnostic.py
+          uv run python experiments/placement.py
+          uv run python experiments/compare.py "$RUNNER_TEMP/reference"
+  proofs:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: lean
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - run: lake exe cache get
+      - run: lake build
+      - name: Check theorem dependencies
+        run: |
+          lake env lean Audit.lean > audit.txt
+          lake env lean RotationAudit.lean >> audit.txt
+          cat audit.txt
+          python3 check_axioms.py < audit.txt
+  paper:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y latexmk texlive-latex-extra texlive-fonts-recommended lmodern texlive-pictures
+      - run: |
+          cd paper
+          latexmk -g -pdf -interaction=nonstopmode -halt-on-error main.tex
+          if grep -E 'undefined references|undefined citations|Overfull' main.log; then exit 1; fi

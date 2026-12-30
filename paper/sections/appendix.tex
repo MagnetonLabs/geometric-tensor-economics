@@ -1,0 +1,103 @@
+\appendix
+\section{Reproducibility}
+
+\subsection{Market observations}
+
+The code, Lean project, experimental protocol and aggregate results
+are available at
+\url{https://github.com/MagnetonLabs/geometric-tensor-economics}.
+The public repository omits raw exchange responses, the normalized
+panel and observation-level outputs. Exact replay requires an
+independently obtained copy of the original panel at
+\path{data/pilot/bars.csv}. The published
+manifest records the start and end dates, exact requests, retrieval
+times and digests of the HTTP bodies and normalized panel. The public
+endpoints and parsed fields are given in Table~\ref{tab:data}.
+Timestamps are in seconds since the Unix epoch. Prices are US dollars
+per Bitcoin. The three source calendars are joined by exact hourly
+timestamp. The normalized file preserves the missing bar as empty cells.
+
+\begin{table}[ht]
+\centering
+\caption{Market observations used in the pilot. Array indices start at zero.}
+\label{tab:data}
+\small
+\begin{tabularx}{\linewidth}{@{}lXl@{}}
+\toprule
+Venue & Request path and market & Time, close, volume\\
+\midrule
+Coinbase & \path{/products/BTC-USD/candles} at 3600 seconds & $0,4,5$\\
+Bitstamp & \path{/api/v2/ohlc/btcusd/} at 3600 seconds & timestamp, close, volume\\
+Kraken & \path{/0/public/OHLC} for XBTUSD at 60 minutes & $0,4,6$\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+We retained the normalized snapshot because a rolling API may no longer
+return this window. The Kraken response can include the incomplete
+current candle. The panel restricts all responses to the fixed completed
+interval. A new download is a new observation of the archive. The
+experiment verifies the digest of the normalized snapshot before
+computing any features. That check protects the replay against accidental
+changes to the input file. It cannot certify exchange timestamps or
+independently authenticate an exchange response.
+
+\subsection{Numerical replay}
+
+The Python environment is pinned in \path{uv.lock}. From the repository
+root, with the original panel in place, the following commands
+reconstruct the primary comparison and the post-hoc checks.
+The parser replay test also requires the five original HTTP responses.
+\begin{verbatim}
+uv sync --locked
+uv run python -m pytest -q
+uv run python experiments/pilot.py
+uv run python experiments/diagnostic.py
+uv run python experiments/placement.py
+\end{verbatim}
+The first analysis writes the hourly forecasts, realized outcomes,
+geometric features, cumulative profit, fold differences, fee scenarios
+and summary statistics to \path{benchmarks/}. The second writes
+\path{benchmarks/posthoc.json}. The third writes the direct pair, triangle shape and exact distance
+checks to \path{benchmarks/placement.json}. The time index in the forecast file
+always refers to the decision bar, even though the profit is realized
+later. The plot uses the same convention. Floating point decompositions
+and tree ties can depend on numerical libraries.
+
+The general data interface stores both an observation time and a first
+availability time. Its historical release adapters handle accounting
+periods separately from filing dates and distinguish macroeconomic
+observations from their vintages. The pilot uses only exchange candles.
+No macroeconomic, corporate, equity, option or news observation enters
+the reported fits. The paper ledger maintains a signed marked position,
+cumulative gross profit and turnover. It provides no order submission
+path.
+
+\subsection{Formal statements}
+
+The Lean project pins Lean 4.35.0 and a Mathlib revision. The core file
+\path{lean/GTE.lean} defines finite edge costs and proves positivity
+in the weak sense, monotonicity, additivity and bounds under explicit
+hypotheses. The half-perimeter expression is a definition in this
+formalization. Its incremental bounds use triangle inequalities. The
+file also proves a finite weighted least squares identity, uniqueness
+of the clearing minimizer for positive total weight, interval and
+stability bounds for nonnegative weights, and convergence for a
+constant adjustment fraction toward a fixed reference.
+
+The file \path{lean/Rotation.lean} proves the rotated cost sum,
+linearity of nonnegative log odds on the half-line under the segment
+equation and the converse sum for a linear function. The reduction
+from Hilbert placements to that equation and the translation from
+log odds to response shares are given in the proof of
+Theorem~\ref{thm:rotation}. The general spectral existence theorem,
+statistical assumptions and empirical outcomes lie outside the formal
+statements. The following commands build both modules and print
+the axiom dependencies of the twenty selected results.
+\begin{verbatim}
+cd lean
+lake exe cache get
+lake build
+lake env lean Audit.lean
+lake env lean RotationAudit.lean
+\end{verbatim}

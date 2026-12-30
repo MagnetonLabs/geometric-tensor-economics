@@ -1,0 +1,279 @@
+\section{Economic information networks}
+
+\subsection{Edge budgets}
+
+Let $E$ be a finite set of directed channels. For each $e$ write
+$d_e\ge0$ for its distance and $I_e\ge0$ for a load in bits. The
+starting functional is
+\[
+ \mathcal H(E;d,I)=\sum_{e\in E}d_e I_e .
+\]
+When each edge carries an independent binary wire and the distances
+come from a Hilbert placement, the product law justifies the sum.
+A wire carrying a $q$-valued label contributes $d_e\log_2 q$.
+Fractional statistical loads require a modeling convention. Overlapping
+reports can count the same news several times in this sum.
+
+\begin{proposition}[Finite channel budget]
+For nonnegative distance and load vectors the functional is monotone
+in both arguments, additive over disjoint edge sets and additive over
+loads at fixed distances. If $0<a\le d_e\le b$ for all $e$ and
+$\mathcal H\le B$, then
+\[
+ a\sum_e I_e\le\mathcal H\le b\sum_e I_e,\qquad
+ \sum_e I_e\le B/a .
+\]
+\end{proposition}
+\begin{proof}
+For $d'\ge d$ and $I'\ge I$, write each change as
+$(d'_e-d_e)I'_e+d_e(I'_e-I_e)$. Both terms are nonnegative.
+Distributing products over sums proves load additivity. Partitioning
+the finite sum proves disjoint additivity. Multiply the distance bounds
+by each load, sum and divide the lower bound by $a$.
+\end{proof}
+
+The distance floor matters. At one site an arbitrary amount of local
+processing has zero distance cost. For copied labels the marginal cost
+can vanish between distinct sites by Proposition~\ref{prop:holders}.
+There is then no bound of this form on the total number of recipients.
+
+\subsection{Time-varying networks}
+
+Consider discrete dates and a report with holder set $S_0$. Deliveries
+grow the set by $S_{t+1}=S_t\cup\{u_t\}$. Freeze the placement during
+each delivery and denote its width function by $W_t$. For a binary
+report, summing the marginal prices gives the identity
+\begin{align*}
+ \sum_{t=0}^{n-1} \big[W_t(S_{t+1})-W_t(S_t)\big]
+ &= W_{n-1}(S_n)-W_0(S_0)\\
+ &\quad-\sum_{t=1}^{n-1}\big[W_t(S_t)-W_{t-1}(S_t)\big].
+\end{align*}
+The last sum is the change in price of the existing network caused
+by a change in coordinates. To see this, collect the terms involving
+each intermediate set. With fixed coordinates the delivery bill is
+independent of ordering. With time-varying coordinates, taking final
+width less initial width can misstate even the sign of the cost of new
+deliveries. A pair at distance two can move to distance one before
+adding a holder on the intervening segment. Delivery costs zero while
+total width falls by one.
+
+The identity suggests an event study. One would tag a report by a source
+identifier, record first receipt at each venue and evaluate widths just
+before receipt. A change in the distribution of returns can then be
+separated from enlargement of the holder set. Our hourly observations
+have no such identifier. They support a comparison of forecast functions,
+leaving this decomposition for data with matched reports.
+
+\section{The market forecasting experiment}
+
+\subsection{Observations and clocks}
+
+We use US dollar spot prices of Bitcoin at Coinbase Exchange, Bitstamp
+and Kraken, indexed by $0,1,2$ respectively. A common currency avoids
+introducing a price difference from converting between a stablecoin and
+a bank deposit. Settlement, access to credit and counterparty exposure
+can still differ. We selected the three markets for accessible public
+histories and make no inference about exchanges that ceased trading
+before the selection date.
+
+The panel starts at 00:00 UTC on 1 December 2026 and ends just before
+00:00 UTC on 29 December. Each timestamp is the start of an hour. A
+close is the last reported trade in that hour. An observation at index
+$t$ first enters the information set after that hour ends. Kraken and
+Bitstamp have 672 observations each. Coinbase has 671. We found no bar
+at 17:00 UTC on 19 December in the hourly response or in a separate
+check at five-minute resolution. These responses do not identify the
+reason for the gap. Our parser checks for conflicting overlaps and
+rejects gaps in target marks. It leaves missing source prices and
+volumes unfilled.
+
+Write $P_{it}$ for a close, $x_{it}=\log P_{it}$ and $V_{it}$ for
+base-asset volume. The timing check correlates hourly log returns
+on Kraken with those on each source shifted by $-1,0,1$ hours. Both
+same-hour correlations exceed $0.9996$. The four shifted correlations
+lie between $0.069$ and $0.071$. This check would reveal a gross clock
+offset. It cannot recover actual dissemination times or rule out revisions
+to an exchange archive. Execution is delayed for a further hour to avoid
+trading at the close used to form the signal.
+
+\subsection{Tensor and placement}
+
+For an asset $a$, source $i$, time $t$ and lookback $h$ define
+\[
+ T_{aith}=\log P_{ait}-\log P_{ai,t-h},\qquad h\in\{1,4,12\}.
+\]
+The pilot has a single asset. We take a trailing window of 48 observations
+in each horizon, including $t$. Computing the oldest twelve-hour return
+requires the price at $t-59$. A missing close anywhere in these 60 bars
+invalidates the decision. For each venue and horizon count returns in
+three bins with cutoffs $-0.0005$ and $0.0005$, assigning a boundary
+to the bin on its right. With counts $N_{ihk}$, define the smoothed
+probability and placement matrix
+\[
+ r_{ihk}=\frac{N_{ihk}+1/2}{48+3/2},\qquad
+ Z_{i,(h,k)}=\sqrt{r_{ihk}/6}.
+\]
+The squared distance between two rows is the mean of three squared
+Hellinger distances under the convention
+$H^2(p,q)=\frac12\sum_k(\sqrt{p_k}-\sqrt{q_k})^2$. This normalization
+sets the units in the response parameter. The placement retains the
+frequencies of return categories and discards their order.
+
+For $Z=U\Sigma V^\top$, take the first two columns of $U\Sigma$ as
+the coordinates $z_i$. This is a rank-two approximation along the venue
+mode after aggregation of the return tensor. The rows are uncentered.
+Centering the three rows before projecting onto two directions
+would preserve all pair distances exactly. The fixed pilot uses an
+uncentered projection, a consequential modeling choice. Every row has
+norm \(1/\sqrt{2}\). If the rows are close, the first singular vector
+largely represents their common mean. Indeed, writing
+\(\delta_i=Z_i-\bar Z\), equal norms imply
+\[
+  2\langle\bar Z,\delta_i\rangle
+  =\tfrac13\sum_j\|\delta_j\|^2-\|\delta_i\|^2 .
+\]
+The differences have only second-order projections on the mean
+direction when its norm is bounded away from zero. The remaining
+retained direction can leave an almost collinear triangle. We retain
+this specification for the original comparison and separately refit
+both models with exact distances. The distances are invariant
+to sign flips in singular vectors. When the second and third singular
+values coincide at a positive value, the choice of retained subspace
+can affect the distances. We use the basis returned by the numerical
+library.
+
+\begin{proposition}[Compression error]
+Let $\sigma_3$ be the discarded singular value and use a tilde for
+quantities in the compressed placement. At fixed quotes,
+\[
+ |\widetilde c-c|\le \sqrt{2}\sigma_3,\qquad
+ |\widetilde p^*-p^*|\le \frac{\lambda}{2\sqrt{2}}|G|\sigma_3.
+\]
+\end{proposition}
+\begin{proof}
+For each edge the reverse triangle inequality bounds the distance
+loss by the norm of $(e_i-e_j)^\top(Z-Z_2)$, with $Z_2$ the rank-two
+reconstruction. The operator norm of the residual is $\sigma_3$ and
+$\|e_i-e_j\|=\sqrt{2}$. All three distance losses are nonnegative because the projection
+is orthogonal. In \eqref{eq:copy-cost} their signed combination has two
+positive terms and one negative term, divided by two, so its magnitude
+is at most the maximum loss. This and the derivative
+bound in Proposition~\ref{prop:adjustment} give both claims.
+\end{proof}
+
+\subsection{Directional dependence}
+
+Let $B_{it}$ indicate a positive one-hour return. The edge load is the
+empirical conditional mutual information
+\[
+ I_{i\to j,t}=\widehat I(B_{i,u-1};B_{j,u}\mid B_{j,u-1}),
+ \qquad u=t-46,\ldots,t.
+\]
+The distribution is the relative frequency of each binary triple
+in 47 transitions. For arguments $(X,Y,Z)$, each occupied cell contributes
+$p(x,y,z)\log_2[p(x,y,z)p(z)/(p(x,z)p(y,z))]$.
+This is a one-lag transfer entropy statistic \cite{Schreiber2000}.
+Both directions enter separately. The graph records the sum of the
+six directed loads multiplied by their distances as a diagnostic.
+It does not use that sum as the shared-label price. Short-window
+estimates can have appreciable upward bias. Common news and asynchronous
+trade arrival can generate directional dependence without a direct
+flow of information.
+
+\subsection{From quotes to returns}
+
+At each decision we evaluate \eqref{eq:quote} with $\lambda=8$ and
+$s=c$ or $s=b$. The first valuation in dollars is $\exp(p^*(c))$.
+We use $q_c=\alpha(c)G$ and $q_b=\alpha(b)G$ as signed scores. The
+two-source average is a proxy for one outside message. Prices alone
+cannot establish common provenance or identify a marginal transmission
+charge. The choice of $\lambda$ fixes a sensitivity for this pilot
+without calibration in dollars.
+
+The outcome is the simple return
+$Y_t=P_{2,t+2}/P_{2,t+1}-1$. A shift of the contemporaneous clearing
+price need not predict that later return. Treating the score
+as a forecast imposes persistence through the delay, and using a log
+gap as a simple return imposes a first-order approximation. The fitted
+models can learn a different sign and scale. We also report a separate
+check in log units.
+
+\section{Experimental design}
+
+\subsection{Training and comparisons}
+
+Number bars from zero. The first evaluation decision is 336, the last
+669. The estimation sample expands every 48 hours. For a fold starting
+at $s$ we use only complete training observations with $t+2<s$.
+The last eligible training label ends before any return in the first
+decision bar is used. Scaling and all regressions are fitted anew on
+this training sample. We do not retune the pilot on its test folds.
+Feature windows can overlap across forecasts, inducing dependence even
+when labels are disjoint.
+
+The 19 base controls consist of nine log returns, three values of
+$\log(1+V_{it})$, the raw gap and six directional loads. The plain model
+uses these controls alone. The pair model adds the three distances
+and $q_b$. The shared model adds $q_c$ to the pair model. The full
+variant instead adds the shared score computed without compression
+to the same pair model. Thus the last comparison isolates the effect
+of changing the added score while holding all other features fixed.
+We minimize the sum of squared errors plus $10\|\beta\|^2$ after
+standardization, with an unpenalized intercept.
+
+The comparison includes the raw $q_c$, the unadjusted gap as
+a spread trade, the last Kraken log return and its negative,
+and a forecast of zero. The factor regression fits an intercept and a
+slope on the average one-hour log return across the three markets.
+It is a time-series market proxy for a single asset. Cross-sectional
+equity factors cannot be estimated from this panel. A random forest
+\cite{Breiman2001} uses the base controls and the three distances,
+100 trees, minimum leaf size ten and seed 1729.
+
+\subsection{Loss and uncertainty}
+
+The primary statistic averages
+\[
+ D_t=10^8\big[(Y_t-\widehat Y^{\,\mathrm{shared}}_t)^2-
+                 (Y_t-\widehat Y^{\,\mathrm{pair}}_t)^2\big]
+\]
+over eligible decisions. Negative differences favor the additional
+feature. We use blocks of consecutive calendar hours, following the
+dependence-preserving principle of \cite{Kunsch1989}. Draw starting
+hours uniformly with replacement, wrap each block around the 334-hour
+calendar and truncate the concatenation to 334 entries. Retain the
+same missing mask for both models and average over available differences
+in each draw. We report the 2.5 and 97.5 percentiles of 2,000 draws with
+seed 1729, using 24-hour blocks and checking 12 and 48 hours.
+
+Resampling the loss series conditions on the fitted forecasts. It does
+not refit the models or reproduce uncertainty over the choice of venues.
+With roughly fourteen daily blocks, a gap and changing estimates,
+the stationary approximation is tenuous. We use the interval to
+describe sensitivity to the test path. We make no simultaneous
+significance claim across strategies, fees or horizons.
+
+\subsection{Paper execution}
+
+Normalize starting capital to one. Forecast $f_t$ gives the target
+signed dollar exposure $a_t=\max(-0.5,\min(0.5,f_t/0.002))$. Set it to
+zero for an invalid decision. At the next close the portfolio trades
+from the marked value of the preceding position to $a_t$. For one-way
+cost $k$ in return units, net profit over the sample is
+\[
+ \sum_t a_t Y_t-k\left(\sum_t|a_t-a_{t-1}(1+Y_{t-1})|
+              + |a_T(1+Y_T)|\right),
+\]
+where the initial marked position is zero and $T$ is the last decision.
+The closing trade and the liquidation caused by a missing signal both
+incur costs. This convention holds units fixed during each hour and
+uses a fixed capital base for subsequent targets.
+
+The central scenario takes $k=0.001$. Other scenarios vary the same
+charge without changing the path of signals. We assume a hypothetical
+short facility, no financing cost, zero cash interest and execution at
+last-trade marks with the specified charge. Those marks need not be
+available to a real order. The model omits queue position, depth,
+borrow constraints and differences in fees across accounts. The charge
+is an assumption about combined cost, independent of any venue's fee
+schedule.

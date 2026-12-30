@@ -1,0 +1,86 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=1in]{geometry}
+\linespread{1.0}
+\setlength{\parskip}{0pt}
+\setlength{\parindent}{1.5em}
+\usepackage{amsmath,amssymb,amsthm,graphicx,xcolor,tikz}
+\usepackage{booktabs,tabularx,array,longtable,listings}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\usepackage{cleveref}
+\hypersetup{pdftitle={Geometric Tensor Economics: An Information-Geometric Framework for Market Price Discovery},pdfauthor={Matthew Long (YonedaAI Research and Magneton Labs)}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\title{Geometric Tensor Economics\\[4pt]
+{\large An Information-Geometric Framework for Market Price Discovery}}
+\author{Matthew Long \\
+  \small YonedaAI Research \\
+  \small GTE Alpha Discovery Engine, Magneton Labs \\[4pt]
+  \small\url{https://github.com/MagnetonLabs/geometric-tensor-economics}}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Does the cost of extending a shared message across markets help predict price adjustment? We model the outside quote as a report already present at two venues. An established tensor pricing theorem assigns a common binary label on three Euclidean sites half their perimeter. Subtracting the cost already incurred gives a marginal cost for reaching a dealer. We derive a local clearing quote under entropy-penalized attention and characterize its exponential weights by an invariance under rotation of the target market. A separate result identifies the information lost when the distance between sources is omitted. We evaluate the rule on hourly Bitcoin prices in US dollars from Coinbase, Bitstamp and Kraken. Over 274 eligible forecasts, adding the proposed signal to a regularized pairwise model reduces mean squared error by 0.225 squared basis points. A descriptive block interval spans $-5.108$ to $4.646$ squared basis points for the signed loss difference. A duplicate of an existing predictor yields a larger reduction. The direct pricing rule loses 0.74 percent of initial capital in a simulation with a ten basis point one-way charge. These observations leave the proposed economic mechanism unconfirmed.
+\end{abstract}
+
+\section{Introduction}
+
+Suppose a report is available in two markets. A third market can buy a
+fresh transmission from either source. It can also use an existing
+distribution system that already links the sources. These choices have
+different implications for the value of observing the distance between
+the first two markets. When the two links to the destination have fixed
+length, a model that selects one sender at random is indifferent to
+that distance. A model that prices the extension of a common message
+predicts a larger adjustment as the senders move farther apart.
+
+An example isolates this prediction. In a plane put the target at the
+origin and the two senders at unit distance from it, with angle
+$\theta\in[0,\pi]$ between them. The expected length of a transmission
+from one uniformly chosen sender is one. The marginal shared cost derived
+below is $1-\sin(\theta/2)$. It falls from one to zero while both
+distances to the target stay fixed. At the endpoint the target lies
+between the senders. The result describes an accounting convention for
+a joint information resource. A physical network can still charge a fee
+to connect the target.
+
+The distinction between the price of a resource and the price of an
+asset runs through our analysis. A spectral point prices a tensor with
+specified labels and placements. To obtain a traded price one must say
+which labels represent the same news, how a desk allocates attention
+and how its demands clear. We make each choice explicit. The resulting
+restriction compares adjustment slopes across triples. Holding a pair
+of venues and their distance fixed, the sum of their log odds must
+remain constant as one varies the third venue. With only three fixed
+venues one needs independently measured distances to test the law. Conversely, requiring this invariance over all placements
+selects the exponential rule within a specified class of responses.
+
+An hourly price series cannot establish that two traders saw the same
+report. We therefore evaluate a weaker prediction first. Does the
+nonlinear adjustment implied by a common report improve forecasts when
+ordinary price movements, trading volume, directional dependence and
+the three distances are already available? We fix the mapping before
+fitting the pilot and examine competing explanations for any measured
+gain. A comparison with an exact duplicate of an existing predictor
+turns out to be particularly informative.
+
+\input{sections/economics}
+\input{sections/recovery}
+\input{sections/experiment}
+\input{sections/results}
+\input{sections/appendix}
+\begingroup\small
+\bibliographystyle{plainnat}
+\bibliography{theory,references}
+\endgroup
+\end{document}

@@ -1,0 +1,172 @@
+\section{Recovering a common placement}
+
+\subsection{A finite test}
+
+Suppose the econometrician observes adjustment shares rather than
+distances. For each unordered triple of distinct venues, suppose there
+are three response shares $A_{i\mid jk}\in(0,1/2]$, one per target,
+symmetric in the two sources. These are population quantities for a
+specified information set and time scale. Define
+$\ell_{i\mid jk}=\log((1-A_{i\mid jk})/A_{i\mid jk})$. We ask whether
+all these relative demand weights could arise from a single finite
+Euclidean placement. In contrast to Theorem~\ref{thm:rotation}, the
+response law is now fixed and the coordinates are unknown.
+
+For each pair compute the sum
+$D_{ij}^{(k)}=\ell_{i\mid jk}+\ell_{j\mid ik}$ for every third venue
+$k$. Whenever these agree, write $D_{ij}$ for their common value and
+put $D_{ii}=0$. For $n$ venues let $J=I-\mathbf1\mathbf1^\top/n$,
+and use $D^{\circ 2}$ for the entrywise square. The following test
+combines rotation with the classical centered Gram construction
+\cite{Gower1966}.
+
+\begin{theorem}[Finite rationalization]\label{thm:finite}
+Let $n\ge3$, with a complete array of shares as above. There exist
+points $z_i$ in $\mathbb R^r$ and a common $\lambda>0$ such that
+\[
+ \ell_{i\mid jk}=\frac{\lambda}{2}
+  \left(\|z_i-z_j\|+\|z_i-z_k\|-\|z_j-z_k\|\right)
+\]
+if and only if both of the following conditions hold.
+\begin{enumerate}
+ \item For each pair the sum $D_{ij}^{(k)}$ is independent of $k$.
+ \item The matrix $B=-JD^{\circ 2}J/2$ is positive semidefinite
+ and has rank at most $r$.
+\end{enumerate}
+When these hold, $B$ is the centered Gram matrix of the scaled
+points $\lambda z_i$ and its rank is their minimum embedding dimension.
+\end{theorem}
+\begin{proof}
+Summing the two displayed log odds for a pair cancels the distances
+to the third venue. The result is $\lambda\|z_i-z_j\|$. Put the
+scaled points in the rows of $X$ and center the rows by subtracting
+their mean. The squared distance expansion is
+\[
+ D^{\circ 2}=v\mathbf1^\top+\mathbf1 v^\top-2XX^\top,
+ \qquad v_i=(XX^\top)_{ii}.
+\]
+Multiplying on both sides by $J$ gives $B=XX^\top$, proving necessity.
+
+Conversely factor $B=XX^\top$ with as many columns as its rank.
+The rows are centered since $B\mathbf1=0$. For $u=e_i-e_j$ we have
+$Ju=u$, so the squared distance between rows $i,j$ is
+\[
+ u^\top B u=-\tfrac12 u^\top D^{\circ2}u=D_{ij}^2.
+\]
+All $D_{ij}$ are nonnegative. Within the triple $i,j,k$ the three pair
+sums give a linear system with solution
+$2\ell_{i\mid jk}=D_{ij}+D_{ik}-D_{jk}$. Taking $\lambda=1$ and
+padding the rows with zeros as necessary realizes the shares. The
+necessary rank bound and this factorization prove minimality.
+\end{proof}
+
+The test identifies only the product of the price sensitivity and the
+distance scale. Multiplying every coordinate by a positive number and
+dividing $\lambda$ by the same number leaves demand unchanged. A measured
+nonzero distance between two sites would fix that scale. If every share
+is one half, the zero placement fits all the observations and no positive
+scale can be inferred.
+
+\subsection{Why three venues are insufficient}
+
+For exactly three venues the first condition has no content, and
+nonnegative log odds already imply the triangle inequalities. Indeed
+$D_{ij}+D_{ik}-D_{jk}=2\ell_{i\mid jk}\ge0$. A Euclidean triangle
+therefore realizes every admissible triple of responses if the points
+are free to move in a plane. Choosing a separate geometry after observing
+each set of three admissible slopes would guarantee a fit. The fixed
+placement rule in the pilot avoids that particular circularity.
+
+The four-venue example in Figure~\ref{fig:cycle} separates rotation from Euclidean consistency.
+Arrange labels $1,2,3,4$ around a cycle. Assign distance one to
+neighbors and two to opposite labels. Set the log odds for each target
+to half the sum of its two incident distances less half the distance
+between its sources. Every triple satisfies the triangle inequalities,
+the log odds are nonnegative, and the pair sums are independent of the
+third venue. But for $u=(1,-1,1,-1)^\top$, direct multiplication gives
+$D^{\circ2}u=2u$. Hence $u^\top B u=-4$. The four sets of responses
+cannot come from one Euclidean placement in any dimension.
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[scale=0.91,every node/.style={font=\small}]
+\begin{scope}[shift={(0,0)}]
+\draw[thick] (0,0)--(2,0)--(2,2)--(0,2)--cycle;
+\draw[dashed] (0,0)--(2,2) (0,2)--(2,0);
+\foreach \x/\y/\n/\a in {0/0/1/below left,2/0/2/below right,2/2/3/above right,0/2/4/above left}
+{\fill (\x,\y) circle(2pt) node[\a] {$\n$};}
+\node at (1,-1) {Four venue labels};
+\end{scope}
+\begin{scope}[shift={(5,1)}]
+\draw[thick] (0,0)--(4,0);
+\foreach \x/\n in {0/1,2/2,4/3}{\fill (\x,0) circle(2pt) node[above] {$\n$};}
+\node at (2,-0.55) {Venue 4 must also lie here};
+\draw[->] (2,-0.33)--(2,-0.1);
+\node at (2,-2) {Forced midpoints};
+\end{scope}
+\end{tikzpicture}
+\caption{The labels on the left specify distances one along solid edges
+and two along dashed edges. The drawing is schematic. Equality in two
+triangle inequalities forces both venues 2 and 4 to the same midpoint,
+contradicting their prescribed separation.}\label{fig:cycle}
+\end{figure}
+
+This distinction is consequential for inference. The sample analogue of
+a pair sum may vary because of noise in an estimated slope, particularly
+near zero where log odds have a steep derivative. One can measure the
+largest discrepancy across third venues before averaging the sums.
+One can then examine the negative eigenvalues of the centered matrix
+before any projection onto the positive semidefinite cone. Projecting
+first would discard evidence against the geometric assumption. These
+diagnostics measure departures from the exact restriction. Converting
+them into a statistical test would require a sampling model for the
+estimated slopes.
+
+\subsection{Simultaneous adjustment}
+
+The individual clearing problem takes the external quote as given.
+A related problem arises when several dealers all use one another's
+quotes. Let $v_i$ be a fixed private reference and let $M$ be a
+nonnegative row-stochastic matrix of outside demand weights. For two
+equally weighted sources its row has two entries of one half.
+With fixed placements choose $a_i=\alpha(c_i)$ for the corresponding
+target. Writing $A=\mathrm{diag}(a_i)$ gives the simultaneous equations
+\[
+ p=(I-A)v+AMp.
+\]
+They condition on exogenous placements and processing costs. Estimating
+distances from the same unknown equilibrium prices would define another
+problem.
+
+\begin{proposition}[Anchored equilibrium]
+For $0\le a_i\le\bar a<1$ the simultaneous system has a unique solution.
+It lies in the interval spanned by the private references and is
+nonexpansive in them under the supremum norm. Synchronous updating
+multiplies the supremum-norm error by at most $\bar a$ each step. With fixed $M,v$,
+two share vectors $a,a'$ bounded above by $\bar a$ give solutions
+satisfying
+\[
+ \|p-p'\|_\infty\le
+ \frac{\max_i v_i-\min_i v_i}{1-\bar a}\|a-a'\|_\infty .
+\]
+\end{proposition}
+\begin{proof}
+The row sums of $AM$ are $a_i$, so its operator norm is at most
+$\bar a$. The series $R=\sum_{m=0}^\infty(AM)^m$ converges and
+inverts $I-AM$. The solution $R(I-A)v$ is unique. Its coefficient
+matrix is nonnegative and sends $\mathbf1$ to $\mathbf1$ because
+$(I-A)\mathbf1=(I-AM)\mathbf1$. This proves the interval and
+nonexpansion statements. Subtracting two iterates with the same
+parameters multiplies their difference by $AM$. Finally subtract the
+two equilibrium equations to get
+$p-p'=R(A-A')(Mp'-v)$. Every component of $Mp'$ lies in the reference
+interval, and $\|R\|_\infty\le1/(1-\bar a)$.
+\end{proof}
+
+For the proposed attention rule $\bar a=1/2$ suffices. The power
+$(AM)^m$ assigns weights to sequences of $m$ transmissions. Holding
+the anchors fixed makes the sum finite in norm even when a signal
+can return to its origin. This is distinct from repeated clearing
+against a fixed outside reference, where the local anchor changes
+after every observation. Neither convergence result alone implies
+that the limiting value equals a fundamental payoff.

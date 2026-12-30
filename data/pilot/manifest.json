@@ -1,0 +1,37 @@
+{
+  "start": "2026-12-01",
+  "end": "2026-12-29",
+  "requests": [
+    {
+      "file": "kraken.json",
+      "url": "https://api.kraken.com/0/public/OHLC?pair=XBTUSD&interval=60&since=1796079600",
+      "sha256": "c59b460f6136497f9e7a69bf996e81e4ed940ed1d1ef84a7f368cf5472b41a41",
+      "retrieved": "2026-12-30T03:22:26.911609+00:00"
+    },
+    {
+      "file": "bitstamp.json",
+      "url": "https://www.bitstamp.net/api/v2/ohlc/btcusd/?step=3600&limit=672&start=1796083200",
+      "sha256": "6fbf76f5c94ffe54f74fd34cb40b377a6bb0345feb88393095db7cf495d81e8b",
+      "retrieved": "2026-12-30T03:22:27.848648+00:00"
+    },
+    {
+      "file": "coinbase-0.json",
+      "url": "https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=3600&start=2026-12-01T00%3A00%3A00Z&end=2026-12-11T00%3A00%3A00Z",
+      "sha256": "9ab330f19131733f478c1616082b945986a4b4f7ed3114a73319337c4b7996ce",
+      "retrieved": "2026-12-30T03:22:28.065035+00:00"
+    },
+    {
+      "file": "coinbase-240.json",
+      "url": "https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=3600&start=2026-12-11T00%3A00%3A00Z&end=2026-12-21T00%3A00%3A00Z",
+      "sha256": "3d5dcbb0cc5927d952d26e74f10927839845e5e6ef3e860b6acd1f3e2b09dd88",
+      "retrieved": "2026-12-30T03:22:28.683022+00:00"
+    },
+    {
+      "file": "coinbase-480.json",
+      "url": "https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=3600&start=2026-12-21T00%3A00%3A00Z&end=2026-12-29T00%3A00%3A00Z",
+      "sha256": "8f86b836e38169ca3345230a470a5b9b127bf1a3bd4fcb7e9c9ff3b79eb473c6",
+      "retrieved": "2026-12-30T03:22:29.297922+00:00"
+    }
+  ],
+  "bars_sha256": "ae256406df39fc649d3ed4601a9a7b77d6d4df461a4a35a6b67f8bfce36c6e4e"
+}

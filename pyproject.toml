@@ -1,0 +1,20 @@
+[project]
+name = "gte-ade"
+version = "0.1.0"
+description = "Magneton Labs research implementation of Geometric Tensor Economics"
+requires-python = ">=3.12,<3.14"
+dependencies = ["numpy>=2", "scipy", "scikit-learn", "pandas>=2.2", "pyarrow", "httpx", "websockets>=14", "matplotlib", "streamlit", "duckdb", "pyyaml"]
+
+[dependency-groups]
+dev = ["pytest", "ruff"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.pytest.ini_options]
+pythonpath = [".", "src"]
+testpaths = ["tests"]
+
+[tool.ruff.lint]
+select = ["E4","E7","E9","F","I"]
