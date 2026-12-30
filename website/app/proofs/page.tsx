@@ -44,6 +44,11 @@ const topics = [
     description:
       "Group detailed observations into summaries. Learn when the summary preserves the distribution of future moves and when it preserves only the conditional mean.",
   },
+  {
+    title: "Support and smoothing",
+    description:
+      "An impossible neutral state can create an apparent interaction between two sources. The proofs show why that effect persists as a fixed table is repeated and when smoothing alone can raise a log score.",
+  },
 ].map((topic) => ({
   ...topic,
   rows: proofs.filter((p) => p.topic === topic.title),
@@ -103,9 +108,10 @@ export default function Proofs() {
           </p>
           <p>
             Run these commands from the repository’s <code>lean</code>{" "}
-            directory. The four audits cover the original model and rotation
-            argument, <a href={source + "V2.md"}>directed information</a> and{" "}
-            <a href={source + "InformationValue.md"}>information value</a>.
+            directory. The five audits cover the original model and rotation
+            argument, <a href={source + "V2.md"}>directed information</a>,{" "}
+            <a href={source + "InformationValue.md"}>information value</a> and{" "}
+            <a href={source + "Support.md"}>support and smoothing</a>.
           </p>
           <pre tabIndex={0}>
             <code>

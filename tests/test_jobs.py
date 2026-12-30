@@ -127,6 +127,51 @@ class JobsTest(unittest.TestCase):
         marker.write_text('{"status":"closed"}')
         self.assertEqual(jobs.snapshot()[0][0]["state"], "Completed")
 
+    def test_each_window_uses_its_own_receipt_and_only_file_metadata(self):
+        base = self.root / "data/raw/v2"
+        base.mkdir(parents=True)
+        first = self.root / "benchmarks/v2/first/recorded.json"
+        second = self.root / "benchmarks/v2/second/recorded.json"
+        first.parent.mkdir(parents=True)
+        second.parent.mkdir()
+        first.write_text("first private receipt")
+        final = base / "replication.jsonl.gz"
+        final.write_text("private later messages")
+        (base / "holdout.jsonl.gz").write_text("private first messages")
+        now = final.stat().st_mtime
+
+        def states(t):
+            with patch.object(Path, "open", side_effect=AssertionError("file opened")):
+                return {r[0]: r[2] for r in jobs.capture_state(t)}
+
+        self.assertEqual(
+            states(now), {"holdout": "Completed", "replication": "Running"}
+        )
+        self.assertEqual(states(now + 61)["replication"], "Unknown")
+        second.symlink_to(first)
+        self.assertEqual(states(now + 61)["replication"], "Unknown")
+        second.unlink()
+        second.touch()
+        self.assertEqual(states(now + 61)["replication"], "Unknown")
+        second.write_text("second private receipt")
+        first.unlink()
+        self.assertEqual(
+            states(now + 61), {"holdout": "Unknown", "replication": "Completed"}
+        )
+        rows, links = jobs.snapshot()
+        later = next(row for row in rows if row["id"] == "measure-replication")
+        self.assertIn("stress test", later["label"])
+        for detail in (
+            "private later messages",
+            "private first messages",
+            "second private receipt",
+        ):
+            self.assertNotIn(detail, json.dumps(rows))
+        self.assertFalse(links)
+        final.unlink()
+        final.symlink_to(base / "holdout.jsonl.gz")
+        self.assertNotIn("replication", states(now))
+
     def test_review_can_be_partial_and_history_can_be_missing(self):
         review = self.reviews / "draft-agy-review-round-1.md"
         review.write_text("Review in progress")

@@ -2,18 +2,22 @@
 
 Read the [architecture](architecture.md), [V2 protocol](../experiments/v2-protocol.md), [matched design](../experiments/information-protocol.md) and [dated amendment](../experiments/v2-amendment.md). The amendment takes precedence over the initial whitening proposal. Use a checkout containing the matching version of the analytical code. All commands run from the repository root.
 
+For the named `first` and `second` campaigns, read the [Information Quality Report](information-quality.md) and [later-window protocol](../experiments/v2-repeat.md). The two campaigns share one development sample and one fitted state. Their hard timing rules belong to this specific study. Wait until **both recordings close** before inspecting either. Each window needs its own independent input checks. Keep the windows, report files and simulated accounts separate.
+
 ## Which run answers which question?
 
 | Question | Command | Input |
 |---|---|---|
+| How do I inspect a campaign without exchange access? | [Offline example](offline-example.md) using `uv run --locked python -m experiments.v2_example --keep NEWPATH` | Generated development, evaluation and export files |
 | Can the pipeline run end to end? | `uv run --locked python -m experiments.v2_rehearsal` | Generated messages on two artificial clocks |
 | Can the estimator recognize a constructed effect and its negative controls? | `uv run --locked python -m experiments.v2_synthetic` | [Constructed pulse experiments](v2-synthetic.md), updates the local synthetic report |
 | Do the reported summaries agree with each other and with the checked-out sources? | `uv run --locked python -m experiments.public_check --run first` | Completed [aggregate evidence](public-check.md) only |
 | Can the losses be reconstructed without refitting? | [Independent calculation](v2-reproduce.md) | Private forecast rows and sealed winners |
+| Can calibration, timing classes and balances be reconstructed? | [Calibration](calibration-check.md) and [paper execution](execution-check.md) | Private exports and evaluation recording |
 | Can every forecast and the evaluation be reproduced? | `uv run --locked python -m experiments.v2_study reproduce --run first` | Both original recordings, matching runtime and completed report |
 | Will this result repeat? | Collect a new campaign below | A different market interval |
 
-The last three questions are distinct. Price messages and private forecasts are excluded from the public repository. Digest matching does not restore access. Synthetic checks cannot demonstrate market predictability. A new recording cannot reproduce the original market session exactly.
+Reconstructing the statistics, refitting and testing at a new time are distinct operations. Price messages and private forecasts are excluded from the public repository. Digest matching does not restore access. Synthetic checks cannot demonstrate market predictability. A new recording cannot reproduce the original market session exactly.
 
 ## Offline first
 
@@ -57,13 +61,37 @@ A two-to-twelve-hour final duration follows the fixed [power rule](v2-statistics
 uv run --locked python -I -S experiments/receipt_check.py "data/raw/v2/$dev.jsonl.gz" \
   "benchmarks/v2/$run/development-quality.json" --limit 5400
 uv run --locked python -m experiments.v2_study collect --run "$run"
+~~~
+
+For an independent single-window campaign, first compare the two quality calculations on the closed evaluation recording. For a multi-window design obey the timing and inspection restrictions for the whole study before running this step.
+
+~~~sh
+set -e
+scratch=$(mktemp -d)
+tape="data/raw/v2/$final.jsonl.gz"
+out="benchmarks/v2/$run"
+seconds=$(uv run --locked python -c 'import json, sys; print(json.load(open(sys.argv[1]))["seconds"])' "$out/seal.json")
+uv run --locked python -m gte_ade.v2.quality "$tape" --limit "$seconds" > "$scratch/quality.json"
+uv run --locked python -I -S experiments/receipt_check.py "$tape" "$scratch/quality.json" --limit "$seconds"
+~~~
+
+Stop if the file, clock, coverage or identity checks fail. Review the [quality fields](v2-quality.md), including the trade identity counts. Preserve all evidence even on failure. Scoring checks the mandatory conditions again.
+
+~~~sh
 uv run --locked python -m experiments.v2_study score --run "$run"
-seconds=$(uv run --locked python -c 'import json, sys; print(json.load(open(sys.argv[1]))["seconds"])' "benchmarks/v2/$run/seal.json")
+cmp "$scratch/quality.json" "$out/final-quality.json"
 uv run --locked python -I -S experiments/receipt_check.py "data/raw/v2/$final.jsonl.gz" \
   "benchmarks/v2/$run/final-quality.json" --limit "$seconds"
 uv run --locked python -m experiments.v2_study reproduce --run "$run"
 uv run --locked python -m experiments.public_check --run "$run"
+exports="data/raw/v2/$run-forecasts"
+uv run --locked python -m experiments.calibration_check --report "$out/report.json" --exports "$exports"
+uv run --locked python -m experiments.execution_check "$tape" "$exports/predictions.csv" "$out/report.json" --seconds "$seconds"
+uv run --locked python -m experiments.measurement --run "$run" --phase evaluation > "$scratch/measurement.json"
+uv run --locked python -m experiments.v2_report --run "$run" > "$scratch/README.md"
 ~~~
+
+The [measurement summary](../experiments/measurement.py) counts interrupted histories, target availability and execution thresholds. It is a descriptive diagnostic. The tables in the scratch directory can be compared with a released version using the [public checks](public-check.md).
 
 Collection writes a request before receiving the first event and a recording receipt after the new file closes. Five additional seconds are reserved for the collector. Scoring and reproduction rebuild the development state in memory. No serialized model is loaded. Replay verifies chronology, file digests, the common masks, unchanged fitted state and the exported loss tables. The final files include `final-quality.json` and `report.json`. Per-decision exports remain in `data/raw/v2/` in a private directory named after the run with the suffix `-forecasts`. Use the [dashboard](../dashboard/information.py) to read the default campaign. The benchmark CLI is independent of the dashboard.
 

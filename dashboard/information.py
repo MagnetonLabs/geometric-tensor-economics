@@ -8,7 +8,7 @@ import altair as alt
 import pandas as pd
 import streamlit as st
 
-from experiments import public_check
+from experiments import public_check, v2_repeat, v2_report
 from gte_ade.data.registry import validate_registry
 
 CELLS = {
@@ -24,6 +24,26 @@ EFFECTS = {
     "representation_rich": "Representation · C − D",
     "interaction": "Interaction · (C − D) − (A − B)",
 }
+WINDOWS = {
+    "first": "First · primary evaluation",
+    "second": "Second · descriptive stress test",
+}
+GATES = {
+    "original_gate": "V2 against linear, no change and development winner",
+    "jointly_supported_representation": "Joint test including C versus D",
+    "tensor_increment": "Tensor beyond geometry, conditional on joint support",
+    "across_learner_families": "Also improves boosted trees",
+}
+EVIDENCE_ERRORS = (
+    KeyError,
+    ValueError,
+    TypeError,
+    OSError,
+    ArithmeticError,
+    RecursionError,
+    AttributeError,
+    IndexError,
+)
 SOURCE_EFFECTS = {
     "liquidity": "Add depth to prices",
     "quote_flow_after_liquidity": "Then add quote flow",
@@ -55,8 +75,12 @@ def _digest(value):
 def _read(project, filename):
     """Read only fixed aggregate files under this checkout."""
     path = project / filename
-    if not path.is_relative_to(project) or path.resolve() != path:
-        raise ValueError("Linked aggregate")
+    if (
+        not path.is_relative_to(project)
+        or path.resolve() != path
+        or (path.exists() and not path.is_file())
+    ):
+        raise ValueError("Unsafe aggregate")
 
     def unique(items):
         if len(dict(items)) != len(items):
@@ -433,28 +457,30 @@ def _effects(report):
     st.caption(
         "Pointwise 95% block intervals in log bp². Interpret the joint family of 23 tests for attribution. Missing intervals or p-values indicate an untestable comparison. Development estimates can understate the time required in another session."
     )
-    gate = report["gating"]
-    with st.expander("Decision criteria and planning shortfalls"):
+    with st.expander("Original V2 contrasts at all horizons"):
         _table(
             [
-                {"Criterion": label, "Met": gate[k]}
-                for k, label in (
-                    (
-                        "original_gate",
-                        "V2 against linear, no change and development winner",
-                    ),
-                    (
-                        "jointly_supported_representation",
-                        "Joint test including C versus D",
-                    ),
-                    (
-                        "tensor_increment",
-                        "Tensor beyond geometry, conditional on joint support",
-                    ),
-                    ("across_learner_families", "Also improves boosted trees"),
-                )
-            ]
+                {
+                    "Horizon (s)": int(h),
+                    "Contrast": label,
+                    "Gain (bp²)": row["mean"],
+                    "Low": row["lower"],
+                    "High": row["upper"],
+                    "Holm p (18)": row["p_holm"],
+                    "Holm p (23)": joint[key]["p_holm"],
+                }
+                for h in v2_report.H
+                for name, label in v2_report.ENGINE.items()
+                for key in [f"{h}_{name}"]
+                for row in [tests[block]["engine"][key]]
+            ],
+            dict.fromkeys(
+                ["Gain (bp²)", "Low", "High", "Holm p (18)", "Holm p (23)"], "{:.5g}"
+            ),
         )
+    gate = report["gating"]
+    with st.expander("Decision criteria and planning shortfalls"):
+        _table([{"Criterion": label, "Met": gate[k]} for k, label in GATES.items()])
         _table(
             [
                 {
@@ -573,17 +599,163 @@ def _paper(report):
         st.info("No route was selected under this fee assumption.")
 
 
+def _window(project, run):
+    """The primary entry point alone offers the committed second window."""
+    if run != "first":
+        if run == "second":
+            st.warning(
+                "The second window is descriptive only. It cannot replace the primary."
+            )
+        return run, None
+    base = project / "benchmarks/v2"
+    if not (base / "second/seal.json").exists():
+        if (base / "first/seal.json").exists():
+            st.caption(
+                "First window only. No later seal is available to assess repetition."
+            )
+        return run, None
+    try:
+        design = v2_repeat.design(root=project)
+        if design["status"] != "matching design" or (
+            design["first"],
+            design["second"],
+        ) != tuple(WINDOWS):
+            raise ValueError("Unverified commitment")
+    except EVIDENCE_ERRORS:
+        st.warning(
+            "The two seals and methods could not be matched. Only the primary window is available. Repetition is unassessed."
+        )
+        return run, None
+    selection = st.selectbox("Evaluation window", list(WINDOWS.values()))
+    selected = next(k for k, label in WINDOWS.items() if label == selection)
+    st.caption(
+        "Both seals specify the same fitted rules. Only the first window determines the primary result. The second is a descriptive stress test and cannot replace or upgrade the first."
+    )
+    st.link_button("Later-window protocol", REPO + "experiments/v2-repeat.md")
+    return selected, design
+
+
+def _comparison(project, run, report, design):
+    """Bind both sides to the displayed snapshot. Never substitute a later result."""
+    other = "second" if run == "first" else "first"
+    path = Path("benchmarks/v2") / other / "report.json"
+    other_present = (project / path).exists()
+    if report is None or not other_present:
+        missing = (
+            "both windows"
+            if report is None and not other_present
+            else f"the {run if report is None else other} window"
+        )
+        st.info(f"Repetition is unassessed. Awaiting final evidence for {missing}.")
+        return
+    try:
+        reports = {run: report, other: _read(project, path)}
+        hashes = {k: _digest(x) for k, x in reports.items()}
+        result = v2_repeat.compare(
+            root=project,
+            expected_first=hashes["first"],
+            expected_second=hashes["second"],
+        )
+        if (
+            result["status"] != "consistent"
+            or any(result[k + "_report_sha256"] != hashes[k] for k in WINDOWS)
+            or any(
+                result[k] != design[k]
+                for k in (
+                    "first",
+                    "second",
+                    "shared_fit_sha256",
+                    "note_sha256",
+                    "scheduled_each",
+                )
+            )
+        ):
+            raise ValueError("Evidence changed")
+    except EVIDENCE_ERRORS:
+        st.warning(
+            "The two reports could not be verified together. Repetition is unassessed. The selected window is shown separately."
+        )
+        return
+    st.subheader("Did the effects repeat?")
+    if result["delayed"]:
+        st.warning(
+            "Delayed handoff. The second window provides delayed descriptive evidence only."
+        )
+    st.caption(
+        "Five-second consensus · 120-second blocks. Positive gains reduce error. The interaction compares the gains on richer and price-only inputs. Matching signs repeat if both Holm-23 p-values are at most 0.05. Opposite supported signs are reversed. Otherwise the result is unresolved. No pooled test or independent replication."
+    )
+    _table(
+        [
+            {
+                "Contrast": label,
+                "First gain (bp²)": pair["first"]["mean_bp2"],
+                "Second gain (bp²)": pair["second"]["mean_bp2"],
+                "First Holm p (23)": pair["first"]["p_holm_23"],
+                "Second Holm p (23)": pair["second"]["p_holm_23"],
+                "Repetition": pair["repeated"],
+            }
+            for key, label in EFFECTS.items()
+            for pair in [result["five_second_median"][key]]
+        ],
+        dict.fromkeys(
+            [
+                "First gain (bp²)",
+                "Second gain (bp²)",
+                "First Holm p (23)",
+                "Second Holm p (23)",
+            ],
+            "{:.5g}",
+        ),
+    )
+    _table(
+        [
+            {
+                "Criterion": label,
+                "First (primary)": reports["first"]["gating"][key],
+                "Second (stress)": reports["second"]["gating"][key],
+                "Both": result["criteria_met_in_both"][key],
+            }
+            for key, label in GATES.items()
+        ]
+    )
+    with st.expander("Timing, volatility and Monte Carlo uncertainty"):
+        _metrics(
+            ("Closure to request", f"{result['closure_to_request_ns'] / 1e9:.3f} s"),
+            ("Receipt gap", f"{result['last_to_first_receipt_ns'] / 1e9:.3f} s"),
+            ("UTC date changed", "Yes" if result["crossed_utc_date"] else "No"),
+        )
+        _table(
+            [
+                {
+                    "Window": WINDOWS[k],
+                    "Volatility": level,
+                    "Scored seconds": row["n"],
+                    "Share": row["share"],
+                }
+                for k in WINDOWS
+                for level, row in result["volatility_five_seconds"][k].items()
+            ],
+            {"Share": "{:.2%}"},
+        )
+        st.caption(
+            "Volatility uses the fixed development cutoff. The flags below identify raw p-values within two Monte Carlo standard errors of their Holm-23 step boundary. Flags do not change decisions."
+        )
+        for k, flags in result["monte_carlo_flags"].items():
+            st.text(WINDOWS[k] + " · " + (", ".join(flags) or "No flags"))
+
+
 def _value(project, run):
     st.title("What is a better observation worth?")
     st.caption(
-        "BTC/USD · Coinbase, Kraken and Bitstamp · Same decision times, future outcomes and validation windows. Rich inputs include available depth, order flow, trade direction and timing."
+        "BTC/USD · Coinbase, Kraken and Bitstamp · Within each window the models share decision times and future outcomes. Rich inputs include available depth, order flow, trade direction and timing."
     )
+    run, design = _window(project, run)
     folder = Path("benchmarks/v2") / run
     if (
         project / folder
     ).resolve() != project / folder or not public_check.NAME.fullmatch(run):
         raise ValueError("Invalid campaign")
-    report = None
+    report = seal = None
     if (project / folder / "report.json").exists():
         try:
             report = _read(project, folder / "report.json")
@@ -592,9 +764,13 @@ def _value(project, run):
                 run, root=project, expected_report_sha256=_digest(report)
             )
             quality = _read(project, folder / "final-quality.json")
+            seal = _read(project, folder / "seal.json")
         except FileNotFoundError as exc:
             raise ValueError("Final evidence is incomplete") from exc
-        if verified["status"] != "consistent":
+        if (
+            verified["status"] != "consistent"
+            or _digest(seal) != verified["seal_sha256"]
+        ):
             raise ValueError("Final evidence failed verification")
         if _digest(quality) != report["quality_sha256"]:
             raise ValueError("Quality evidence changed during verification")
@@ -619,7 +795,11 @@ def _value(project, run):
         st.info(
             "Awaiting the final report. The planned comparisons below contain no performance estimates."
         )
-    st.subheader("Four matched forecasts")
+    if (project / "SYNTHETIC_ONLY").is_file() or (
+        seal is not None and seal["development"].startswith("simulation_")
+    ):
+        st.warning("Synthetic demonstration. These values are artificial.")
+    st.subheader("Four matched forecasts" + (" · " + WINDOWS[run] if design else ""))
     cells = [
         {"Cell": k, "Available observations": x, "Estimator": y}
         for k, (x, y) in CELLS.items()
@@ -632,6 +812,8 @@ def _value(project, run):
     st.caption(
         "The price-only cells use the same recording with detail removed. The advanced cells add existing directed geometry and tensor features to ridge. The comparison measures predictive value in one session."
     )
+    if design:
+        _comparison(project, run, report, design)
     if report is not None:
         with st.expander("Coverage and source quality", expanded=True):
             _coverage(quality, rows)
@@ -664,16 +846,7 @@ def choose_and_render(project, run="first"):
         st.info(
             "The required aggregate is unavailable. Reload after the study completes."
         )
-    except (
-        KeyError,
-        ValueError,
-        TypeError,
-        OSError,
-        ArithmeticError,
-        RecursionError,
-        AttributeError,
-        IndexError,
-    ):
+    except EVIDENCE_ERRORS:
         st.error(
             "This view could not validate the evidence. Check the aggregate files and use the matching version of the source code and protocols."
         )

@@ -6,6 +6,7 @@ export default function sitemap() {
     paperUrl,
     blogUrl,
     "/experiments/",
+    "/information/",
     "/proofs/",
     "/engine/",
     "/sources/",

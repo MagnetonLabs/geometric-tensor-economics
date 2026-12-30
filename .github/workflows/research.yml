@@ -13,6 +13,20 @@ jobs:
       - run: uv sync --locked
       - run: uv run ruff check src tests experiments dashboard
       - run: uv run python -m pytest -q
+      - name: Check the methods and both seals
+        if: ${{ hashFiles('benchmarks/v2/second/design.json') != '' }}
+        run: uv run --locked python -m experiments.v2_repeat --design-only
+      - name: Verify each available campaign and the joint report
+        run: |
+          set -euo pipefail
+          for period in first second; do
+            if test -f "benchmarks/v2/$period/report.json"; then
+              uv run --locked python -m experiments.v2_report --run "$period" --check
+            fi
+          done
+          if test -f benchmarks/v2/comparison.json; then
+            uv run --locked python -m experiments.v2_repeat | cmp - benchmarks/v2/comparison.json
+          fi
       - name: Replay the original panel when available
         if: ${{ hashFiles('data/pilot/bars.csv') != '' }}
         run: |
@@ -40,6 +54,7 @@ jobs:
           lake env lean RotationAudit.lean >> audit.txt
           lake env lean DirectedAudit.lean >> audit.txt
           lake env lean InformationValueAudit.lean >> audit.txt
+          lake env lean SupportAudit.lean >> audit.txt
           cat audit.txt
           python3 check_axioms.py < audit.txt
   paper:

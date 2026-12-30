@@ -14,7 +14,7 @@ What is an observation worth in predicting a price? The original paper derives a
 
 ## GTE-ADE V2
 
-Start with the [information plan](docs/information-plan.md), [52-path source registry](docs/source-registry.md), [forensic audit](docs/defects.md), [architecture](docs/architecture.md) and [reproduction guide](docs/v2-runbook.md). The [paired experiment](experiments/information-protocol.md) fixes the forecast target and decision clock while varying two things.
+Start with the [Information Quality Report](docs/information-quality.md), [information plan](docs/information-plan.md), [52-path source registry](docs/source-registry.md), [forensic audit](docs/defects.md), [architecture](docs/architecture.md) and [reproduction guide](docs/v2-runbook.md). The [paired experiment](experiments/information-protocol.md) fixes the forecast target and decision clock while varying two things.
 
 | BTC/USD inputs at the decision | Fixed linear regression | Same regression with directed and tensor features |
 |---|---|---|
@@ -23,6 +23,10 @@ Start with the [information plan](docs/information-plan.md), [52-path source reg
 
 The primary outcome is the five-second change in the median log midquote of Coinbase, Kraken and Bitstamp. No fundamental value is observed. The [comparison with ordinary methods](experiments/v2-protocol.md) also covers one and thirty seconds. Follow the [dated amendment](experiments/v2-amendment.md) for the final estimation and decision rules. It supersedes the initial whitening step. No market alpha claim follows from passing the [synthetic experiments](docs/v2-synthetic.md).
 
+Explore the [two-window study](https://geometric-tensor-economics.vercel.app/information/). The first period determines the primary conclusion. The [later period](experiments/v2-repeat.md) checks how the same fitted rules behave as market conditions change. The two periods share a training sample and receiver. We do not combine their tests.
+
+Run the [offline walkthrough](docs/offline-example.md) to generate artificial order books and trades, reconstruct the measurements, and verify the output of the same forecasting and simulation code. For completed market reports, the [public checks](docs/public-check.md) verify aggregate arithmetic and document what requires private observations.
+
 ### Evidence that motivated the design
 
 * The [hourly follow-up](benchmarks/validation/README.md) reconciles seven trades at half of starting capital. Both sides together cost 70.007 bp of initial capital at 10 bp per side. The net loss was 0.629%. No change beat the fitted ridge forecasts on squared error.
@@ -30,7 +34,7 @@ The primary outcome is the five-second change in the median log midquote of Coin
 * The [ten-second snapshot check](benchmarks/books/README.md) found 783 gross-positive quotes among 1,714 eligible directed comparisons. None covered the assumed fees, adverse fills and rebalancing. Only 97 of 359 transitions met the forecast rules.
 * The [Coinbase delivery comparison](docs/receipt-overlap.md) matched 2,739 trade IDs on two paths. Additional deliveries are evidence about availability. Count each trade once.
 
-The [original model](lean/README.md), [directed comparisons](lean/V2.md) and [information value](lean/InformationValue.md) have separate formal statements. Lean checks algebra and finite-law implications under explicit assumptions. It cannot verify the meaning of a market variable.
+The [original model](lean/README.md), [directed comparisons](lean/V2.md), [information value](lean/InformationValue.md) and [effect of impossible states](lean/Support.md) have 83 audited declarations. Lean checks algebra and finite-law implications under explicit assumptions. It cannot verify the meaning of a market variable.
 
 ## What the pilot found
 
@@ -70,6 +74,7 @@ uv sync --locked --python 3.12
 uv run python -m pytest -q
 uv run ruff check src tests experiments dashboard
 uv run --locked python -m experiments.v2_rehearsal
+uv run --locked python -m experiments.v2_repeat --design-only
 (cd lean && set -e -o pipefail && lake exe cache get && lake build && (for audit in *Audit.lean; do lake env lean "$audit" || exit 1; done) | python3 check_axioms.py)
 (cd paper && latexmk -g -pdf -interaction=nonstopmode -halt-on-error main.tex)
 ```

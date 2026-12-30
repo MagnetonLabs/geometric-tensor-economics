@@ -20,6 +20,21 @@ The command writes a JSON summary to standard output. It exits with a nonzero st
 
 With a trusted digest of the completed report, append `--expect-report-sha256 "$EXPECTED_DIGEST"`. This optional value is the SHA-256 of the parsed report reserialized with Python's `json.dumps(obj, sort_keys=True, separators=(",", ":"), allow_nan=False)` in UTF-8. It differs from the digest of the indented file. The same canonical encoding applies to the links among reports. Code and protocol digests use file bytes, including line endings.
 
+## Compare both periods
+
+The [later-window protocol](../experiments/v2-repeat.md) commits to one primary evaluation and one descriptive stress test. The first command below only verifies consistency among the first request, two seals and method commitment. It can run before any evaluation result exists. The remaining commands require completed reports and a regenerated Markdown table for each period.
+
+~~~sh
+python3 -m experiments.v2_repeat --design-only
+python3 -m experiments.v2_report --run first --check
+python3 -m experiments.v2_report --run second --check
+python3 -m experiments.v2_repeat
+~~~
+
+For each window, `v2_report --check` runs the aggregate checks and compares every byte of the generated Markdown with its published version. The final command checks both aggregate bundles, their common development state, chronology and nonoverlap. It reports any delay, the five signed comparisons, near-boundary Monte Carlo results and the separate decision criteria. Pass `--expect-first` and `--expect-second` with independently recorded canonical report hashes to pin them. A second favorable result cannot repair a failed first test. The comparison has no pooled score.
+
+The [offline walkthrough](offline-example.md) illustrates the checks for one artificial campaign including private-style inputs. The [calibration](calibration-check.md) and [execution](execution-check.md) checks on market recordings need data outside the public release.
+
 ## What the check covers
 
 The required public files live together in `benchmarks/v2/<run>/`.

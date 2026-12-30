@@ -91,18 +91,18 @@ def lifecycle(path, version):
 
 
 def capture_state(now):
-    """Summarize the first campaign from file metadata only, without opening a tape."""
-    results = ROOT / "benchmarks/v2/first"
-    for stem, receipt, step in (
-        ("holdout", "recorded.json", "Evaluation"),
-        ("development", "development-quality.json", "Development"),
+    """Track each recording by its own file metadata and completion marker only."""
+    for stem, run, receipt, step in (
+        ("replication", "second", "recorded.json", "Later window · stress test"),
+        ("holdout", "first", "recorded.json", "Primary evaluation"),
+        ("development", "first", "development-quality.json", "Development"),
     ):
         tape = ROOT / "data/raw/v2" / (stem + ".jsonl.gz")
         if tape.resolve() != tape or not tape.is_file():
             continue
         info = tape.stat()
         start = getattr(info, "st_birthtime", info.st_mtime)
-        marker = results / receipt
+        marker = ROOT / "benchmarks/v2" / run / receipt
         if marker.resolve() == marker and marker.is_file() and marker.stat().st_size:
             state = "Completed"
             caption = (
@@ -159,7 +159,11 @@ def snapshot():
             "Recording",
             start,
             seen,
-            ["docs/v2-stream.md", "experiments/information-protocol.md"],
+            [
+                "docs/v2-stream.md",
+                "experiments/information-protocol.md",
+                "experiments/v2-repeat.md",
+            ],
         )
         jobs[-1]["summary"] = caption
     try:

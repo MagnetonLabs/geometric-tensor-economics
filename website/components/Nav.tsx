@@ -13,6 +13,7 @@ export default function Nav() {
     ["Paper", paperUrl],
     ["Blog", blogUrl],
     ["Experiments", "/experiments/"],
+    ["Information", "/information/"],
     ["Sources", "/sources/"],
     ["Proofs", "/proofs/"],
     ["GTE-ADE", "/engine/"],

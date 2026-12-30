@@ -114,7 +114,8 @@ function renderSummary(raw) {
         ".katex-mathml semantics > :first-child",
       );
       if (!presentation) throw Error("Missing math presentation for " + tex);
-      terms += presentation.textContent;
+      // MathML inserts an invisible function-application separator.
+      terms += presentation.textContent.replaceAll("\u2061", "");
       output.append(...math.childNodes);
     } else if (
       part.startsWith("\x60") &&
@@ -179,6 +180,12 @@ const modules = [
     namespace: "GTE.InformationValue",
     guide: "InformationValue.md",
     topics: new Map([["Index of checked statements", "Value of information"]]),
+  },
+  {
+    name: "Support",
+    namespace: "GTE.Support",
+    guide: "Support.md",
+    topics: new Map([["Audited declarations", "Support and smoothing"]]),
   },
 ];
 

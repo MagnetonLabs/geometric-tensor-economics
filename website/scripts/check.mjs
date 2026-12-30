@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { chromium } from "playwright";
@@ -8,6 +9,13 @@ const dump = process.env.SCREENSHOTS;
 const readJson = (path) =>
   JSON.parse(readFileSync(new URL(path, import.meta.url), "utf8"));
 const proofs = readJson("../generated/proofs.json");
+const bundle = JSON.parse(
+  execFileSync("python3", ["scripts/information.py"], {
+    cwd: new URL("../", import.meta.url),
+    maxBuffer: 2 * 1024 * 1024,
+    encoding: "utf8",
+  }),
+);
 const { sources } = readJson("../../config/information-sources.json");
 const coinbaseTrades = sources.filter(
   (row) => row.lineage === "coinbase.btcusd.trade",
@@ -29,6 +37,186 @@ function waitForSources(page, expected) {
     expected.map((row) => row.id).sort(),
   );
 }
+async function checkInformation(page, width) {
+  const selector = page.getByRole("group", {
+    name: "Choose an evaluation period",
+  });
+  const first = selector.getByRole("button", { name: /Primary evaluation/ });
+  const second = selector.getByRole("button", { name: /Later stress test/ });
+  assert.equal(await first.getAttribute("aria-pressed"), "true");
+  assert.equal(await second.getAttribute("aria-pressed"), "false");
+  assert.equal(
+    await page.getByText(/Synthetic rehearsal/).count(),
+    Number(bundle.synthetic),
+  );
+  assert.equal(
+    await page.getByText(/v2_repeat --design-only/).count(),
+    Number(bundle.scheduled_each !== null),
+  );
+  assert.equal(
+    await page.locator("#window-comparison").count(),
+    Number(Boolean(bundle.comparison)),
+  );
+  if (bundle.comparison) {
+    const labels = {
+      positive: "Repeated positive",
+      negative: "Repeated negative",
+      reversed: "Reversed",
+      unresolved: "Unresolved",
+    };
+    const rows = page.locator("[data-comparison]");
+    assert.equal(await rows.count(), 5);
+    for (const [key, sign] of Object.entries(bundle.comparison.signs)) {
+      const row = page.locator('[data-comparison="' + key + '"]');
+      assert.equal(
+        await row.locator("[data-repeated]").textContent(),
+        labels[sign],
+      );
+      for (const period of ["first", "second"]) {
+        const expected = bundle.studies[period].tests["120"][key];
+        const result = row.locator('[data-window="' + period + '"]');
+        const rounded = (n) =>
+          n === null
+            ? "—"
+            : String(Number(n.toPrecision(5))).replace(/^-/, "−");
+        const interval =
+          expected.lower === null
+            ? "—"
+            : "[" +
+              rounded(expected.lower) +
+              ", " +
+              rounded(expected.upper) +
+              "]";
+        assert.equal(
+          await result.locator("strong").textContent(),
+          (expected.mean > 0 ? "+" : "") + rounded(expected.mean),
+        );
+        assert.equal(await result.locator("div").textContent(), interval);
+        assert.deepEqual(await result.locator("b").allTextContents(), [
+          rounded(expected.family_p),
+          rounded(expected.p_holm),
+        ]);
+      }
+    }
+  }
+  await checkPeriod(page, width, "first");
+  await second.press("Space");
+  await page.locator('[data-period="second"]').waitFor();
+  assert.equal(await second.getAttribute("aria-pressed"), "true");
+  assert.equal(await first.getAttribute("aria-pressed"), "false");
+  await checkPeriod(page, width, "second");
+  await first.click();
+  await page.locator('[data-period="first"]').waitFor();
+}
+async function checkPeriod(page, width, period) {
+  const study = bundle.studies[period];
+  const aggregate = "/tree/main/benchmarks/v2/" + period + "/";
+  assert.equal(
+    await page.locator('main a[href$="' + aggregate + '"]').count(),
+    Number(Boolean(study)),
+  );
+  assert.equal(
+    await page
+      .locator('[data-run="' + period + '"]')
+      .getByText("Awaiting report")
+      .count(),
+    Number(!study),
+  );
+  const button = (name) => page.getByRole("button", { name });
+  const active = page.locator('[data-cell][data-active="true"]');
+  const verifyCells = async (effect, letters) => {
+    await page.locator('[data-effect="' + effect + '"]').waitFor();
+    assert.equal(
+      await active.evaluateAll((nodes) =>
+        nodes.map((n) => n.dataset.cell).join(""),
+      ),
+      letters,
+    );
+  };
+  await verifyCells("data_simple", "AC");
+  await button(/^Add market data to G/).click();
+  await verifyCells("data_advanced", "BD");
+  await button(/^Add G \+ T to prices/).click();
+  await verifyCells("representation_prices", "AB");
+  await button(/^Add G \+ T to all/).click();
+  await verifyCells("representation_rich", "CD");
+  await button(/^Measure the interaction/).click();
+  await verifyCells("interaction", "ABCD");
+  const scores = page.locator("[data-cell] strong");
+  if (!study) {
+    await page.getByText(/Awaiting the final report/).waitFor();
+    assert.equal(await scores.count(), 0);
+    assert.equal(
+      await page.locator("#decisions, #paired, [data-model]").count(),
+      0,
+    );
+    return;
+  }
+  const expectPrimary = async () => {
+    const flags = study.gating;
+    assert.deepEqual(
+      await page.locator("#decisions ~ div b").allTextContents(),
+      [
+        flags.original_gate,
+        flags.jointly_supported_representation,
+        flags.tensor_increment,
+        flags.across_learner_families,
+      ].map((pass) => (pass ? "Met" : "Unmet")),
+    );
+  };
+  for (const suffix of [
+    "/blob/main/docs/information-quality.md",
+    aggregate,
+    "/blob/main/paper/v2/main.pdf",
+  ])
+    await page.locator('main a[href$="' + suffix + '"]').waitFor();
+  await page.getByText(study.report_sha256, { exact: false }).waitFor();
+  if (period === "second")
+    await page.getByText(/These descriptive checks/).waitFor();
+  const expectedScores = async (target, horizon) => {
+    const table = study.scores[target][horizon];
+    const actual = await scores.allTextContents();
+    assert.deepEqual(
+      actual,
+      ["A", "B", "C", "D"].map((key) => {
+        const mse = table[key].mse_bp2;
+        return mse === null ? "—" : String(Number(mse.toPrecision(5)));
+      }),
+    );
+    assert.equal(await page.locator("[data-model]").count(), 13);
+  };
+  await expectedScores("consensus", "5");
+  await expectPrimary();
+  await button(/^300 s$/).click();
+  await page.getByText(/Sensitivity only · 300/).waitFor();
+  await expectPrimary();
+  await button(/^Coinbase$/).click();
+  await page.getByText(/Coinbase tracks/).waitFor();
+  await expectedScores("coinbase", "5");
+  assert.equal(await page.locator("#decisions, #paired").count(), 0);
+  await button(/^30 s$/).click();
+  await page.getByText("Scored at 30 s", { exact: false }).waitFor();
+  await expectedScores("coinbase", "30");
+  await button(/^1 s$/).click();
+  await page.getByText("Scored at 1 s", { exact: false }).waitFor();
+  await expectedScores("coinbase", "1");
+  await button(/^Consensus$/).click();
+  await page.locator("#paired").waitFor();
+  await expectedScores("consensus", "1");
+  await button(/^30 s$/).click();
+  await page.getByText("Scored at 30 s", { exact: false }).waitFor();
+  await expectedScores("consensus", "30");
+  assert.equal(await page.locator("#decisions").count(), 0);
+  await button(/^5 s$/).click();
+  await page.locator("#decisions").waitFor();
+  await button(/^120 s$/).click();
+  await page.getByText(/Primary block length · 120/).waitFor();
+  for (const item of await page.locator("main details summary").all())
+    if (!(await item.evaluate((e) => e.parentElement.open))) await item.click();
+  assert.ok(
+    (await page.evaluate(() => document.documentElement.scrollWidth)) <= width,
+  );
+}
 if (dump) mkdirSync(dump, { recursive: true });
 const routes = [
   "/",
@@ -38,8 +226,9 @@ const routes = [
   "/proofs/",
   "/engine/",
   "/sources/",
+  "/information/",
 ];
-const widths = (process.env.WIDTHS || "1440,375,390,430,768,1024")
+const widths = (process.env.WIDTHS || "1440,375,390,430,768,1024,1060")
   .split(",")
   .map(Number);
 const browser = await chromium.launch(
@@ -123,6 +312,9 @@ try {
           await page
             .getByRole("link", { name: "Paper", exact: true })
             .waitFor();
+          await page
+            .getByRole("link", { name: "Information", exact: true })
+            .waitFor();
           await page.keyboard.press("Escape");
           assert.equal(
             await page
@@ -194,6 +386,17 @@ try {
           .getByRole("searchbox")
           .fill("GTE.InformationValue.information_without_mean_gain");
         await page.getByText("1 theorem", { exact: true }).waitFor();
+        await page.getByRole("searchbox").fill("GTE.Support.leader_limit");
+        await page
+          .getByRole("heading", { name: "leader_limit", exact: true })
+          .waitFor();
+        await page.getByText("1 theorem", { exact: true }).waitFor();
+        await page.getByRole("searchbox").fill("log(9)/3");
+        await page
+          .getByRole("heading", { name: "leader_limit", exact: true })
+          .waitFor();
+      } else if (route === "/information/") {
+        await checkInformation(page, width);
       } else if (route === "/sources/") {
         const search = page.getByRole("searchbox");
         await waitForSources(page, sources);

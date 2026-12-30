@@ -1,6 +1,6 @@
 name = "GTE"
 version = "0.1.0"
-defaultTargets = ["GTE", "Rotation", "Directed", "InformationValue"]
+defaultTargets = ["GTE", "Rotation", "Directed", "InformationValue", "Support"]
 
 [[require]]
 name = "mathlib"
@@ -18,3 +18,6 @@ name = "Directed"
 
 [[lean_lib]]
 name = "InformationValue"
+
+[[lean_lib]]
+name = "Support"

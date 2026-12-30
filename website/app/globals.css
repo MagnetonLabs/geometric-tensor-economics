@@ -576,6 +576,15 @@ input:focus-visible,
     padding: 12px 15px;
   }
 }
+@media (min-width: 931px) and (max-width: 1030px) {
+  .mast nav {
+    gap: 13px;
+    font-size: 13px;
+  }
+  .mast .github {
+    padding-left: 14px;
+  }
+}
 @media (max-width: 930px) {
   .nav-toggle {
     display: flex;

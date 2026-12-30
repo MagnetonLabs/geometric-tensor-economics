@@ -1,0 +1,733 @@
+{
+  "all_inputs": {
+    "basis_bp": {
+      "coinbase_minus_bitstamp": {
+        "mean": -0.008386386851812365,
+        "n": 5018,
+        "p05": -1.102888372369489,
+        "p50": 0.005150259821675718,
+        "p95": 1.1180578107050676
+      },
+      "coinbase_minus_kraken": {
+        "mean": 0.0547857742579436,
+        "n": 5018,
+        "p05": -1.635388244286878,
+        "p50": 0.029777109622955322,
+        "p95": 1.8545455298706655
+      },
+      "kraken_minus_bitstamp": {
+        "mean": -0.06317216110975596,
+        "n": 5018,
+        "p05": -1.8282422530464828,
+        "p50": -0.0728403440589318,
+        "p95": 1.687051533954218
+      }
+    },
+    "horizons": {
+      "1": {
+        "beyond_end": 1,
+        "coinbase_path_intact_but_excluded": 50,
+        "disjoint_median_venues": 1415,
+        "endpoint_median": {
+          "n": 4966,
+          "share": {
+            "bitstamp": 0.3792790978654853,
+            "coinbase": 0.3927708417237213,
+            "kraken": 0.22795006041079338
+          },
+          "ties": 19,
+          "unique": {
+            "bitstamp": 1874,
+            "coinbase": 1941,
+            "kraken": 1132
+          }
+        },
+        "flat_median": 2471,
+        "initial_median": {
+          "n": 4966,
+          "share": {
+            "bitstamp": 0.3788763592428514,
+            "coinbase": 0.3931735803463552,
+            "kraken": 0.22795006041079338
+          },
+          "ties": 19,
+          "unique": {
+            "bitstamp": 1872,
+            "coinbase": 1943,
+            "kraken": 1132
+          }
+        },
+        "inputs": 5018,
+        "interrupted": 51,
+        "interrupted_by": {
+          "bitstamp": 3,
+          "coinbase": 1,
+          "kraken": 47
+        },
+        "matched": 4966,
+        "variation_bp": {
+          "interrupted": {
+            "mean": 0.8337075326657017,
+            "n": 51,
+            "p05": 0.0,
+            "p50": 0.0,
+            "p95": 6.037307435374025
+          },
+          "matched": {
+            "mean": 1.7240685196962129,
+            "n": 4966,
+            "p05": 0.0,
+            "p50": 0.3124680795086685,
+            "p95": 7.799836031217799
+          }
+        }
+      },
+      "30": {
+        "beyond_end": 30,
+        "coinbase_path_intact_but_excluded": 1090,
+        "disjoint_median_venues": 2417,
+        "endpoint_median": {
+          "n": 3868,
+          "share": {
+            "bitstamp": 0.3717683557394002,
+            "coinbase": 0.4046018614270941,
+            "kraken": 0.22362978283350568
+          },
+          "ties": 14,
+          "unique": {
+            "bitstamp": 1431,
+            "coinbase": 1558,
+            "kraken": 865
+          }
+        },
+        "flat_median": 11,
+        "initial_median": {
+          "n": 3868,
+          "share": {
+            "bitstamp": 0.3706049638055843,
+            "coinbase": 0.40524819027921405,
+            "kraken": 0.22414684591520165
+          },
+          "ties": 19,
+          "unique": {
+            "bitstamp": 1424,
+            "coinbase": 1558,
+            "kraken": 867
+          }
+        },
+        "inputs": 5018,
+        "interrupted": 1120,
+        "interrupted_by": {
+          "bitstamp": 68,
+          "coinbase": 30,
+          "kraken": 1000,
+          "kraken+bitstamp": 22
+        },
+        "matched": 3868,
+        "variation_bp": {
+          "interrupted": {
+            "mean": 1.0999789038170145,
+            "n": 1120,
+            "p05": 0.0,
+            "p50": 0.10535300897624314,
+            "p95": 5.513846224923725
+          },
+          "matched": {
+            "mean": 1.9016842916475993,
+            "n": 3868,
+            "p05": 0.0,
+            "p50": 0.40196591666234704,
+            "p95": 8.577458243461793
+          }
+        }
+      },
+      "5": {
+        "beyond_end": 5,
+        "coinbase_path_intact_but_excluded": 230,
+        "disjoint_median_venues": 2632,
+        "endpoint_median": {
+          "n": 4778,
+          "share": {
+            "bitstamp": 0.3766220175805777,
+            "coinbase": 0.3960862285475094,
+            "kraken": 0.22729175387191294
+          },
+          "ties": 19,
+          "unique": {
+            "bitstamp": 1790,
+            "coinbase": 1883,
+            "kraken": 1086
+          }
+        },
+        "flat_median": 521,
+        "initial_median": {
+          "n": 4778,
+          "share": {
+            "bitstamp": 0.3741105064880703,
+            "coinbase": 0.3960862285475094,
+            "kraken": 0.22980326496442027
+          },
+          "ties": 19,
+          "unique": {
+            "bitstamp": 1778,
+            "coinbase": 1883,
+            "kraken": 1098
+          }
+        },
+        "inputs": 5018,
+        "interrupted": 235,
+        "interrupted_by": {
+          "bitstamp": 15,
+          "coinbase": 5,
+          "kraken": 215
+        },
+        "matched": 4778,
+        "variation_bp": {
+          "interrupted": {
+            "mean": 0.8382418562657099,
+            "n": 235,
+            "p05": 0.0,
+            "p50": 0.0,
+            "p95": 4.377262781343945
+          },
+          "matched": {
+            "mean": 1.7592011232288038,
+            "n": 4778,
+            "p05": 0.0,
+            "p50": 0.33654937526683637,
+            "p95": 7.960857159664009
+          }
+        }
+      }
+    },
+    "median": {
+      "n": 5018,
+      "share": {
+        "bitstamp": 0.37993224392188124,
+        "coinbase": 0.3926863292148266,
+        "kraken": 0.22738142686329216
+      },
+      "ties": 19,
+      "unique": {
+        "bitstamp": 1897,
+        "coinbase": 1961,
+        "kraken": 1141
+      }
+    },
+    "start_index": 0
+  },
+  "power": {
+    "combined": {
+      "18": {
+        "detectable_bp2": 0.025905236630561265,
+        "detectable_percent_of_reference": 0.9657969776280372,
+        "family": 18,
+        "required_seconds": 28560,
+        "scheduled": 30600,
+        "status": "ok"
+      },
+      "23": {
+        "detectable_bp2": 0.02640582506482518,
+        "detectable_percent_of_reference": 0.9844598759347556,
+        "family": 23,
+        "required_seconds": 29760,
+        "scheduled": 30600,
+        "status": "ok"
+      }
+    },
+    "data_advanced": {
+      "23": {
+        "detectable_bp2": 0.10223020854473706,
+        "detectable_percent_of_reference": 3.943236271656839,
+        "family": 23,
+        "required_seconds": 475920,
+        "scheduled": 30600,
+        "status": "ok"
+      },
+      "5": {
+        "detectable_bp2": 0.08942060122152212,
+        "detectable_percent_of_reference": 3.4491425107067384,
+        "family": 5,
+        "required_seconds": 364080,
+        "scheduled": 30600,
+        "status": "ok"
+      }
+    },
+    "data_simple": {
+      "23": {
+        "detectable_bp2": 0.10029608326870401,
+        "detectable_percent_of_reference": 3.8686329518460973,
+        "family": 23,
+        "required_seconds": 458040,
+        "scheduled": 30600,
+        "status": "ok"
+      },
+      "5": {
+        "detectable_bp2": 0.08772882491114775,
+        "detectable_percent_of_reference": 3.3838871052296122,
+        "family": 5,
+        "required_seconds": 350400,
+        "scheduled": 30600,
+        "status": "ok"
+      }
+    },
+    "interaction": {
+      "23": {
+        "detectable_bp2": 0.020764691058194337,
+        "detectable_percent_of_reference": 0.8009382365153712,
+        "family": 23,
+        "required_seconds": 19680,
+        "scheduled": 30600,
+        "status": "ok"
+      },
+      "5": {
+        "detectable_bp2": 0.018162842324540008,
+        "detectable_percent_of_reference": 0.7005794047575312,
+        "family": 5,
+        "required_seconds": 15120,
+        "scheduled": 30600,
+        "status": "ok"
+      }
+    },
+    "representation_prices": {
+      "23": {
+        "detectable_bp2": 0.028689524485314966,
+        "detectable_percent_of_reference": 1.106615893457502,
+        "family": 23,
+        "required_seconds": 37560,
+        "scheduled": 30600,
+        "status": "ok"
+      },
+      "5": {
+        "detectable_bp2": 0.02509468155015826,
+        "detectable_percent_of_reference": 0.9679551663142529,
+        "family": 5,
+        "required_seconds": 28680,
+        "scheduled": 30600,
+        "status": "ok"
+      }
+    },
+    "representation_rich": {
+      "23": {
+        "detectable_bp2": 0.03159909347584881,
+        "detectable_percent_of_reference": 1.1685155926449038,
+        "family": 23,
+        "required_seconds": 41880,
+        "scheduled": 30600,
+        "status": "ok"
+      },
+      "5": {
+        "detectable_bp2": 0.027639676930023678,
+        "detectable_percent_of_reference": 1.0220987349869766,
+        "family": 5,
+        "required_seconds": 32040,
+        "scheduled": 30600,
+        "status": "ok"
+      }
+    }
+  },
+  "run": "first",
+  "scheduled": 5400,
+  "schema": 1,
+  "scope": "Descriptive measurement diagnostics only. No parameter changes or new tests.",
+  "seal_sha256": "27d6c56c60ea6b2f8cddb84449778055af7d28537725bbf1b031b32226793fe2",
+  "stage": "development",
+  "tape_sha256": "3f19126f514206af4dd6439707f9020df6086c56bceab68640f4292ab3991bfb",
+  "trigger_diagnostics": {
+    "A": {
+      "attempts": 0,
+      "eligible": 333,
+      "forecast_rms_bp": 0.32384517902112875,
+      "maximum_absolute_bp": 1.4310253108024258,
+      "scheduled": 360
+    },
+    "B": {
+      "attempts": 0,
+      "eligible": 333,
+      "forecast_rms_bp": 0.43073515326544215,
+      "maximum_absolute_bp": 2.919723367328403,
+      "scheduled": 360
+    },
+    "C": {
+      "attempts": 0,
+      "eligible": 333,
+      "forecast_rms_bp": 0.5792734271110928,
+      "maximum_absolute_bp": 1.6116588796184614,
+      "scheduled": 360
+    },
+    "D": {
+      "attempts": 0,
+      "eligible": 333,
+      "forecast_rms_bp": 0.6926270968937466,
+      "maximum_absolute_bp": 3.4471371497080754,
+      "scheduled": 360
+    },
+    "boost": {
+      "attempts": 0,
+      "eligible": 333,
+      "forecast_rms_bp": 0.6054534316574599,
+      "maximum_absolute_bp": 1.9896884616007051,
+      "scheduled": 360
+    },
+    "boost_gte": {
+      "attempts": 0,
+      "eligible": 333,
+      "forecast_rms_bp": 0.5663343882168008,
+      "maximum_absolute_bp": 2.144560357358426,
+      "scheduled": 360
+    },
+    "geometry": {
+      "attempts": 0,
+      "eligible": 333,
+      "forecast_rms_bp": 0.6394438102070819,
+      "maximum_absolute_bp": 2.283303942904645,
+      "scheduled": 360
+    },
+    "gte": {
+      "attempts": 0,
+      "eligible": 333,
+      "forecast_rms_bp": 0.6560240479344759,
+      "maximum_absolute_bp": 2.1162077799711114,
+      "scheduled": 360
+    },
+    "imbalance": {
+      "attempts": 0,
+      "eligible": 333,
+      "forecast_rms_bp": 0.3251145074988286,
+      "maximum_absolute_bp": 0.7065815657423712,
+      "scheduled": 360
+    },
+    "kalman": {
+      "attempts": 0,
+      "eligible": 333,
+      "forecast_rms_bp": 0.5866980241487745,
+      "maximum_absolute_bp": 3.4121077221934684,
+      "scheduled": 360
+    },
+    "lead_lag": {
+      "attempts": 0,
+      "eligible": 333,
+      "forecast_rms_bp": 0.08862986939447497,
+      "maximum_absolute_bp": 0.5451320600218238,
+      "scheduled": 360
+    },
+    "linear": {
+      "attempts": 0,
+      "eligible": 333,
+      "forecast_rms_bp": 0.5737501982065843,
+      "maximum_absolute_bp": 1.7253095586947,
+      "scheduled": 360
+    },
+    "prices_depth": {
+      "attempts": 0,
+      "eligible": 333,
+      "forecast_rms_bp": 0.5064564759328143,
+      "maximum_absolute_bp": 1.6097459628783222,
+      "scheduled": 360
+    },
+    "prices_depth_quotes": {
+      "attempts": 0,
+      "eligible": 333,
+      "forecast_rms_bp": 0.5317492548456582,
+      "maximum_absolute_bp": 1.6996160536127594,
+      "scheduled": 360
+    },
+    "product": {
+      "attempts": 0,
+      "eligible": 333,
+      "forecast_rms_bp": 0.5828278968199542,
+      "maximum_absolute_bp": 1.6484148999740176,
+      "scheduled": 360
+    },
+    "raw_spread": {
+      "attempts": 0,
+      "eligible": 333,
+      "forecast_rms_bp": 0.7095287186729193,
+      "maximum_absolute_bp": 2.0988617569673806,
+      "scheduled": 360
+    },
+    "tensor": {
+      "attempts": 0,
+      "eligible": 333,
+      "forecast_rms_bp": 0.591742967855066,
+      "maximum_absolute_bp": 1.690708308063326,
+      "scheduled": 360
+    },
+    "var": {
+      "attempts": 0,
+      "eligible": 333,
+      "forecast_rms_bp": 0.14909914183737996,
+      "maximum_absolute_bp": 0.7206989406832149,
+      "scheduled": 360
+    },
+    "volume": {
+      "attempts": 0,
+      "eligible": 333,
+      "forecast_rms_bp": 0.713128197952623,
+      "maximum_absolute_bp": 3.9042809604870854,
+      "scheduled": 360
+    },
+    "without_bitstamp": {
+      "attempts": 0,
+      "eligible": 333,
+      "forecast_rms_bp": 0.5631456190647899,
+      "maximum_absolute_bp": 1.5520638381699916,
+      "scheduled": 360
+    },
+    "without_coinbase": {
+      "attempts": 0,
+      "eligible": 333,
+      "forecast_rms_bp": 0.4739692606663987,
+      "maximum_absolute_bp": 1.546543066410542,
+      "scheduled": 360
+    },
+    "without_depth": {
+      "attempts": 0,
+      "eligible": 333,
+      "forecast_rms_bp": 0.4307457642993736,
+      "maximum_absolute_bp": 1.4670509328111003,
+      "scheduled": 360
+    },
+    "without_kraken": {
+      "attempts": 0,
+      "eligible": 333,
+      "forecast_rms_bp": 0.5422346943606368,
+      "maximum_absolute_bp": 2.1087484346677368,
+      "scheduled": 360
+    },
+    "without_quotes": {
+      "attempts": 0,
+      "eligible": 333,
+      "forecast_rms_bp": 0.5598177645664797,
+      "maximum_absolute_bp": 1.6943497763341395,
+      "scheduled": 360
+    },
+    "without_trades": {
+      "attempts": 0,
+      "eligible": 333,
+      "forecast_rms_bp": 0.5317492548456582,
+      "maximum_absolute_bp": 1.6996160536127594,
+      "scheduled": 360
+    },
+    "zero": {
+      "attempts": 0,
+      "eligible": 333,
+      "forecast_rms_bp": 0.0,
+      "maximum_absolute_bp": 0.0,
+      "scheduled": 360
+    }
+  },
+  "validation": {
+    "basis_bp": {
+      "coinbase_minus_bitstamp": {
+        "mean": -0.11974427584201042,
+        "n": 3277,
+        "p05": -1.1795761632820356,
+        "p50": -0.12109688326017931,
+        "p95": 1.0137278538983072
+      },
+      "coinbase_minus_kraken": {
+        "mean": 0.03293520435740082,
+        "n": 3277,
+        "p05": -1.6747796654090052,
+        "p50": 0.027804485260276124,
+        "p95": 1.726131133531453
+      },
+      "kraken_minus_bitstamp": {
+        "mean": -0.15267948019941124,
+        "n": 3277,
+        "p05": -1.7493642897170503,
+        "p50": -0.17934267199598253,
+        "p95": 1.5629585652495734
+      }
+    },
+    "horizons": {
+      "1": {
+        "beyond_end": 1,
+        "coinbase_path_intact_but_excluded": 43,
+        "disjoint_median_venues": 809,
+        "endpoint_median": {
+          "n": 3233,
+          "share": {
+            "bitstamp": 0.3920507268790597,
+            "coinbase": 0.37194556139808227,
+            "kraken": 0.23600371172285803
+          },
+          "ties": 11,
+          "unique": {
+            "bitstamp": 1262,
+            "coinbase": 1197,
+            "kraken": 763
+          }
+        },
+        "flat_median": 1824,
+        "initial_median": {
+          "n": 3233,
+          "share": {
+            "bitstamp": 0.3914321064027219,
+            "coinbase": 0.37256418187442003,
+            "kraken": 0.23600371172285803
+          },
+          "ties": 11,
+          "unique": {
+            "bitstamp": 1260,
+            "coinbase": 1199,
+            "kraken": 763
+          }
+        },
+        "inputs": 3277,
+        "interrupted": 43,
+        "interrupted_by": {
+          "bitstamp": 1,
+          "kraken": 42
+        },
+        "matched": 3233,
+        "variation_bp": {
+          "interrupted": {
+            "mean": 0.18672389700293993,
+            "n": 43,
+            "p05": 0.0,
+            "p50": 0.0,
+            "p95": 1.375881793108049
+          },
+          "matched": {
+            "mean": 1.141036540920471,
+            "n": 3233,
+            "p05": 0.0,
+            "p50": 0.14363339341350173,
+            "p95": 5.329572830854045
+          }
+        }
+      },
+      "30": {
+        "beyond_end": 30,
+        "coinbase_path_intact_but_excluded": 909,
+        "disjoint_median_venues": 1471,
+        "endpoint_median": {
+          "n": 2338,
+          "share": {
+            "bitstamp": 0.3763900769888794,
+            "coinbase": 0.39221556886227543,
+            "kraken": 0.23139435414884515
+          },
+          "ties": 6,
+          "unique": {
+            "bitstamp": 877,
+            "coinbase": 914,
+            "kraken": 541
+          }
+        },
+        "flat_median": 8,
+        "initial_median": {
+          "n": 2338,
+          "share": {
+            "bitstamp": 0.3864414029084688,
+            "coinbase": 0.3761762189905902,
+            "kraken": 0.23738237810094098
+          },
+          "ties": 11,
+          "unique": {
+            "bitstamp": 898,
+            "coinbase": 874,
+            "kraken": 555
+          }
+        },
+        "inputs": 3277,
+        "interrupted": 909,
+        "interrupted_by": {
+          "bitstamp": 30,
+          "kraken": 879
+        },
+        "matched": 2338,
+        "variation_bp": {
+          "interrupted": {
+            "mean": 0.8440659371948207,
+            "n": 909,
+            "p05": 0.0,
+            "p50": 0.04940419060642574,
+            "p95": 4.226968080487048
+          },
+          "matched": {
+            "mean": 1.2460188994215333,
+            "n": 2338,
+            "p05": 0.0,
+            "p50": 0.1821693693856682,
+            "p95": 5.765858380530767
+          }
+        }
+      },
+      "5": {
+        "beyond_end": 5,
+        "coinbase_path_intact_but_excluded": 199,
+        "disjoint_median_venues": 1663,
+        "endpoint_median": {
+          "n": 3073,
+          "share": {
+            "bitstamp": 0.3877318581191019,
+            "coinbase": 0.37699316628701596,
+            "kraken": 0.2352749755938822
+          },
+          "ties": 11,
+          "unique": {
+            "bitstamp": 1186,
+            "coinbase": 1153,
+            "kraken": 723
+          }
+        },
+        "flat_median": 451,
+        "initial_median": {
+          "n": 3073,
+          "share": {
+            "bitstamp": 0.3831760494630654,
+            "coinbase": 0.37601692157500816,
+            "kraken": 0.24080702896192646
+          },
+          "ties": 11,
+          "unique": {
+            "bitstamp": 1172,
+            "coinbase": 1150,
+            "kraken": 740
+          }
+        },
+        "inputs": 3277,
+        "interrupted": 199,
+        "interrupted_by": {
+          "bitstamp": 5,
+          "kraken": 194
+        },
+        "matched": 3073,
+        "variation_bp": {
+          "interrupted": {
+            "mean": 0.5001007468774,
+            "n": 199,
+            "p05": 0.0,
+            "p50": 0.0,
+            "p95": 2.928902153275376
+          },
+          "matched": {
+            "mean": 1.1700900311652227,
+            "n": 3073,
+            "p05": 0.0,
+            "p50": 0.1616874089789069,
+            "p95": 5.563036225707718
+          }
+        }
+      }
+    },
+    "median": {
+      "n": 3277,
+      "share": {
+        "bitstamp": 0.39319499542264263,
+        "coinbase": 0.3718339945071712,
+        "kraken": 0.23497101007018614
+      },
+      "ties": 11,
+      "unique": {
+        "bitstamp": 1283,
+        "coinbase": 1213,
+        "kraken": 770
+      }
+    },
+    "start_index": 1800
+  }
+}

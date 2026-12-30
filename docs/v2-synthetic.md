@@ -29,7 +29,7 @@ The probability of a flat response in each stress test is independent of the inp
 ## What the models see
 
 * All estimators receive the same schedule. The ordinary regression features include the three message codes (sign plus one), imbalances, six-state contexts formed by the current return sign and the sign of imbalance, and five one-second returns up to and including each decision for each venue.
-* [The conditional estimator](../src/gte_ade/v2/information.py) fits the same smoothed laws and centered interaction tensor as in V2. G contains the directed law features. The distributional distance matrix has zero columns because there are no books. T contains the contractions of the three-way log-count interaction.
+* [The conditional estimator](../src/gte_ade/v2/information.py) fits the same smoothed laws and centered interaction tensor as in V2. G contains each source's conditional KL divergence, the change in up-minus-down probability and the change in flat probability relative to the target's own law. For each of the three targets it also contains a Hellinger distance between the two single-source laws. The distributional distance matrix has zero columns because there are no books. T contains the contractions of the three-way log-count interaction.
 * [The forecasting module](../src/gte_ade/v2/predict.py) uses fixed settings and training-only transformations. The simulation slices the path at the training cutoff before computing training changes. All models forecast the same later pulses, with no refitting on the test sample.
 * Each synthetic run uses 2,400 training and 1,200 subsequent test pulses. This retains the initial simulation schedule, including early law estimates. The market study separately excludes the first 300 elapsed seconds from second-stage training. Seeds 1729 through 1736 align the draws within the three original scenarios and within the two stress tests. Each scenario receives its own fit. A separate exploratory comparator gives ordinary ridge the product $A B$ as one more column. That comparator uses knowledge of the simulated mechanism.
 
@@ -50,7 +50,20 @@ The table gives the mean of the eight test MSEs in bp². The report includes the
 | Trees + G + T | 1.0145 | 0.3810 | 0.3812 | 0.8218 | 1.0091 |
 | Ridge + explicit product | 1.0049 | 0.3746 | 0.3736 | 0.8093 | 0.9999 |
 
-On the planted joint sign, adding G alone still increases ridge MSE by 0.0119 bp² after removing whitening. Scaling a noisy Hellinger column before residualization can give it appreciable weight. The experiment does not isolate that scaling effect.
+On the planted joint sign, adding G alone increased ridge MSE by 0.0120 bp² after removing whitening. We followed up with [input deletions](../experiments/support_check.py) on the **same** test paths, after inspecting these synthetic results. Positive entries below mean an increase in MSE. Each number is the eight-seed mean for ridge with G minus ordinary ridge. No market model changed.
+
+| Regression rows excluded | Hellinger features | Independent | Joint sign |
+|---|---|---:|---:|
+| None | All three | 0.00146 | 0.01195 |
+| None | Omitted | 0.00186 | 0.00252 |
+| First 300 seconds | All three | 0.00199 | 0.01350 |
+| First 300 seconds | Omitted | 0.00226 | 0.00284 |
+
+The exclusion removes 49 pulses at seconds 6 through 294 from downstream fitting. Their counts remain available as history. Overall, removing the Hellinger columns mattered more than delaying regression in the joint-sign example. This comparison cannot isolate an effect of scaling. With T already present the mean change from G on all joint-sign rows was −0.00009 bp². The [per-seed diagnostic](../benchmarks/v2/synthetic-support.json) reports all four fits. The planted interaction was balanced and strong, without flats or main effects. Recovery of weak interactions mixed with dominant main effects remains untested.
+
+~~~sh
+uv run --locked python -m experiments.support_check
+~~~
 
 For independent outcomes, no change had lower mean error than every fitted forecast. Ordinary ridge could already extract the leader. When the interaction was planted, giving ridge the known product directly achieved slightly lower mean error than the learned tensor. In all 40 runs, substituting exact copies of ordinary columns for G and T produced zero added rank and a maximum forecast change of 0 bp.
 
@@ -80,6 +93,15 @@ Training occupancy is counted before adding half-counts. Target 0 has 54 context
 | RMS directional coordinate | 0.413 | 0.366 |
 
 Both stress tests produced substantial fitted interaction coordinates even though the true conditional distribution has none. The three original binary scenarios also have 30 empty combinations per run. Those correspond to impossible neutral source messages and account for zero test rows. In the ternary scenarios, genuinely possible pairs can go unseen.
+
+Empty combinations can still change the value at **observed** combinations. Mean test root mean squares across the eight runs were as follows.
+
+| Coordinate | Independent | Leader | Joint sign | Correlated main | Rare flat |
+|---|---:|---:|---:|---:|---:|
+| Flat | 0.343 | 0.310 | 0.310 | 0.392 | 1.452 |
+| Direction | 0.111 | 0.759 | 2.201 | 0.413 | 0.366 |
+
+For the leader, conditional up versus down log odds approach $a\log 9$ for the four observed sign pairs. The half-count gives zero log odds to the empty neutral row and column. Uniform centering over all three values of $B$ subtracts $(2/3)a\log 9$. The average over $A$ is zero. The remaining directional coordinate approaches $a(\log 9)/3$ even though $B$ adds no information. This artifact survives arbitrary increases in data volume with the same support. The deterministic check with precisely 9 correct signs per error gives 0.6153 at the positive corner with ten observations per occupied pair, and 0.7324 with ten million. Centering the same table over the two possible values per message gives zero to numerical precision. Excluding impossible levels requires knowledge of the support. An unobserved market state could still be possible.
 
 Two deterministic examples in the report isolate the effect of smoothing. Let $C$ subtract the uniform mean along each of the two message axes and the outcome axis, and write $\widehat\Gamma=C\log(N+0.5)$. The flat coordinate is the middle outcome and the directional coordinate is the up value minus the down value.
 
