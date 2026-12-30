@@ -16,7 +16,10 @@ END = "2026-12-29"
 
 def fetch(directory=Path("data/raw"), start=START, end=END):
     directory.mkdir(exist_ok=True, parents=True)
-    hours = pd.date_range(start, end, tz="UTC", freq="h", inclusive="left")
+    bounds = pd.to_datetime([start, end], utc=True, format="mixed")
+    if bounds.hasnans or not bounds.floor("h").equals(bounds):
+        raise ValueError("Expected exact UTC hour boundaries")
+    hours = pd.date_range(*bounds, freq="h", inclusive="left")
     if not len(hours) or hours[-1] + pd.Timedelta(hours=1) > pd.Timestamp.now(tz="UTC"):
         raise ValueError("Need a nonempty window of completed bars")
     series = {}
@@ -47,7 +50,10 @@ def fetch(directory=Path("data/raw"), start=START, end=END):
 
     def add(venue, values):
         frame = pd.DataFrame(values, columns=["time", "close", "volume"])
-        frame.index = pd.to_datetime(frame.pop("time").astype(int), unit="s", utc=True)
+        stamps = pd.to_numeric(frame.pop("time"), errors="raise")
+        if not (stamps % 3600 == 0).all():
+            raise ValueError(f"{venue} candle not on an exact UTC hour")
+        frame.index = pd.to_datetime(stamps.astype(int), unit="s", utc=True)
         frame = frame.astype(float)
         frame = frame.loc[frame.index.isin(hours)].sort_index()
         if frame.index.has_duplicates:
@@ -120,8 +126,10 @@ def fetch(directory=Path("data/raw"), start=START, end=END):
 
 def validate(frame):
     if (
-        len(frame) < 2
+        not isinstance(frame.index, pd.DatetimeIndex)
+        or len(frame) < 2
         or str(frame.index.tz) != "UTC"
+        or not frame.index.floor("h").equals(frame.index)
         or not (frame.index.to_series().diff().iloc[1:] == pd.Timedelta(hours=1)).all()
     ):
         raise ValueError("Need contiguous, ordered, unique UTC hours")

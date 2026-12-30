@@ -9,6 +9,7 @@ __pycache__/
 .lake/
 data/raw/
 sources/
+!website/app/sources/
 prompts/
 references/
 settings/

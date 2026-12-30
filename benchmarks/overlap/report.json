@@ -1,0 +1,146 @@
+{
+  "archive_sha256": "a4e4de1dcf754ec4367ed8ed8bb5995db47b9374ba7a9145ef8284f87a3c0ae6",
+  "fields": {
+    "different_ms_under_1ms": 1,
+    "different_time_same_ms": 1304,
+    "exact_match": 1434,
+    "exact_source_time": 1434,
+    "maker_side_mismatch": 0,
+    "price_mismatch": 0,
+    "same_price_size_side": 2739,
+    "size_mismatch": 0,
+    "time_gap_at_least_1ms": 0
+  },
+  "first_path": {
+    "rest": 0,
+    "tied": 0,
+    "websocket": 2739
+  },
+  "overlap": {
+    "both": 2739,
+    "both_fraction": 1.0,
+    "compared": 2739,
+    "excluded_conflicting_pairs": 0,
+    "integers_absent_on_both": 0,
+    "rest_only": 0,
+    "union": 2739,
+    "websocket_only": 0,
+    "ws_only_inside_page_range": 0,
+    "ws_only_possible_page_truncation": 0,
+    "ws_only_unresolved": 0
+  },
+  "plan": {
+    "limit": 500,
+    "pair": "BTC-USD",
+    "period": 3,
+    "rest": "https://api.exchange.coinbase.com/products/BTC-USD/trades",
+    "seconds": 180,
+    "trim": 15,
+    "ws": "wss://ws-feed.exchange.coinbase.com"
+  },
+  "protocol_sha256": "f90f50c27fb6ab32847c34692ff92f685fdc2314199f47a25a92c48e4c720fa5",
+  "rest": {
+    "all_conflicting_deliveries": 0,
+    "all_deliveries": 30000,
+    "all_distinct_ids": 3793,
+    "all_first_timestamp_digits": {
+      "3": 3,
+      "6": 3790
+    },
+    "all_repeats_of_first": 26207,
+    "edge_ids_removed": 1054,
+    "first_apparent_age_ms": {
+      "max": 7899.698,
+      "median": 4041.83,
+      "min": 315.539,
+      "n": 2739,
+      "p05": 1350.8055000000002,
+      "p95": 6698.4906
+    },
+    "first_fresh": 83,
+    "first_maker_buy": 1357,
+    "first_maker_sell": 1382,
+    "first_negative": 0,
+    "first_over_second": 2656,
+    "interior_conflicting_deliveries": 0,
+    "interior_conflicting_ids": 0,
+    "interior_ids": 2739,
+    "interior_repeats_of_first": 18704
+  },
+  "rest_minus_ws_first_receipt_ms": {
+    "max": 7855.655292,
+    "median": 3984.918167,
+    "min": 269.56175,
+    "n": 2739,
+    "p05": 1305.4030500000001,
+    "p95": 6624.936208299999
+  },
+  "rest_minus_ws_source_ms": {
+    "max": 0.001,
+    "median": 0.0,
+    "min": 0.0,
+    "n": 2739,
+    "p05": 0.0,
+    "p95": 0.001
+  },
+  "rest_source_one_microsecond_later": 1305,
+  "start_utc": "2026-12-30T06:03:00.058252+00:00",
+  "transport": {
+    "adjacent_successful_poll_pairs": 59,
+    "envelopes": 3537,
+    "failures": {},
+    "final_marker_elapsed_s": 180.086922459,
+    "full_pages": 60,
+    "heartbeat_intervals_over_two_seconds": 0,
+    "heartbeats": 180,
+    "heartbeats_ahead_of_seen": 0,
+    "local_offset_span_ms": 1.356541,
+    "max_heartbeat_gap_ms": 1094.275125,
+    "non_descending_pages": 0,
+    "page_high_regressions": 0,
+    "rtt_ms": {
+      "max": 204.714667,
+      "median": 67.131771,
+      "min": 63.175917,
+      "n": 60,
+      "p05": 63.36504585,
+      "p95": 110.28592439999997
+    },
+    "sequence_regressions": 0,
+    "snapshots_excluded": 1,
+    "socket_disconnects": 0,
+    "subscriptions": 1,
+    "successful_pages": 60,
+    "trade_id_forward_jumps": 0,
+    "trade_id_regressions": 0,
+    "unchanged_page_bodies": 24,
+    "unchanged_page_ids": 24
+  },
+  "websocket": {
+    "all_conflicting_deliveries": 0,
+    "all_deliveries": 3293,
+    "all_distinct_ids": 3293,
+    "all_first_timestamp_digits": {
+      "6": 3293
+    },
+    "all_repeats_of_first": 0,
+    "edge_ids_removed": 554,
+    "first_apparent_age_ms": {
+      "max": 319.897,
+      "median": 53.75,
+      "min": 42.997,
+      "n": 2739,
+      "p05": 44.8374,
+      "p95": 89.12939999999999
+    },
+    "first_fresh": 2739,
+    "first_maker_buy": 1357,
+    "first_maker_sell": 1382,
+    "first_negative": 0,
+    "first_over_second": 0,
+    "interior_conflicting_deliveries": 0,
+    "interior_conflicting_ids": 0,
+    "interior_ids": 2739,
+    "interior_repeats_of_first": 0
+  }
+}

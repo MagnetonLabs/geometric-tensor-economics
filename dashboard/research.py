@@ -1,16 +1,27 @@
-"""Read-only Streamlit explorer for the BTC/USD pilot."""
+"""Read-only Streamlit explorer for public aggregates and the original pilot."""
 
+import sys
 from pathlib import Path
 
 import altair as alt
 import pandas as pd
 import streamlit as st
 
-ROOT = Path(__file__).resolve().parents[1] / "benchmarks"
+PROJECT = Path(__file__).resolve().parents[1]
+ROOT = PROJECT / "benchmarks"
 COLORS = ["#11645b", "#ad572f", "#475a99", "#95688d", "#827325", "#293e42"]
 FIELDS = ["mse", "hit", "net", "sharpe", "sortino", "drawdown", "turnover", "cost"]
 SIGNALS = ["gap", "shared", "pair"]
 DISTANCES = ["d01", "d02", "d12"]
+
+
+def information_view():
+    # The Streamlit launcher adds the script directory, not the source checkout.
+    if str(PROJECT) not in sys.path:
+        sys.path.insert(0, str(PROJECT))
+    from dashboard.information import choose_and_render
+
+    return choose_and_render(PROJECT)
 
 
 def read_table(name, required=()):
@@ -71,23 +82,29 @@ def plot(frame, ylabel, *, fees=False, points=False):
     st.altair_chart(chart.properties(height=290), width="stretch")
 
 
-st.set_page_config(page_title="GTE · BTC/USD research", layout="wide")
+st.set_page_config(page_title="GTE · Information research", layout="wide")
 st.html("""
 <style>
 .stApp, [data-testid="stHeader"] {background:#f6f6f1;color:#192d2c}
 .stMainBlockContainer {max-width:1130px;padding-top:4rem}
 h1, h2, h3 {letter-spacing:-.035em;color:#193c39}
-[data-testid="stCaptionContainer"] {color:#526561}
+[data-testid="stCaptionContainer"] {color:#526561;opacity:1}
 [data-testid="stMetric"] {background:#edf0eb;border:1px solid #dde1db;
     border-radius:10px;padding:12px 16px}
 .stApp a, .stApp [aria-selected="true"] {color:#11645b}
+@media (max-width:600px) {
+    .stApp h1 {font-size:1.9rem}
+    .stApp h3 {font-size:1.3rem}
+}
 </style>
 """)
-brand, monitor, refresh = st.columns([5, 2, 1])
-brand.markdown("**YonedaAI**  ·  Geometric Tensor Economics")
-monitor.link_button("Run monitor ↗", "http://127.0.0.1:8766/")
-refresh.button("Reload")
-st.divider()
+with st.container(horizontal=True, vertical_alignment="center"):
+    st.markdown("**YonedaAI**  ·  Geometric Tensor Economics", width="stretch")
+    st.link_button("Run monitor ↗", "http://127.0.0.1:8766/")
+    st.button("Reload")
+if information_view():
+    st.stop()
+
 st.title("BTC/USD hourly pilot")
 st.caption(
     "1–28 December 2026 UTC  ·  Coinbase and Bitstamp → Kraken  ·  Paper trading"

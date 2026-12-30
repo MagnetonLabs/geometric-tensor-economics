@@ -18,7 +18,7 @@ jobs:
           node-version: 24
           cache: npm
           cache-dependency-path: website/package-lock.json
-      - name: Install pinned Pandoc and Poppler
+      - name: Install Poppler and the pinned Pandoc release
         run: |
           sudo apt-get update
           sudo apt-get install -y poppler-utils

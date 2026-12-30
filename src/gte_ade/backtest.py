@@ -35,6 +35,8 @@ def _calendar(index):
         not isinstance(index, pd.DatetimeIndex)
         or str(index.tz) != "UTC"
         or not len(index)
+        or index.hasnans
+        or not index.floor("h").equals(index)
         or not (index[1:] - index[:-1] == pd.Timedelta(hours=1)).all()
     ):
         raise ValueError("Expected contiguous UTC hours")

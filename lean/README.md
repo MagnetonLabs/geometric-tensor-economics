@@ -3,14 +3,17 @@
 From this directory, run the following commands. Lake uses Lean 4.35.0 and
 Mathlib revision `56a005855ea17e0b0958f73ec801ae140b0a1679`.
 
-```sh
+```bash
+set -e -o pipefail
 lake exe cache get
 lake build
-lake env lean Audit.lean
+for audit in *Audit.lean; do lake env lean "$audit" || exit 1; done | python3 check_axioms.py
 ```
 
 The first command retrieves precompiled dependencies for a fresh checkout.
-The audit prints the axiom dependencies of every theorem in [GTE.lean](GTE.lean).
+The four audits check 69 public declarations. The original study has 17 core results and three rotation results. The extension adds 25 on [directed information](V2.md) and 24 on [the value of information](InformationValue.md). The dependency checker rejects undeclared, missing and repeated results and any unexpected axiom dependency.
+
+The original [GTE.lean](GTE.lean) file defines the finite cost and price model.
 All 17 core theorems are machine-checked and use only `propext`, `Classical.choice`
 and `Quot.sound`. Names below are in namespace `GTE`.
 

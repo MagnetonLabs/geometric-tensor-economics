@@ -1,0 +1,286 @@
+{
+  "panel": {
+    "start": "2000-01-03",
+    "end": "2025-12-31",
+    "sessions": 6539,
+    "industries": 12,
+    "decision_sessions": 4022,
+    "industry_forecasts_per_model": 48264
+  },
+  "folds": [
+    {
+      "year": 2010,
+      "training_sessions": 2387,
+      "last_training_decision": "2009-12-29",
+      "last_training_exit": "2009-12-31",
+      "first_decision": "2010-01-04",
+      "last_decision": "2010-12-31",
+      "last_exit": "2011-01-04",
+      "decisions": 252
+    },
+    {
+      "year": 2011,
+      "training_sessions": 2639,
+      "last_training_decision": "2010-12-29",
+      "last_training_exit": "2010-12-31",
+      "first_decision": "2011-01-03",
+      "last_decision": "2011-12-30",
+      "last_exit": "2012-01-04",
+      "decisions": 252
+    },
+    {
+      "year": 2012,
+      "training_sessions": 2891,
+      "last_training_decision": "2011-12-28",
+      "last_training_exit": "2011-12-30",
+      "first_decision": "2012-01-03",
+      "last_decision": "2012-12-31",
+      "last_exit": "2013-01-03",
+      "decisions": 250
+    },
+    {
+      "year": 2013,
+      "training_sessions": 3141,
+      "last_training_decision": "2012-12-27",
+      "last_training_exit": "2012-12-31",
+      "first_decision": "2013-01-02",
+      "last_decision": "2013-12-31",
+      "last_exit": "2014-01-03",
+      "decisions": 252
+    },
+    {
+      "year": 2014,
+      "training_sessions": 3393,
+      "last_training_decision": "2013-12-27",
+      "last_training_exit": "2013-12-31",
+      "first_decision": "2014-01-02",
+      "last_decision": "2014-12-31",
+      "last_exit": "2015-01-05",
+      "decisions": 252
+    },
+    {
+      "year": 2015,
+      "training_sessions": 3645,
+      "last_training_decision": "2014-12-29",
+      "last_training_exit": "2014-12-31",
+      "first_decision": "2015-01-02",
+      "last_decision": "2015-12-31",
+      "last_exit": "2016-01-05",
+      "decisions": 252
+    },
+    {
+      "year": 2016,
+      "training_sessions": 3897,
+      "last_training_decision": "2015-12-29",
+      "last_training_exit": "2015-12-31",
+      "first_decision": "2016-01-04",
+      "last_decision": "2016-12-30",
+      "last_exit": "2017-01-04",
+      "decisions": 252
+    },
+    {
+      "year": 2017,
+      "training_sessions": 4149,
+      "last_training_decision": "2016-12-28",
+      "last_training_exit": "2016-12-30",
+      "first_decision": "2017-01-03",
+      "last_decision": "2017-12-29",
+      "last_exit": "2018-01-03",
+      "decisions": 251
+    },
+    {
+      "year": 2018,
+      "training_sessions": 4400,
+      "last_training_decision": "2017-12-27",
+      "last_training_exit": "2017-12-29",
+      "first_decision": "2018-01-02",
+      "last_decision": "2018-12-31",
+      "last_exit": "2019-01-03",
+      "decisions": 251
+    },
+    {
+      "year": 2019,
+      "training_sessions": 4651,
+      "last_training_decision": "2018-12-27",
+      "last_training_exit": "2018-12-31",
+      "first_decision": "2019-01-02",
+      "last_decision": "2019-12-31",
+      "last_exit": "2020-01-03",
+      "decisions": 252
+    },
+    {
+      "year": 2020,
+      "training_sessions": 4903,
+      "last_training_decision": "2019-12-27",
+      "last_training_exit": "2019-12-31",
+      "first_decision": "2020-01-02",
+      "last_decision": "2020-12-31",
+      "last_exit": "2021-01-05",
+      "decisions": 253
+    },
+    {
+      "year": 2021,
+      "training_sessions": 5156,
+      "last_training_decision": "2020-12-29",
+      "last_training_exit": "2020-12-31",
+      "first_decision": "2021-01-04",
+      "last_decision": "2021-12-31",
+      "last_exit": "2022-01-04",
+      "decisions": 252
+    },
+    {
+      "year": 2022,
+      "training_sessions": 5408,
+      "last_training_decision": "2021-12-29",
+      "last_training_exit": "2021-12-31",
+      "first_decision": "2022-01-03",
+      "last_decision": "2022-12-30",
+      "last_exit": "2023-01-04",
+      "decisions": 251
+    },
+    {
+      "year": 2023,
+      "training_sessions": 5659,
+      "last_training_decision": "2022-12-28",
+      "last_training_exit": "2022-12-30",
+      "first_decision": "2023-01-03",
+      "last_decision": "2023-12-29",
+      "last_exit": "2024-01-03",
+      "decisions": 250
+    },
+    {
+      "year": 2024,
+      "training_sessions": 5909,
+      "last_training_decision": "2023-12-27",
+      "last_training_exit": "2023-12-29",
+      "first_decision": "2024-01-02",
+      "last_decision": "2024-12-31",
+      "last_exit": "2025-01-03",
+      "decisions": 252
+    },
+    {
+      "year": 2025,
+      "training_sessions": 6161,
+      "last_training_decision": "2024-12-27",
+      "last_training_exit": "2024-12-31",
+      "first_decision": "2025-01-02",
+      "last_decision": "2025-12-29",
+      "last_exit": "2025-12-31",
+      "decisions": 248
+    }
+  ],
+  "models": {
+    "zero": {
+      "mse_bp2": 6055.674546936296,
+      "rank_correlation": null,
+      "rank_days": 0,
+      "active_days": 0,
+      "turnover": 0.0,
+      "gross": 0.0,
+      "cost": 0.0,
+      "net": 0.0,
+      "net_by_fee_bp": {
+        "0": 0.0,
+        "10": 0.0,
+        "25": 0.0
+      },
+      "daily_net_bp": 0.0
+    },
+    "reversal": {
+      "mse_bp2": 12076.5073847312,
+      "rank_correlation": 0.0016040421140845222,
+      "rank_days": 4022,
+      "active_days": 4022,
+      "turnover": 8046.1338166666665,
+      "gross": -0.18565,
+      "cost": 8.046133816666668,
+      "net": -8.231783816666667,
+      "net_by_fee_bp": {
+        "0": -0.18565,
+        "10": -8.231783816666667,
+        "25": -20.300984541666665
+      },
+      "daily_net_bp": -20.46689163765954
+    },
+    "direct": {
+      "mse_bp2": 6229.2156720977955,
+      "rank_correlation": -0.0008405666570791034,
+      "rank_days": 4022,
+      "active_days": 4022,
+      "turnover": 8046.133016666667,
+      "gross": -0.2832833333333333,
+      "cost": 8.046133016666667,
+      "net": -8.32941635,
+      "net_by_fee_bp": {
+        "0": -0.2832833333333333,
+        "10": -8.32941635,
+        "25": -20.398615875
+      },
+      "daily_net_bp": -20.709637866732972
+    },
+    "control": {
+      "mse_bp2": 6070.02429448089,
+      "rank_correlation": -0.00014456938472590106,
+      "rank_days": 4022,
+      "active_days": 4022,
+      "turnover": 8046.257733333333,
+      "gross": -0.34523333333333317,
+      "cost": 8.046257733333334,
+      "net": -8.391491066666667,
+      "net_by_fee_bp": {
+        "0": -0.34523333333333317,
+        "10": -8.391491066666667,
+        "25": -20.460877666666665
+      },
+      "daily_net_bp": -20.863975799767942
+    },
+    "gte": {
+      "mse_bp2": 6068.758596641158,
+      "rank_correlation": 0.0006398344670388745,
+      "rank_days": 4022,
+      "active_days": 4022,
+      "turnover": 8046.26455,
+      "gross": -0.4637833333333333,
+      "cost": 8.04626455,
+      "net": -8.510047883333332,
+      "net_by_fee_bp": {
+        "0": -0.4637833333333333,
+        "10": -8.510047883333332,
+        "25": -20.579444708333334
+      },
+      "daily_net_bp": -21.15874660202221
+    }
+  },
+  "accounting": "Fixed notional arithmetic sums, 10 bp on both legs, no compounding",
+  "bootstrap": {
+    "block_sessions": 20,
+    "draws": 5000,
+    "seed": 1729,
+    "level": 0.95,
+    "daily_net_bp": {
+      "gte": {
+        "mean": -21.15874660202221,
+        "lower": -22.502367563815685,
+        "upper": -19.859145617851816
+      },
+      "gte_minus_control": {
+        "mean": -0.29477080225426827,
+        "lower": -0.8595765529172881,
+        "upper": 0.27391653302668795
+      }
+    }
+  },
+  "gate": {
+    "pass": false,
+    "criteria": {
+      "positive_gte_lower": false,
+      "positive_incremental_lower": false,
+      "positive_at_25_bp": false
+    }
+  },
+  "source": {
+    "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/12_Industry_Portfolios_daily_CSV.zip",
+    "zip_sha256": "0c26ec29d943a559afe70205947e7053ab5d97687c808dea7da5fb0958c76d08",
+    "protocol_sha256": "64521f68796c473514fa509a8a2be7fa738df00b941adef77d4b190f8b5e9151"
+  }
+}

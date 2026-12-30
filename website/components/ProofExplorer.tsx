@@ -5,6 +5,7 @@ import { ArrowUpRight, ChevronDown, Search, X } from "lucide-react";
 import s from "./ProofExplorer.module.css";
 
 type Theorem = {
+  id: string;
   name: string;
   file: string;
   line: number;
@@ -24,7 +25,7 @@ export default function ProofExplorer({ groups }: { groups: Group[] }) {
     .map((g) => ({
       ...g,
       rows: g.rows.filter((row) => {
-        const text = [g.title, row.name, row.file, row.terms]
+        const text = [g.title, row.id, row.file, row.terms]
           .join(" ")
           .toLowerCase();
         return terms.every((term) => text.includes(term));
@@ -97,7 +98,8 @@ export default function ProofExplorer({ groups }: { groups: Group[] }) {
           </div>
           <ul>
             {group.rows.map((row) => (
-              <li key={row.name} id={row.name}>
+              // Strip only the common root to preserve existing GTE anchors.
+              <li key={row.id} id={row.id.replace(/^GTE\./, "")}>
                 <h3>
                   <code>{row.name}</code>
                 </h3>

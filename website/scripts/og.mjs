@@ -12,6 +12,8 @@ const titles = {
   experiments: ["INTERACTIVE RESULTS", "Seven windows.", "274 forecasts."],
   proofs: ["FORMAL PROOFS", "What did", "Lean prove?"],
   engine: ["MAGNETON LABS  /  GTE-ADE", "Alpha Discovery", "Engine"],
+  sources: ["INFORMATION QUALITY", "Where the", "data come from"],
+  information: ["RESEARCH UPDATE", "What is a", "signal worth?"],
 };
 mkdirSync("public/images/og", { recursive: true });
 const grid = await sharp("public/images/grid.webp")

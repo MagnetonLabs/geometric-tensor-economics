@@ -3,7 +3,20 @@ name = "gte-ade"
 version = "0.1.0"
 description = "Magneton Labs research implementation of Geometric Tensor Economics"
 requires-python = ">=3.12,<3.14"
-dependencies = ["numpy>=2", "scipy", "scikit-learn", "pandas>=2.2", "pyarrow", "httpx", "websockets>=14", "matplotlib", "streamlit", "duckdb", "pyyaml"]
+dependencies = [
+    "numpy>=2",
+    "scipy",
+    "scikit-learn",
+    "pandas>=2.2",
+    "pyarrow",
+    "httpx",
+    "websockets>=14",
+    "matplotlib",
+    "streamlit",
+    "duckdb",
+    "pyyaml",
+    "threadpoolctl>=3.8.0",
+]
 
 [dependency-groups]
 dev = ["pytest", "ruff"]

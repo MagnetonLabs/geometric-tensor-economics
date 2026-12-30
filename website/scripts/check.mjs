@@ -1,10 +1,34 @@
 import assert from "node:assert/strict";
-import { existsSync, mkdirSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { chromium } from "playwright";
 import { AxeBuilder } from "@axe-core/playwright";
 const base = process.env.CHECK_URL || "http://127.0.0.1:8794";
 const dump = process.env.SCREENSHOTS;
+const readJson = (path) =>
+  JSON.parse(readFileSync(new URL(path, import.meta.url), "utf8"));
+const proofs = readJson("../generated/proofs.json");
+const { sources } = readJson("../../config/information-sources.json");
+const coinbaseTrades = sources.filter(
+  (row) => row.lineage === "coinbase.btcusd.trade",
+);
+
+// A React render can finish after fill() or click(). Wait for the expected
+// identities, since a correct row count alone can mask incorrect filters.
+function waitForSources(page, expected) {
+  return page.waitForFunction(
+    (ids) => {
+      const actual = Array.from(
+        document.querySelectorAll("details summary code"),
+        (node) => node.textContent,
+      ).sort();
+      return (
+        actual.length === ids.length && actual.every((id, i) => id === ids[i])
+      );
+    },
+    expected.map((row) => row.id).sort(),
+  );
+}
 if (dump) mkdirSync(dump, { recursive: true });
 const routes = [
   "/",
@@ -13,6 +37,7 @@ const routes = [
   "/experiments/",
   "/proofs/",
   "/engine/",
+  "/sources/",
 ];
 const widths = (process.env.WIDTHS || "1440,375,390,430,768,1024")
   .split(",")
@@ -123,10 +148,86 @@ try {
           .click();
         await page.getByText("Gross return", { exact: true }).first().waitFor();
       } else if (i === 4) {
+        await page
+          .getByText(proofs.length + " theorems", { exact: true })
+          .waitFor();
+        const ids = await page
+          .locator("main li[id]")
+          .evaluateAll((rows) => rows.map((row) => "GTE." + row.id));
+        assert.equal(new Set(ids).size, ids.length);
+        assert.deepEqual(ids.sort(), proofs.map((row) => row.id).sort());
+        const topics = page.getByRole("combobox", { name: "Filter by topic" });
+        for (const topic of new Set(proofs.map((p) => p.topic))) {
+          const group = proofs.filter((row) => row.topic === topic);
+          await topics.selectOption({ label: topic });
+          await page
+            .getByRole("heading", { name: topic, exact: true })
+            .waitFor();
+          await page.waitForFunction(
+            (expected) => {
+              const actual = [...document.querySelectorAll("main li[id]")]
+                .map((row) => "GTE." + row.id)
+                .sort();
+              return (
+                actual.length === expected.length &&
+                actual.every((id, i) => id === expected[i])
+              );
+            },
+            group.map((p) => p.id).sort(),
+          );
+        }
+        await topics.selectOption("");
         await page.getByRole("searchbox").fill("increment_bounds");
         await page.getByText("1 theorem", { exact: true }).waitFor();
         await page.getByRole("button", { name: "Clear search" }).click();
-        await page.getByText("20 theorems", { exact: true }).waitFor();
+        await page
+          .getByText(proofs.length + " theorems", { exact: true })
+          .waitFor();
+        await page.getByRole("searchbox").fill("0<α≤1");
+        await page
+          .getByRole("heading", { name: "update_tendsto", exact: true })
+          .waitFor();
+        await page.getByText("1 theorem", { exact: true }).waitFor();
+        await page.getByRole("searchbox").fill("\\mapsto");
+        await page.getByText("0 theorems", { exact: true }).waitFor();
+        await page
+          .getByRole("searchbox")
+          .fill("GTE.InformationValue.information_without_mean_gain");
+        await page.getByText("1 theorem", { exact: true }).waitFor();
+      } else if (route === "/sources/") {
+        const search = page.getByRole("searchbox");
+        await waitForSources(page, sources);
+        await page
+          .getByRole("button", {
+            name: "Only this lineage for Coinbase trades",
+          })
+          .click();
+        await waitForSources(page, coinbaseTrades);
+        await page
+          .getByRole("button", { name: /Remove lineage filter/ })
+          .click();
+        await waitForSources(page, sources);
+        await search.fill("overlap.coinbase.websocket");
+        const single = sources.filter(
+          (row) => row.id === "overlap.coinbase.websocket",
+        );
+        assert.equal(single.length, 1);
+        await waitForSources(page, single);
+        await page.locator("details summary").first().click();
+        await page.getByRole("link", { name: "Provider reference" }).waitFor();
+        await page
+          .getByRole("button", {
+            name: /^Show all \d+ paths for Coinbase trades/,
+          })
+          .click();
+        await waitForSources(page, coinbaseTrades);
+        await page.getByRole("button", { name: "Reset filters" }).click();
+        await waitForSources(page, sources);
+        await page.getByRole("button", { name: /^Proposed/ }).click();
+        await waitForSources(
+          page,
+          sources.filter((r) => r.status === "proposed"),
+        );
       }
       console.log(width, route, facts.wide);
     }

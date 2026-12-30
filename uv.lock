@@ -243,6 +243,7 @@ dependencies = [
     { name = "scikit-learn" },
     { name = "scipy" },
     { name = "streamlit" },
+    { name = "threadpoolctl" },
     { name = "websockets" },
 ]
 
@@ -264,6 +265,7 @@ requires-dist = [
     { name = "scikit-learn" },
     { name = "scipy" },
     { name = "streamlit" },
+    { name = "threadpoolctl", specifier = ">=3.8.0" },
     { name = "websockets", specifier = ">=14" },
 ]
 

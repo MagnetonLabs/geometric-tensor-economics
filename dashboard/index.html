@@ -65,7 +65,7 @@ const buttons = new Map()
 const outputs = document.querySelector('#outputs')
 const kinds = new Map()
 let jobs = [], filter = 'All', kindFilter = ''
-for (const kind of ['Design review','Code review','Science review','Lean proof','Paper section','Research note','Other']) {
+for (const kind of ['Design review','Code review','Science review','Lean proof','Paper section','Research note','Recording','Other']) {
   const button = document.createElement('button')
   button.onclick = () => {filter = 'Completed'; kindFilter = kindFilter===kind ? '' : kind; render()}
   kinds.set(kind,button)
@@ -103,7 +103,13 @@ function render() {
     if(kindFilter && job.kind!==kindFilter) continue
     const row = tbody.insertRow()
     const label = row.insertCell()
-    const titles = {root:'GTE research coordination',foundations:'Lean proofs of equilibrium and transport bounds',feeds:'Market data and publication times',economic_theory:'Shared information and dealer response',simulation:'Walk-forward validation and paper trading',analytics:'Empirical research dashboard',rotation:'Log odds under target rotation',monitor:'Live agent monitor'}
+    const titles = {root:'GTE research coordination',foundations:'Lean proofs of equilibrium and transport bounds',feeds:'Market data and publication times',economic_theory:'Shared information and dealer response',simulation:'Walk-forward validation and paper trading',analytics:'Empirical research dashboard',rotation:'Log odds under target rotation',monitor:'Live agent monitor',
+      v2_lean:'Directed information · Lean proofs',v2_predict:'Purged price forecasts',v2_execution:'Inventory and delayed fills',
+      v2_news:'Matched notices and revisions',v2_statistics:'Paired uncertainty and study duration',v2_rest:'Timing and two-sided spreads',
+      v2_synthetic:'Planted signals and negative controls',v2_replay:'Receipt-time replay',v2_reproduce:'Independent error calculations',
+      tape_quality:'Coverage, latency and duplicates',provenance:'First receipts and same-trade overlap',source_registry:'Information source inventory',
+      registry_ui:'Interactive source explorer',exp_ui:'Interactive experiment reader',paper_html:'Research paper reader',
+      validation_feeds:'Hourly input reconciliation',alpha_forecast:'Six-hour forecast test'}
     const title = document.createElement('div')
     title.textContent = Object.hasOwn(titles,job.label) ? titles[job.label] : job.label.replaceAll('_',' ')
     label.append(title)

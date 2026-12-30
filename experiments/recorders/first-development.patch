@@ -1,0 +1,32 @@
+--- a/src/gte_ade/v2/stream.py
++++ b/src/gte_ade/v2/stream.py
+@@ -24 +23,0 @@
+-_DECIMAL = re.compile(r"[0-9]+(?:\.[0-9]+)?(?:[Ee][+-]?[0-9]+)?")
+@@ -74,2 +72,0 @@
+-    if len(str(value)) > 64 or isinstance(value, str) and not _DECIMAL.fullmatch(value):
+-        raise ValueError("invalid_decimal")
+@@ -160,5 +156,0 @@
+-        self.pending = {
+-            "coinbase": {"subscriptions"},
+-            "kraken": {"book", "trade"},
+-            "bitstamp": {"order_book_btcusd", "live_trades_btcusd"},
+-        }[venue]
+@@ -176,2 +167,0 @@
+-        if self.pending and now - self.started > 10 * NS:
+-            raise ValueError("subscription_timeout")
+@@ -249 +238,0 @@
+-            self.pending.discard("subscriptions")
+@@ -296,11 +284,0 @@
+-            ack = msg["result"]
+-            channel = ack["channel"]
+-            if ack["symbol"] != "BTC/USD" or channel not in self.pending:
+-                raise ValueError("unexpected_subscription")
+-            if channel == "book" and (
+-                ack["depth"] != DEPTH or ack["snapshot"] is not True
+-            ):
+-                raise ValueError("unexpected_book_depth_or_mode")
+-            if channel == "trade" and ack["snapshot"] is not False:
+-                raise ValueError("unexpected_trade_mode")
+-            self.pending.remove(channel)
+@@ -364 +341,0 @@
+-            self.pending.remove(channel)

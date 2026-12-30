@@ -1,0 +1,3011 @@
+{
+  "delay_seconds": 5,
+  "estimator": "V2 ridge on unwhitened residualized additions",
+  "flip_probability": 0.1,
+  "initial_report": "synthetic-initial.json",
+  "oracle": {
+    "correlated_main_information_nats": 0.06625155729032949,
+    "correlated_main_mse_bp2": 0.79632,
+    "independent_mse_bp2": 1.0,
+    "leader_and_xor_information_nats": 0.3680642071684971,
+    "leader_and_xor_mse_bp2": 0.36000000000000004,
+    "rare_flat_mse_bp2": 0.995
+  },
+  "scenarios": {
+    "correlated_main": {
+      "delta_bp2": {
+        "combined": {
+          "mean": -0.00441552991919858,
+          "sd": 0.0032826937123834783
+        },
+        "geometry": {
+          "mean": -0.0026707607142344436,
+          "sd": 0.00353738167123075
+        },
+        "tensor": {
+          "mean": -0.001925787398941614,
+          "sd": 0.0017337402725776945
+        },
+        "trees": {
+          "mean": -0.0032079044941725754,
+          "sd": 0.007967398956671977
+        }
+      },
+      "gain_nats": {
+        "0_to_1": {
+          "mean": 0.0025116794766392365,
+          "sd": 0.0018853330067084937
+        },
+        "0_to_2": {
+          "mean": 0.0026312461397353173,
+          "sd": 0.0018713888290932997
+        },
+        "1_to_0": {
+          "mean": 0.059006474051393136,
+          "sd": 0.007429956028111236
+        },
+        "2_to_0": {
+          "mean": 0.050417972531184636,
+          "sd": 0.006472265290002805
+        },
+        "joint_to_0": {
+          "mean": 0.052705775237858375,
+          "sd": 0.007603693863027225
+        },
+        "joint_to_0_at_one_second": {
+          "mean": 0.005236919093622903,
+          "sd": 0.002688179568382172
+        },
+        "joint_to_0_previous_pulse": {
+          "mean": -0.005351774460116576,
+          "sd": 0.00555125337608782
+        },
+        "joint_to_0_previous_pulse_at_one_second": {
+          "mean": 0.0044019929013190675,
+          "sd": 0.003774420008978958
+        }
+      },
+      "max_copy_change_bp": 0.0,
+      "max_copy_rank": 0,
+      "mse_bp2": {
+        "boost": {
+          "mean": 0.8185540835650399,
+          "sd": 0.01557712612472069
+        },
+        "boost_gte": {
+          "mean": 0.8217619880592124,
+          "sd": 0.01496229198479786
+        },
+        "geometry": {
+          "mean": 0.8117024918629596,
+          "sd": 0.014380047185675413
+        },
+        "gte": {
+          "mean": 0.8136282792619013,
+          "sd": 0.013641059797942867
+        },
+        "imbalance": {
+          "mean": 0.9045351218030576,
+          "sd": 0.010143376597160749
+        },
+        "lead_lag": {
+          "mean": 0.9045962752310764,
+          "sd": 0.009998227015834355
+        },
+        "linear": {
+          "mean": 0.8092127493427027,
+          "sd": 0.01387457805579162
+        },
+        "product_ridge": {
+          "mean": 0.8092926233814477,
+          "sd": 0.013859333588188647
+        },
+        "tensor": {
+          "mean": 0.8109575185476668,
+          "sd": 0.013279350604552468
+        },
+        "var": {
+          "mean": 0.9055084352130355,
+          "sd": 0.009380838801843455
+        },
+        "zero": {
+          "mean": 0.9035416666666667,
+          "sd": 0.00931961151176155
+        }
+      },
+      "occupancy": {
+        "empty_context_pairs": {
+          "mean": 14.125,
+          "sd": 2.5319388392523003
+        },
+        "empty_joint_cells": {
+          "mean": 80.875,
+          "sd": 3.313931631332013
+        },
+        "flat_train_events": {
+          "mean": 241,
+          "sd": 15.937377450509228
+        },
+        "max_context_pair": {
+          "mean": 343.25,
+          "sd": 10.361329203202786
+        },
+        "median_context_pair": {
+          "mean": 1.75,
+          "sd": 0.4629100498862757
+        },
+        "min_context_pair": {
+          "mean": 0,
+          "sd": 0.0
+        },
+        "occupied_context_pairs_without_flat": {
+          "mean": 18.375,
+          "sd": 2.445841952609133
+        },
+        "rms_direction_test": {
+          "mean": 0.4127038641127621,
+          "sd": 0.08329634905321427
+        },
+        "rms_flat_test": {
+          "mean": 0.39193393790861264,
+          "sd": 0.09333462070148336
+        },
+        "singleton_context_pairs": {
+          "mean": 10.375,
+          "sd": 2.5035688811888406
+        },
+        "singleton_joint_cells": {
+          "mean": 21.5,
+          "sd": 2.32992949004287
+        },
+        "test_rows_under_five": {
+          "mean": 20.625,
+          "sd": 4.808846015417836
+        },
+        "test_rows_zero_support": {
+          "mean": 4.25,
+          "sd": 2.49284690951645
+        }
+      },
+      "seeds_with_positive_tensor_delta": 1,
+      "trials": [
+        {
+          "copy_control": {
+            "max_abs_change_bp": 0.0,
+            "max_added_rank": 0
+          },
+          "delta_bp2": {
+            "combined": -0.0021139949090599464,
+            "geometry": -0.0012161891277406855,
+            "tensor": -0.0018397760525130646,
+            "trees": 0.001894429438515921
+          },
+          "gain_nats": {
+            "0_to_1": 0.0030240453340977737,
+            "0_to_2": 0.003407879426484941,
+            "1_to_0": 0.05882905727515164,
+            "2_to_0": 0.05586291309582137,
+            "joint_to_0": 0.05291294873228711,
+            "joint_to_0_at_one_second": 0.005556601317830907,
+            "joint_to_0_previous_pulse": -0.00567630103717182,
+            "joint_to_0_previous_pulse_at_one_second": 0.002500898497884954
+          },
+          "mse_bp2": {
+            "boost": 0.8046636830442805,
+            "boost_gte": 0.8027692536057646,
+            "geometry": 0.7995188369298112,
+            "gte": 0.8013586129823242,
+            "imbalance": 0.8897251111282445,
+            "lead_lag": 0.8951967847324954,
+            "linear": 0.7992446180732643,
+            "product_ridge": 0.8001645623408035,
+            "tensor": 0.8001424238545836,
+            "var": 0.8946740038349018,
+            "zero": 0.8908333333333334
+          },
+          "occupancy": {
+            "empty_context_pairs": 15,
+            "empty_joint_cells": 83,
+            "flat_train_events": 235,
+            "max_context_pair": 336,
+            "median_context_pair": 2.0,
+            "min_context_pair": 0,
+            "occupied_context_pairs_without_flat": 18,
+            "rms_direction_test": 0.30433513922003663,
+            "rms_flat_test": 0.38797765636597176,
+            "singleton_context_pairs": 10,
+            "singleton_joint_cells": 18,
+            "test_rows_under_five": 23,
+            "test_rows_zero_support": 3
+          },
+          "seed": 1729,
+          "test_events": 1200,
+          "train_events": 2400
+        },
+        {
+          "copy_control": {
+            "max_abs_change_bp": 0.0,
+            "max_added_rank": 0
+          },
+          "delta_bp2": {
+            "combined": -0.0037902048411776468,
+            "geometry": -0.0026408088035683175,
+            "tensor": -0.0017567290638668132,
+            "trees": 0.007997749256290376
+          },
+          "gain_nats": {
+            "0_to_1": 0.004141612210932231,
+            "0_to_2": 0.004128442786214488,
+            "1_to_0": 0.05314671907467648,
+            "2_to_0": 0.04803818231717667,
+            "joint_to_0": 0.04917215126451687,
+            "joint_to_0_at_one_second": 0.004648957483913059,
+            "joint_to_0_previous_pulse": -0.002633444705266368,
+            "joint_to_0_previous_pulse_at_one_second": 0.006334845015731502
+          },
+          "mse_bp2": {
+            "boost": 0.8294422109401561,
+            "boost_gte": 0.8214444616838658,
+            "geometry": 0.8211199796864038,
+            "gte": 0.8228767087502706,
+            "imbalance": 0.9044344542609125,
+            "lead_lag": 0.9064381859979229,
+            "linear": 0.819086503909093,
+            "product_ridge": 0.8188974655377756,
+            "tensor": 0.8202358999467023,
+            "var": 0.9060208200803843,
+            "zero": 0.9041666666666667
+          },
+          "occupancy": {
+            "empty_context_pairs": 15,
+            "empty_joint_cells": 84,
+            "flat_train_events": 219,
+            "max_context_pair": 336,
+            "median_context_pair": 1.0,
+            "min_context_pair": 0,
+            "occupied_context_pairs_without_flat": 19,
+            "rms_direction_test": 0.5122307744304386,
+            "rms_flat_test": 0.4184977100507964,
+            "singleton_context_pairs": 13,
+            "singleton_joint_cells": 22,
+            "test_rows_under_five": 17,
+            "test_rows_zero_support": 7
+          },
+          "seed": 1730,
+          "test_events": 1200,
+          "train_events": 2400
+        },
+        {
+          "copy_control": {
+            "max_abs_change_bp": 0.0,
+            "max_added_rank": 0
+          },
+          "delta_bp2": {
+            "combined": -0.008016178021647224,
+            "geometry": -0.0013808853597045978,
+            "tensor": -0.005321047246039989,
+            "trees": -0.016549541988808314
+          },
+          "gain_nats": {
+            "0_to_1": 0.0023494608477837263,
+            "0_to_2": 0.001781788659430097,
+            "1_to_0": 0.060685668472939346,
+            "2_to_0": 0.048335924648864326,
+            "joint_to_0": 0.056518192870976404,
+            "joint_to_0_at_one_second": 0.006821057702911461,
+            "joint_to_0_previous_pulse": 0.002217853659658013,
+            "joint_to_0_previous_pulse_at_one_second": 0.006942094238110041
+          },
+          "mse_bp2": {
+            "boost": 0.7996432207611629,
+            "boost_gte": 0.8161927627499712,
+            "geometry": 0.7946069073874474,
+            "gte": 0.7999279546334874,
+            "imbalance": 0.8966738621997355,
+            "lead_lag": 0.8978280084502288,
+            "linear": 0.7919117766118402,
+            "product_ridge": 0.7919589938802746,
+            "tensor": 0.7985470692737828,
+            "var": 0.9007941561673084,
+            "zero": 0.9
+          },
+          "occupancy": {
+            "empty_context_pairs": 14,
+            "empty_joint_cells": 78,
+            "flat_train_events": 259,
+            "max_context_pair": 341,
+            "median_context_pair": 2.0,
+            "min_context_pair": 0,
+            "occupied_context_pairs_without_flat": 15,
+            "rms_direction_test": 0.5070300962888619,
+            "rms_flat_test": 0.3725359830326156,
+            "singleton_context_pairs": 9,
+            "singleton_joint_cells": 20,
+            "test_rows_under_five": 17,
+            "test_rows_zero_support": 4
+          },
+          "seed": 1731,
+          "test_events": 1200,
+          "train_events": 2400
+        },
+        {
+          "copy_control": {
+            "max_abs_change_bp": 0.0,
+            "max_added_rank": 0
+          },
+          "delta_bp2": {
+            "combined": -0.0014089846183763521,
+            "geometry": 0.0033806455542396696,
+            "tensor": -0.0030807061353185228,
+            "trees": -0.009159343464714254
+          },
+          "gain_nats": {
+            "0_to_1": 0.0015538466932636763,
+            "0_to_2": 0.004172998772671564,
+            "1_to_0": 0.05772145868501969,
+            "2_to_0": 0.04605600993965537,
+            "joint_to_0": 0.0540729948893204,
+            "joint_to_0_at_one_second": 0.0063716519450408215,
+            "joint_to_0_previous_pulse": -0.015211517424323884,
+            "joint_to_0_previous_pulse_at_one_second": 0.0039877855407202505
+          },
+          "mse_bp2": {
+            "boost": 0.8256023152944636,
+            "boost_gte": 0.8347616587591778,
+            "geometry": 0.8160681289794702,
+            "gte": 0.8191488351147888,
+            "imbalance": 0.9130804126118536,
+            "lead_lag": 0.9086509915339813,
+            "linear": 0.8177398504964124,
+            "product_ridge": 0.8179658800723646,
+            "tensor": 0.8225294806690284,
+            "var": 0.9090791634490347,
+            "zero": 0.9091666666666667
+          },
+          "occupancy": {
+            "empty_context_pairs": 10,
+            "empty_joint_cells": 76,
+            "flat_train_events": 247,
+            "max_context_pair": 339,
+            "median_context_pair": 2.0,
+            "min_context_pair": 0,
+            "occupied_context_pairs_without_flat": 23,
+            "rms_direction_test": 0.3468490828703589,
+            "rms_flat_test": 0.30845830672598357,
+            "singleton_context_pairs": 12,
+            "singleton_joint_cells": 23,
+            "test_rows_under_five": 22,
+            "test_rows_zero_support": 0
+          },
+          "seed": 1732,
+          "test_events": 1200,
+          "train_events": 2400
+        },
+        {
+          "copy_control": {
+            "max_abs_change_bp": 0.0,
+            "max_added_rank": 0
+          },
+          "delta_bp2": {
+            "combined": 0.0006548560151566907,
+            "geometry": -0.00038909595918157347,
+            "tensor": 8.318645777571909e-05,
+            "trees": 0.0008527414794491373
+          },
+          "gain_nats": {
+            "0_to_1": -0.0008262563186725776,
+            "0_to_2": 0.0013292612786872397,
+            "1_to_0": 0.05247884132023627,
+            "2_to_0": 0.040961925280854454,
+            "joint_to_0": 0.0394170208240919,
+            "joint_to_0_at_one_second": 0.004822588736051924,
+            "joint_to_0_previous_pulse": -0.011201722189218312,
+            "joint_to_0_previous_pulse_at_one_second": 0.003610153438746568
+          },
+          "mse_bp2": {
+            "boost": 0.8201775033102436,
+            "boost_gte": 0.8193247618307945,
+            "geometry": 0.8064925247823724,
+            "gte": 0.8064093383245967,
+            "imbalance": 0.8969701684266795,
+            "lead_lag": 0.8947271080642076,
+            "linear": 0.8070641943397534,
+            "product_ridge": 0.8072172016841992,
+            "tensor": 0.8060202423654151,
+            "var": 0.8953555625984029,
+            "zero": 0.895
+          },
+          "occupancy": {
+            "empty_context_pairs": 11,
+            "empty_joint_cells": 81,
+            "flat_train_events": 230,
+            "max_context_pair": 341,
+            "median_context_pair": 2.0,
+            "min_context_pair": 0,
+            "occupied_context_pairs_without_flat": 20,
+            "rms_direction_test": 0.45128104701753696,
+            "rms_flat_test": 0.3885645557410004,
+            "singleton_context_pairs": 13,
+            "singleton_joint_cells": 25,
+            "test_rows_under_five": 23,
+            "test_rows_zero_support": 4
+          },
+          "seed": 1733,
+          "test_events": 1200,
+          "train_events": 2400
+        },
+        {
+          "copy_control": {
+            "max_abs_change_bp": 0.0,
+            "max_added_rank": 0
+          },
+          "delta_bp2": {
+            "combined": -0.005858055804660478,
+            "geometry": -0.005952464290407855,
+            "tensor": -0.0007364398910369996,
+            "trees": -0.0032351585360216317
+          },
+          "gain_nats": {
+            "0_to_1": 0.0012788770867436675,
+            "0_to_2": 0.004406836244787217,
+            "1_to_0": 0.0500263507189712,
+            "2_to_0": 0.04780001834678681,
+            "joint_to_0": 0.04635083629711872,
+            "joint_to_0_at_one_second": 0.0074594826955245415,
+            "joint_to_0_previous_pulse": -0.0038660497532985454,
+            "joint_to_0_previous_pulse_at_one_second": 0.0077645726876332186
+          },
+          "mse_bp2": {
+            "boost": 0.847682725391425,
+            "boost_gte": 0.8509178839274466,
+            "geometry": 0.8398329028898001,
+            "gte": 0.8405693427808371,
+            "imbalance": 0.9217364765271607,
+            "lead_lag": 0.9253152229474654,
+            "linear": 0.8347112869761766,
+            "product_ridge": 0.8347502174807966,
+            "tensor": 0.8346168784904292,
+            "var": 0.9239545001781829,
+            "zero": 0.9216666666666666
+          },
+          "occupancy": {
+            "empty_context_pairs": 17,
+            "empty_joint_cells": 80,
+            "flat_train_events": 252,
+            "max_context_pair": 344,
+            "median_context_pair": 2.0,
+            "min_context_pair": 0,
+            "occupied_context_pairs_without_flat": 16,
+            "rms_direction_test": 0.31969771091136584,
+            "rms_flat_test": 0.39218287688074793,
+            "singleton_context_pairs": 7,
+            "singleton_joint_cells": 23,
+            "test_rows_under_five": 16,
+            "test_rows_zero_support": 5
+          },
+          "seed": 1734,
+          "test_events": 1200,
+          "train_events": 2400
+        },
+        {
+          "copy_control": {
+            "max_abs_change_bp": 0.0,
+            "max_added_rank": 0
+          },
+          "delta_bp2": {
+            "combined": -0.006350301442099138,
+            "geometry": -0.006038377762556335,
+            "tensor": -0.0023999852001035382,
+            "trees": -0.009313169770467478
+          },
+          "gain_nats": {
+            "0_to_1": 0.003270815504167596,
+            "0_to_2": 0.0028871820306552074,
+            "1_to_0": 0.0701566839908642,
+            "2_to_0": 0.06121792952310133,
+            "joint_to_0": 0.06212666197296052,
+            "joint_to_0_at_one_second": 0.007117425462072554,
+            "joint_to_0_previous_pulse": -0.00524649090769276,
+            "joint_to_0_previous_pulse_at_one_second": 0.007634097772572634
+          },
+          "mse_bp2": {
+            "boost": 0.8095102752311957,
+            "boost_gte": 0.8188234450016632,
+            "geometry": 0.8028411590654991,
+            "gte": 0.8052411442656027,
+            "imbalance": 0.9057351710563741,
+            "lead_lag": 0.9012315708445825,
+            "linear": 0.7988908428235035,
+            "product_ridge": 0.7981283359918888,
+            "tensor": 0.7992027665030463,
+            "var": 0.9043552238818271,
+            "zero": 0.9033333333333333
+          },
+          "occupancy": {
+            "empty_context_pairs": 14,
+            "empty_joint_cells": 79,
+            "flat_train_events": 225,
+            "max_context_pair": 341,
+            "median_context_pair": 2.0,
+            "min_context_pair": 0,
+            "occupied_context_pairs_without_flat": 18,
+            "rms_direction_test": 0.391759983629611,
+            "rms_flat_test": 0.5908303242858655,
+            "singleton_context_pairs": 7,
+            "singleton_joint_cells": 22,
+            "test_rows_under_five": 17,
+            "test_rows_zero_support": 3
+          },
+          "seed": 1735,
+          "test_events": 1200,
+          "train_events": 2400
+        },
+        {
+          "copy_control": {
+            "max_abs_change_bp": 0.0,
+            "max_added_rank": 0
+          },
+          "delta_bp2": {
+            "combined": -0.008441375731724543,
+            "geometry": -0.007128909964955854,
+            "tensor": -0.0003548020604297042,
+            "trees": 0.0018490576323756391
+          },
+          "gain_nats": {
+            "0_to_1": 0.005301034454797799,
+            "0_to_2": -0.0010644200810482156,
+            "1_to_0": 0.06900701287328627,
+            "2_to_0": 0.05507087709721674,
+            "joint_to_0": 0.06107539505159506,
+            "joint_to_0_at_one_second": -0.0009024125943620394,
+            "joint_to_0_previous_pulse": -0.001196523323618931,
+            "joint_to_0_previous_pulse_at_one_second": -0.003558503980846624
+          },
+          "mse_bp2": {
+            "boost": 0.8117107345473914,
+            "boost_gte": 0.8098616769150158,
+            "geometry": 0.813139495182873,
+            "gte": 0.8134942972433027,
+            "imbalance": 0.9079253182135002,
+            "lead_lag": 0.9073823292777274,
+            "linear": 0.8050529215115781,
+            "product_ridge": 0.8052583300634791,
+            "tensor": 0.8063653872783468,
+            "var": 0.9098340515142415,
+            "zero": 0.9041666666666667
+          },
+          "occupancy": {
+            "empty_context_pairs": 17,
+            "empty_joint_cells": 86,
+            "flat_train_events": 261,
+            "max_context_pair": 368,
+            "median_context_pair": 1.0,
+            "min_context_pair": 0,
+            "occupied_context_pairs_without_flat": 18,
+            "rms_direction_test": 0.46844707853388695,
+            "rms_flat_test": 0.27642409018592007,
+            "singleton_context_pairs": 12,
+            "singleton_joint_cells": 19,
+            "test_rows_under_five": 30,
+            "test_rows_zero_support": 8
+          },
+          "seed": 1736,
+          "test_events": 1200,
+          "train_events": 2400
+        }
+      ]
+    },
+    "independent": {
+      "delta_bp2": {
+        "combined": {
+          "mean": -0.002188949432878215,
+          "sd": 0.0033983979637209638
+        },
+        "geometry": {
+          "mean": -0.0006268975418840389,
+          "sd": 0.0023369185708026247
+        },
+        "tensor": {
+          "mean": -0.0007313869374993565,
+          "sd": 0.00102587589830767
+        },
+        "trees": {
+          "mean": 0.0023951597116935175,
+          "sd": 0.003907232030115007
+        }
+      },
+      "gain_nats": {
+        "0_to_1": {
+          "mean": 0.0025116794766392365,
+          "sd": 0.0018853330067084937
+        },
+        "0_to_2": {
+          "mean": 0.0026312461397353173,
+          "sd": 0.0018713888290932997
+        },
+        "1_to_0": {
+          "mean": 0.0016701454983457712,
+          "sd": 0.0021395607713941543
+        },
+        "2_to_0": {
+          "mean": 0.003330233087846464,
+          "sd": 0.0012262149973584512
+        },
+        "joint_to_0": {
+          "mean": 0.002963446787612819,
+          "sd": 0.0032988612933487
+        },
+        "joint_to_0_at_one_second": {
+          "mean": 0.012085737799922076,
+          "sd": 2.427948097787466e-05
+        },
+        "joint_to_0_previous_pulse": {
+          "mean": 0.001801085618276983,
+          "sd": 0.0032875113953365308
+        },
+        "joint_to_0_previous_pulse_at_one_second": {
+          "mean": 0.012072206746682199,
+          "sd": 4.92267283261276e-05
+        }
+      },
+      "max_copy_change_bp": 0.0,
+      "max_copy_rank": 0,
+      "mse_bp2": {
+        "boost": {
+          "mean": 1.0168546836011845,
+          "sd": 0.005099141785982604
+        },
+        "boost_gte": {
+          "mean": 1.014459523889491,
+          "sd": 0.002991004619639289
+        },
+        "geometry": {
+          "mean": 1.0059152904227502,
+          "sd": 0.00417826650582721
+        },
+        "gte": {
+          "mean": 1.0066466773602496,
+          "sd": 0.004344031077756226
+        },
+        "imbalance": {
+          "mean": 1.0013234441446817,
+          "sd": 0.0021128590405684283
+        },
+        "lead_lag": {
+          "mean": 1.0011555313097593,
+          "sd": 0.0028102574014159825
+        },
+        "linear": {
+          "mean": 1.0044577279273712,
+          "sd": 0.0036721443019477997
+        },
+        "product_ridge": {
+          "mean": 1.0049360332750072,
+          "sd": 0.0037344497022935757
+        },
+        "tensor": {
+          "mean": 1.0060197798183654,
+          "sd": 0.003980045086729665
+        },
+        "var": {
+          "mean": 1.0014803824902934,
+          "sd": 0.0025273600484564873
+        },
+        "zero": {
+          "mean": 1.0,
+          "sd": 0.0
+        }
+      },
+      "occupancy": {
+        "empty_context_pairs": {
+          "mean": 30,
+          "sd": 0.0
+        },
+        "empty_joint_cells": {
+          "mean": 114,
+          "sd": 0.0
+        },
+        "flat_train_events": {
+          "mean": 0,
+          "sd": 0.0
+        },
+        "max_context_pair": {
+          "mean": 120.25,
+          "sd": 6.3189058727418494
+        },
+        "median_context_pair": {
+          "mean": 0.0,
+          "sd": 0.0
+        },
+        "min_context_pair": {
+          "mean": 0,
+          "sd": 0.0
+        },
+        "occupied_context_pairs_without_flat": {
+          "mean": 24,
+          "sd": 0.0
+        },
+        "rms_direction_test": {
+          "mean": 0.11123833777716029,
+          "sd": 0.028128470262163217
+        },
+        "rms_flat_test": {
+          "mean": 0.34262842574866004,
+          "sd": 0.0011362999304194502
+        },
+        "singleton_context_pairs": {
+          "mean": 0,
+          "sd": 0.0
+        },
+        "singleton_joint_cells": {
+          "mean": 0,
+          "sd": 0.0
+        },
+        "test_rows_under_five": {
+          "mean": 0,
+          "sd": 0.0
+        },
+        "test_rows_zero_support": {
+          "mean": 0,
+          "sd": 0.0
+        }
+      },
+      "seeds_with_positive_tensor_delta": 2,
+      "trials": [
+        {
+          "copy_control": {
+            "max_abs_change_bp": 0.0,
+            "max_added_rank": 0
+          },
+          "delta_bp2": {
+            "combined": -0.0051593723607703534,
+            "geometry": -0.0014553526093006308,
+            "tensor": -0.0018284085873159217,
+            "trees": -0.0016451373954893267
+          },
+          "gain_nats": {
+            "0_to_1": 0.0030240453340977737,
+            "0_to_2": 0.003407879426484941,
+            "1_to_0": 0.0031023240467772314,
+            "2_to_0": 0.002125845418936461,
+            "joint_to_0": 0.003296979015671601,
+            "joint_to_0_at_one_second": 0.012067367394623739,
+            "joint_to_0_previous_pulse": -0.0048582145224966,
+            "joint_to_0_previous_pulse_at_one_second": 0.012044630168968977
+          },
+          "mse_bp2": {
+            "boost": 1.0113778608973625,
+            "boost_gte": 1.0130229982928518,
+            "geometry": 1.0080432420463856,
+            "gte": 1.0098716506337015,
+            "imbalance": 1.0011225360329812,
+            "lead_lag": 1.005723694122961,
+            "linear": 1.0047122782729312,
+            "product_ridge": 1.0069089692392024,
+            "tensor": 1.008416298024401,
+            "var": 1.0046992251724183,
+            "zero": 1.0
+          },
+          "occupancy": {
+            "empty_context_pairs": 30,
+            "empty_joint_cells": 114,
+            "flat_train_events": 0,
+            "max_context_pair": 125,
+            "median_context_pair": 0.0,
+            "min_context_pair": 0,
+            "occupied_context_pairs_without_flat": 24,
+            "rms_direction_test": 0.10724204205787889,
+            "rms_flat_test": 0.34465828382663705,
+            "singleton_context_pairs": 0,
+            "singleton_joint_cells": 0,
+            "test_rows_under_five": 0,
+            "test_rows_zero_support": 0
+          },
+          "seed": 1729,
+          "test_events": 1200,
+          "train_events": 2400
+        },
+        {
+          "copy_control": {
+            "max_abs_change_bp": 0.0,
+            "max_added_rank": 0
+          },
+          "delta_bp2": {
+            "combined": -0.0034868118831001826,
+            "geometry": -0.0007411392185616705,
+            "tensor": -0.0018155512533581941,
+            "trees": 0.0004935778520167577
+          },
+          "gain_nats": {
+            "0_to_1": 0.004141612210932231,
+            "0_to_2": 0.004128442786214488,
+            "1_to_0": -0.0029456574114096667,
+            "2_to_0": 0.002636361763340967,
+            "joint_to_0": -0.0021008273815477873,
+            "joint_to_0_at_one_second": 0.012068077187006658,
+            "joint_to_0_previous_pulse": 0.003455300422230638,
+            "joint_to_0_previous_pulse_at_one_second": 0.01209202064811435
+          },
+          "mse_bp2": {
+            "boost": 1.0128317790007615,
+            "boost_gte": 1.0123382011487447,
+            "geometry": 1.003192424644341,
+            "gte": 1.0050079758976993,
+            "imbalance": 1.001067320802163,
+            "lead_lag": 1.0030548182644976,
+            "linear": 1.0015211640145991,
+            "product_ridge": 1.00142887769127,
+            "tensor": 1.0042668366791376,
+            "var": 0.9989150389764946,
+            "zero": 1.0
+          },
+          "occupancy": {
+            "empty_context_pairs": 30,
+            "empty_joint_cells": 114,
+            "flat_train_events": 0,
+            "max_context_pair": 124,
+            "median_context_pair": 0.0,
+            "min_context_pair": 0,
+            "occupied_context_pairs_without_flat": 24,
+            "rms_direction_test": 0.13100855213897478,
+            "rms_flat_test": 0.342266874290493,
+            "singleton_context_pairs": 0,
+            "singleton_joint_cells": 0,
+            "test_rows_under_five": 0,
+            "test_rows_zero_support": 0
+          },
+          "seed": 1730,
+          "test_events": 1200,
+          "train_events": 2400
+        },
+        {
+          "copy_control": {
+            "max_abs_change_bp": 0.0,
+            "max_added_rank": 0
+          },
+          "delta_bp2": {
+            "combined": -0.0016313897544705247,
+            "geometry": -0.001405715590831691,
+            "tensor": 0.00010838421569592249,
+            "trees": -0.0032931808487335346
+          },
+          "gain_nats": {
+            "0_to_1": 0.0023494608477837263,
+            "0_to_2": 0.001781788659430097,
+            "1_to_0": 0.00363115082956947,
+            "2_to_0": 0.004186942867469966,
+            "joint_to_0": 0.006772724995125108,
+            "joint_to_0_at_one_second": 0.012099953453921047,
+            "joint_to_0_previous_pulse": 0.002823865725311462,
+            "joint_to_0_previous_pulse_at_one_second": 0.012085039813530363
+          },
+          "mse_bp2": {
+            "boost": 1.012446923287662,
+            "boost_gte": 1.0157401041363956,
+            "geometry": 1.0004497203805613,
+            "gte": 1.0003413361648654,
+            "imbalance": 0.9983578274132988,
+            "lead_lag": 0.9977723848183715,
+            "linear": 0.9987099464103949,
+            "product_ridge": 0.9990244418969376,
+            "tensor": 0.9989356205740337,
+            "var": 0.99843118817438,
+            "zero": 1.0
+          },
+          "occupancy": {
+            "empty_context_pairs": 30,
+            "empty_joint_cells": 114,
+            "flat_train_events": 0,
+            "max_context_pair": 124,
+            "median_context_pair": 0.0,
+            "min_context_pair": 0,
+            "occupied_context_pairs_without_flat": 24,
+            "rms_direction_test": 0.07795747193514821,
+            "rms_flat_test": 0.3432275730509453,
+            "singleton_context_pairs": 0,
+            "singleton_joint_cells": 0,
+            "test_rows_under_five": 0,
+            "test_rows_zero_support": 0
+          },
+          "seed": 1731,
+          "test_events": 1200,
+          "train_events": 2400
+        },
+        {
+          "copy_control": {
+            "max_abs_change_bp": 0.0,
+            "max_added_rank": 0
+          },
+          "delta_bp2": {
+            "combined": 0.0012973060790544277,
+            "geometry": 0.0020690340947293606,
+            "tensor": -0.00017501627408056386,
+            "trees": 0.004856453187980447
+          },
+          "gain_nats": {
+            "0_to_1": 0.0015538466932636763,
+            "0_to_2": 0.004172998772671564,
+            "1_to_0": 0.001860929289273426,
+            "2_to_0": 0.001275629517293367,
+            "joint_to_0": 0.0005587461905192128,
+            "joint_to_0_at_one_second": 0.012072529508564394,
+            "joint_to_0_previous_pulse": 0.006168587229085345,
+            "joint_to_0_previous_pulse_at_one_second": 0.011998875728232005
+          },
+          "mse_bp2": {
+            "boost": 1.020509329081117,
+            "boost_gte": 1.0156528758931365,
+            "geometry": 1.0019371854188335,
+            "gte": 1.002112201692914,
+            "imbalance": 1.0050481881600635,
+            "lead_lag": 0.9968834971180812,
+            "linear": 1.0034095077719685,
+            "product_ridge": 1.003867286591722,
+            "tensor": 1.0041812357876434,
+            "var": 0.9996117829798521,
+            "zero": 1.0
+          },
+          "occupancy": {
+            "empty_context_pairs": 30,
+            "empty_joint_cells": 114,
+            "flat_train_events": 0,
+            "max_context_pair": 117,
+            "median_context_pair": 0.0,
+            "min_context_pair": 0,
+            "occupied_context_pairs_without_flat": 24,
+            "rms_direction_test": 0.16088930342883034,
+            "rms_flat_test": 0.3419175058527957,
+            "singleton_context_pairs": 0,
+            "singleton_joint_cells": 0,
+            "test_rows_under_five": 0,
+            "test_rows_zero_support": 0
+          },
+          "seed": 1732,
+          "test_events": 1200,
+          "train_events": 2400
+        },
+        {
+          "copy_control": {
+            "max_abs_change_bp": 0.0,
+            "max_added_rank": 0
+          },
+          "delta_bp2": {
+            "combined": 0.0014956037306603776,
+            "geometry": 0.0007690491056893123,
+            "tensor": -0.00046746669043007394,
+            "trees": 0.007136180621823307
+          },
+          "gain_nats": {
+            "0_to_1": -0.0008262563186725776,
+            "0_to_2": 0.0013292612786872397,
+            "1_to_0": 0.0009344386075028701,
+            "2_to_0": 0.00398531783682492,
+            "joint_to_0": 0.002313958976302012,
+            "joint_to_0_at_one_second": 0.012075090076113877,
+            "joint_to_0_previous_pulse": -0.0003779134227965939,
+            "joint_to_0_previous_pulse_at_one_second": 0.012119634288045442
+          },
+          "mse_bp2": {
+            "boost": 1.0233737603587951,
+            "boost_gte": 1.0162375797369718,
+            "geometry": 1.0033235331018382,
+            "gte": 1.0037909997922683,
+            "imbalance": 0.9996360641462979,
+            "lead_lag": 1.001160633301633,
+            "linear": 1.0052866035229286,
+            "product_ridge": 1.0062770447632756,
+            "tensor": 1.0045600488979576,
+            "var": 1.0008617009039595,
+            "zero": 1.0
+          },
+          "occupancy": {
+            "empty_context_pairs": 30,
+            "empty_joint_cells": 114,
+            "flat_train_events": 0,
+            "max_context_pair": 115,
+            "median_context_pair": 0.0,
+            "min_context_pair": 0,
+            "occupied_context_pairs_without_flat": 24,
+            "rms_direction_test": 0.13323783419139262,
+            "rms_flat_test": 0.3409473311490286,
+            "singleton_context_pairs": 0,
+            "singleton_joint_cells": 0,
+            "test_rows_under_five": 0,
+            "test_rows_zero_support": 0
+          },
+          "seed": 1733,
+          "test_events": 1200,
+          "train_events": 2400
+        },
+        {
+          "copy_control": {
+            "max_abs_change_bp": 0.0,
+            "max_added_rank": 0
+          },
+          "delta_bp2": {
+            "combined": -0.008346451899339025,
+            "geometry": -0.004597572552512252,
+            "tensor": -0.001489238543108895,
+            "trees": 0.007447053122366487
+          },
+          "gain_nats": {
+            "0_to_1": 0.0012788770867436675,
+            "0_to_2": 0.004406836244787217,
+            "1_to_0": 0.003724943600811065,
+            "2_to_0": 0.004926328683763452,
+            "joint_to_0": 0.007782503052745957,
+            "joint_to_0_at_one_second": 0.012062614888092313,
+            "joint_to_0_previous_pulse": 0.0014939289030914175,
+            "joint_to_0_previous_pulse_at_one_second": 0.012048943212374798
+          },
+          "mse_bp2": {
+            "boost": 1.0211744611321076,
+            "boost_gte": 1.0137274080097411,
+            "geometry": 1.0101333988502177,
+            "gte": 1.0116226373933266,
+            "imbalance": 1.0007874117866815,
+            "lead_lag": 1.0009532764858036,
+            "linear": 1.0032761854939876,
+            "product_ridge": 1.0031931890792831,
+            "tensor": 1.0070250648408143,
+            "var": 1.0010177256026438,
+            "zero": 1.0
+          },
+          "occupancy": {
+            "empty_context_pairs": 30,
+            "empty_joint_cells": 114,
+            "flat_train_events": 0,
+            "max_context_pair": 112,
+            "median_context_pair": 0.0,
+            "min_context_pair": 0,
+            "occupied_context_pairs_without_flat": 24,
+            "rms_direction_test": 0.08518677560247703,
+            "rms_flat_test": 0.34249240370367745,
+            "singleton_context_pairs": 0,
+            "singleton_joint_cells": 0,
+            "test_rows_under_five": 0,
+            "test_rows_zero_support": 0
+          },
+          "seed": 1734,
+          "test_events": 1200,
+          "train_events": 2400
+        },
+        {
+          "copy_control": {
+            "max_abs_change_bp": 0.0,
+            "max_added_rank": 0
+          },
+          "delta_bp2": {
+            "combined": -0.002011189482620246,
+            "geometry": -0.002135301872465245,
+            "tensor": 0.0010286887679678003,
+            "trees": 0.001685390649598384
+          },
+          "gain_nats": {
+            "0_to_1": 0.003270815504167596,
+            "0_to_2": 0.0028871820306552074,
+            "1_to_0": 0.0015090256114809698,
+            "2_to_0": 0.004142733151067529,
+            "joint_to_0": 0.0007917024641558336,
+            "joint_to_0_at_one_second": 0.012126698832788222,
+            "joint_to_0_previous_pulse": 0.0020146463868510986,
+            "joint_to_0_previous_pulse_at_one_second": 0.01215128527531138
+          },
+          "mse_bp2": {
+            "boost": 1.0211286267782105,
+            "boost_gte": 1.019443236128612,
+            "geometry": 1.0116499554937257,
+            "gte": 1.010621266725758,
+            "imbalance": 1.000962297029306,
+            "lead_lag": 1.0016117705655714,
+            "linear": 1.0086100772431377,
+            "product_ridge": 1.00878013284549,
+            "tensor": 1.0084859648532927,
+            "var": 1.0043733591651622,
+            "zero": 1.0
+          },
+          "occupancy": {
+            "empty_context_pairs": 30,
+            "empty_joint_cells": 114,
+            "flat_train_events": 0,
+            "max_context_pair": 115,
+            "median_context_pair": 0.0,
+            "min_context_pair": 0,
+            "occupied_context_pairs_without_flat": 24,
+            "rms_direction_test": 0.09807809871224388,
+            "rms_flat_test": 0.342036123755515,
+            "singleton_context_pairs": 0,
+            "singleton_joint_cells": 0,
+            "test_rows_under_five": 0,
+            "test_rows_zero_support": 0
+          },
+          "seed": 1735,
+          "test_events": 1200,
+          "train_events": 2400
+        },
+        {
+          "copy_control": {
+            "max_abs_change_bp": 0.0,
+            "max_added_rank": 0
+          },
+          "delta_bp2": {
+            "combined": 0.00033071010755980623,
+            "geometry": 0.0024818183081805056,
+            "tensor": -0.0012124871353649258,
+            "trees": 0.002480940503985618
+          },
+          "gain_nats": {
+            "0_to_1": 0.005301034454797799,
+            "0_to_2": -0.0010644200810482156,
+            "1_to_0": 0.0015440094127608039,
+            "2_to_0": 0.0033627054640750532,
+            "joint_to_0": 0.0042917869879306155,
+            "joint_to_0_at_one_second": 0.012113571058266355,
+            "joint_to_0_previous_pulse": 0.003688484224939098,
+            "joint_to_0_previous_pulse_at_one_second": 0.01203722483888028
+          },
+          "mse_bp2": {
+            "boost": 1.0119947282734594,
+            "boost_gte": 1.0095137877694738,
+            "geometry": 1.0085928634460979,
+            "gte": 1.0098053505814628,
+            "imbalance": 1.0036059077866613,
+            "lead_lag": 1.0020841758011554,
+            "linear": 1.0101360606890226,
+            "product_ridge": 1.0100083240928772,
+            "tensor": 1.0122871688896433,
+            "var": 1.0039330389474366,
+            "zero": 1.0
+          },
+          "occupancy": {
+            "empty_context_pairs": 30,
+            "empty_joint_cells": 114,
+            "flat_train_events": 0,
+            "max_context_pair": 130,
+            "median_context_pair": 0.0,
+            "min_context_pair": 0,
+            "occupied_context_pairs_without_flat": 24,
+            "rms_direction_test": 0.09630662415033653,
+            "rms_flat_test": 0.343481310360188,
+            "singleton_context_pairs": 0,
+            "singleton_joint_cells": 0,
+            "test_rows_under_five": 0,
+            "test_rows_zero_support": 0
+          },
+          "seed": 1736,
+          "test_events": 1200,
+          "train_events": 2400
+        }
+      ]
+    },
+    "leader": {
+      "delta_bp2": {
+        "combined": {
+          "mean": -0.0008455672245146484,
+          "sd": 0.0017854155362204602
+        },
+        "geometry": {
+          "mean": -0.0003214416583049093,
+          "sd": 0.0012051215470502909
+        },
+        "tensor": {
+          "mean": -0.0003404070770752776,
+          "sd": 0.0009104577056884461
+        },
+        "trees": {
+          "mean": -0.0017501891976759998,
+          "sd": 0.004032548668386301
+        }
+      },
+      "gain_nats": {
+        "0_to_1": {
+          "mean": 0.0025116794766392365,
+          "sd": 0.0018853330067084937
+        },
+        "0_to_2": {
+          "mean": 0.0026312461397353173,
+          "sd": 0.0018713888290932997
+        },
+        "1_to_0": {
+          "mean": 0.36133688310033235,
+          "sd": 0.014788231923582928
+        },
+        "2_to_0": {
+          "mean": 0.00225255344813356,
+          "sd": 0.0013440138347263837
+        },
+        "joint_to_0": {
+          "mean": 0.3611418288360161,
+          "sd": 0.013582313430545452
+        },
+        "joint_to_0_at_one_second": {
+          "mean": 0.012085737799922076,
+          "sd": 2.427948097787466e-05
+        },
+        "joint_to_0_previous_pulse": {
+          "mean": 0.002270171722526452,
+          "sd": 0.003592090206279162
+        },
+        "joint_to_0_previous_pulse_at_one_second": {
+          "mean": 0.012072206746682199,
+          "sd": 4.92267283261276e-05
+        }
+      },
+      "max_copy_change_bp": 0.0,
+      "max_copy_rank": 0,
+      "mse_bp2": {
+        "boost": {
+          "mean": 0.3792002518515637,
+          "sd": 0.02216983130854487
+        },
+        "boost_gte": {
+          "mean": 0.3809504410492397,
+          "sd": 0.02205958733400476
+        },
+        "geometry": {
+          "mean": 0.375106205707069,
+          "sd": 0.021495267249765693
+        },
+        "gte": {
+          "mean": 0.37544661278414426,
+          "sd": 0.021346984259647036
+        },
+        "imbalance": {
+          "mean": 1.0008235568080073,
+          "sd": 0.0017695609329836908
+        },
+        "lead_lag": {
+          "mean": 1.0021280211777597,
+          "sd": 0.0023783644818269256
+        },
+        "linear": {
+          "mean": 0.3746010455596296,
+          "sd": 0.021627552300587393
+        },
+        "product_ridge": {
+          "mean": 0.37460346455944177,
+          "sd": 0.021527136163609673
+        },
+        "tensor": {
+          "mean": 0.3751251711258393,
+          "sd": 0.021924191848610424
+        },
+        "var": {
+          "mean": 1.0051995870419548,
+          "sd": 0.0046720069697927784
+        },
+        "zero": {
+          "mean": 1.0,
+          "sd": 0.0
+        }
+      },
+      "occupancy": {
+        "empty_context_pairs": {
+          "mean": 30,
+          "sd": 0.0
+        },
+        "empty_joint_cells": {
+          "mean": 114,
+          "sd": 0.0
+        },
+        "flat_train_events": {
+          "mean": 0,
+          "sd": 0.0
+        },
+        "max_context_pair": {
+          "mean": 120.25,
+          "sd": 6.3189058727418494
+        },
+        "median_context_pair": {
+          "mean": 0.0,
+          "sd": 0.0
+        },
+        "min_context_pair": {
+          "mean": 0,
+          "sd": 0.0
+        },
+        "occupied_context_pairs_without_flat": {
+          "mean": 24,
+          "sd": 0.0
+        },
+        "rms_direction_test": {
+          "mean": 0.7593067212759155,
+          "sd": 0.04038077776251148
+        },
+        "rms_flat_test": {
+          "mean": 0.30953451991866154,
+          "sd": 0.005083375544053857
+        },
+        "singleton_context_pairs": {
+          "mean": 0,
+          "sd": 0.0
+        },
+        "singleton_joint_cells": {
+          "mean": 0,
+          "sd": 0.0
+        },
+        "test_rows_under_five": {
+          "mean": 0,
+          "sd": 0.0
+        },
+        "test_rows_zero_support": {
+          "mean": 0,
+          "sd": 0.0
+        }
+      },
+      "seeds_with_positive_tensor_delta": 3,
+      "trials": [
+        {
+          "copy_control": {
+            "max_abs_change_bp": 0.0,
+            "max_added_rank": 0
+          },
+          "delta_bp2": {
+            "combined": 0.0015553007192438684,
+            "geometry": 0.001418644329062968,
+            "tensor": 0.0005717447115504704,
+            "trees": -0.005141097465174993
+          },
+          "gain_nats": {
+            "0_to_1": 0.0030240453340977737,
+            "0_to_2": 0.003407879426484941,
+            "1_to_0": 0.3432263371208389,
+            "2_to_0": 0.0027777243432777596,
+            "joint_to_0": 0.3470616368182389,
+            "joint_to_0_at_one_second": 0.012067367394623739,
+            "joint_to_0_previous_pulse": 0.002204011265774816,
+            "joint_to_0_previous_pulse_at_one_second": 0.012044630168968977
+          },
+          "mse_bp2": {
+            "boost": 0.40667487090861243,
+            "boost_gte": 0.4118159683737874,
+            "geometry": 0.3994944165711833,
+            "gte": 0.3989226718596328,
+            "imbalance": 1.0016456735619454,
+            "lead_lag": 1.0003169799759546,
+            "linear": 0.4004779725788767,
+            "product_ridge": 0.39995889915622174,
+            "tensor": 0.4003413161886958,
+            "var": 1.0011457092554792,
+            "zero": 1.0
+          },
+          "occupancy": {
+            "empty_context_pairs": 30,
+            "empty_joint_cells": 114,
+            "flat_train_events": 0,
+            "max_context_pair": 125,
+            "median_context_pair": 0.0,
+            "min_context_pair": 0,
+            "occupied_context_pairs_without_flat": 24,
+            "rms_direction_test": 0.6850377348028178,
+            "rms_flat_test": 0.3175183287852334,
+            "singleton_context_pairs": 0,
+            "singleton_joint_cells": 0,
+            "test_rows_under_five": 0,
+            "test_rows_zero_support": 0
+          },
+          "seed": 1729,
+          "test_events": 1200,
+          "train_events": 2400
+        },
+        {
+          "copy_control": {
+            "max_abs_change_bp": 0.0,
+            "max_added_rank": 0
+          },
+          "delta_bp2": {
+            "combined": -0.0036751707232581254,
+            "geometry": -0.0006156947249235656,
+            "tensor": -0.002178305996300922,
+            "trees": 0.004123208630900876
+          },
+          "gain_nats": {
+            "0_to_1": 0.004141612210932231,
+            "0_to_2": 0.004128442786214488,
+            "1_to_0": 0.36197736346399506,
+            "2_to_0": 0.003784544621597566,
+            "joint_to_0": 0.36315763706332355,
+            "joint_to_0_at_one_second": 0.012068077187006658,
+            "joint_to_0_previous_pulse": 0.006688874436232878,
+            "joint_to_0_previous_pulse_at_one_second": 0.01209202064811435
+          },
+          "mse_bp2": {
+            "boost": 0.37536546114360675,
+            "boost_gte": 0.3712422525127059,
+            "geometry": 0.37092445390919637,
+            "gte": 0.3731027599054973,
+            "imbalance": 1.0002346765391341,
+            "lead_lag": 1.0029090498790072,
+            "linear": 0.36942758918223917,
+            "product_ridge": 0.3694732136235106,
+            "tensor": 0.37248706518057373,
+            "var": 1.0066997784376301,
+            "zero": 1.0
+          },
+          "occupancy": {
+            "empty_context_pairs": 30,
+            "empty_joint_cells": 114,
+            "flat_train_events": 0,
+            "max_context_pair": 124,
+            "median_context_pair": 0.0,
+            "min_context_pair": 0,
+            "occupied_context_pairs_without_flat": 24,
+            "rms_direction_test": 0.7606728472439164,
+            "rms_flat_test": 0.3055388375767279,
+            "singleton_context_pairs": 0,
+            "singleton_joint_cells": 0,
+            "test_rows_under_five": 0,
+            "test_rows_zero_support": 0
+          },
+          "seed": 1730,
+          "test_events": 1200,
+          "train_events": 2400
+        },
+        {
+          "copy_control": {
+            "max_abs_change_bp": 0.0,
+            "max_added_rank": 0
+          },
+          "delta_bp2": {
+            "combined": -0.0015708673572347176,
+            "geometry": -0.0021173008453554965,
+            "tensor": -0.00021400374809654732,
+            "trees": 0.00027723339787744106
+          },
+          "gain_nats": {
+            "0_to_1": 0.0023494608477837263,
+            "0_to_2": 0.001781788659430097,
+            "1_to_0": 0.3829388070867756,
+            "2_to_0": 0.0028589774865094147,
+            "joint_to_0": 0.38246154315099656,
+            "joint_to_0_at_one_second": 0.012099953453921047,
+            "joint_to_0_previous_pulse": 0.0044861271334429385,
+            "joint_to_0_previous_pulse_at_one_second": 0.012085039813530363
+          },
+          "mse_bp2": {
+            "boost": 0.3481494752053324,
+            "boost_gte": 0.34787224180745496,
+            "geometry": 0.34633035278587737,
+            "gte": 0.3465443565339739,
+            "imbalance": 0.9999469960507174,
+            "lead_lag": 1.0056720980830913,
+            "linear": 0.3449734891767392,
+            "product_ridge": 0.3450307616942195,
+            "tensor": 0.3444270556886184,
+            "var": 1.0099074785108764,
+            "zero": 1.0
+          },
+          "occupancy": {
+            "empty_context_pairs": 30,
+            "empty_joint_cells": 114,
+            "flat_train_events": 0,
+            "max_context_pair": 124,
+            "median_context_pair": 0.0,
+            "min_context_pair": 0,
+            "occupied_context_pairs_without_flat": 24,
+            "rms_direction_test": 0.7468965694645193,
+            "rms_flat_test": 0.3096746706750281,
+            "singleton_context_pairs": 0,
+            "singleton_joint_cells": 0,
+            "test_rows_under_five": 0,
+            "test_rows_zero_support": 0
+          },
+          "seed": 1731,
+          "test_events": 1200,
+          "train_events": 2400
+        },
+        {
+          "copy_control": {
+            "max_abs_change_bp": 0.0,
+            "max_added_rank": 0
+          },
+          "delta_bp2": {
+            "combined": -0.0024276233832912775,
+            "geometry": -0.001134257557611984,
+            "tensor": -0.0009419028314888722,
+            "trees": 0.00149767855959676
+          },
+          "gain_nats": {
+            "0_to_1": 0.0015538466932636763,
+            "0_to_2": 0.004172998772671564,
+            "1_to_0": 0.3565073849336186,
+            "2_to_0": 0.0002983158886078454,
+            "joint_to_0": 0.3564519362281974,
+            "joint_to_0_at_one_second": 0.012072529508564394,
+            "joint_to_0_previous_pulse": 0.0035289349231340224,
+            "joint_to_0_previous_pulse_at_one_second": 0.011998875728232005
+          },
+          "mse_bp2": {
+            "boost": 0.392593791902418,
+            "boost_gte": 0.39109611334282124,
+            "geometry": 0.3873794976751966,
+            "gte": 0.38832140050668545,
+            "imbalance": 1.0026122742822448,
+            "lead_lag": 1.000220971587199,
+            "linear": 0.3858937771233942,
+            "product_ridge": 0.3860916572775377,
+            "tensor": 0.38718714294907347,
+            "var": 1.0035306170658937,
+            "zero": 1.0
+          },
+          "occupancy": {
+            "empty_context_pairs": 30,
+            "empty_joint_cells": 114,
+            "flat_train_events": 0,
+            "max_context_pair": 117,
+            "median_context_pair": 0.0,
+            "min_context_pair": 0,
+            "occupied_context_pairs_without_flat": 24,
+            "rms_direction_test": 0.7712082283799214,
+            "rms_flat_test": 0.31162032172556875,
+            "singleton_context_pairs": 0,
+            "singleton_joint_cells": 0,
+            "test_rows_under_five": 0,
+            "test_rows_zero_support": 0
+          },
+          "seed": 1732,
+          "test_events": 1200,
+          "train_events": 2400
+        },
+        {
+          "copy_control": {
+            "max_abs_change_bp": 0.0,
+            "max_added_rank": 0
+          },
+          "delta_bp2": {
+            "combined": -0.0011999620209772188,
+            "geometry": -0.0011151344089223025,
+            "tensor": 0.0006636291421862617,
+            "trees": -0.007131408316111143
+          },
+          "gain_nats": {
+            "0_to_1": -0.0008262563186725776,
+            "0_to_2": 0.0013292612786872397,
+            "1_to_0": 0.3686516299441628,
+            "2_to_0": 0.0033748032178087016,
+            "joint_to_0": 0.36540266457217085,
+            "joint_to_0_at_one_second": 0.012075090076113877,
+            "joint_to_0_previous_pulse": 0.0033251120026856467,
+            "joint_to_0_previous_pulse_at_one_second": 0.012119634288045442
+          },
+          "mse_bp2": {
+            "boost": 0.3681778823399379,
+            "boost_gte": 0.37530929065604907,
+            "geometry": 0.36518704724722395,
+            "gte": 0.3645234181050377,
+            "imbalance": 1.0003825069766965,
+            "lead_lag": 1.00170023135581,
+            "linear": 0.36332345608406047,
+            "product_ridge": 0.3634136859858593,
+            "tensor": 0.3634082836961154,
+            "var": 1.0099382090958495,
+            "zero": 1.0
+          },
+          "occupancy": {
+            "empty_context_pairs": 30,
+            "empty_joint_cells": 114,
+            "flat_train_events": 0,
+            "max_context_pair": 115,
+            "median_context_pair": 0.0,
+            "min_context_pair": 0,
+            "occupied_context_pairs_without_flat": 24,
+            "rms_direction_test": 0.8287307216505561,
+            "rms_flat_test": 0.30037648174326453,
+            "singleton_context_pairs": 0,
+            "singleton_joint_cells": 0,
+            "test_rows_under_five": 0,
+            "test_rows_zero_support": 0
+          },
+          "seed": 1733,
+          "test_events": 1200,
+          "train_events": 2400
+        },
+        {
+          "copy_control": {
+            "max_abs_change_bp": 0.0,
+            "max_added_rank": 0
+          },
+          "delta_bp2": {
+            "combined": -0.0008083440717130408,
+            "geometry": -0.0005821878935988178,
+            "tensor": -0.00015225919264671983,
+            "trees": -0.00012209134198826188
+          },
+          "gain_nats": {
+            "0_to_1": 0.0012788770867436675,
+            "0_to_2": 0.004406836244787217,
+            "1_to_0": 0.3536312559822653,
+            "2_to_0": 0.002560235671940794,
+            "joint_to_0": 0.35645329743784965,
+            "joint_to_0_at_one_second": 0.012062614888092313,
+            "joint_to_0_previous_pulse": -0.005320320939593736,
+            "joint_to_0_previous_pulse_at_one_second": 0.012048943212374798
+          },
+          "mse_bp2": {
+            "boost": 0.38584703811961485,
+            "boost_gte": 0.3859691294616031,
+            "geometry": 0.38406392212945084,
+            "gte": 0.38421618132209756,
+            "imbalance": 0.9987862675731871,
+            "lead_lag": 1.0001493420971386,
+            "linear": 0.3834078372503845,
+            "product_ridge": 0.38296908570835514,
+            "tensor": 0.38363399342849874,
+            "var": 0.9987471196518846,
+            "zero": 1.0
+          },
+          "occupancy": {
+            "empty_context_pairs": 30,
+            "empty_joint_cells": 114,
+            "flat_train_events": 0,
+            "max_context_pair": 112,
+            "median_context_pair": 0.0,
+            "min_context_pair": 0,
+            "occupied_context_pairs_without_flat": 24,
+            "rms_direction_test": 0.7501145043141776,
+            "rms_flat_test": 0.30992398680232525,
+            "singleton_context_pairs": 0,
+            "singleton_joint_cells": 0,
+            "test_rows_under_five": 0,
+            "test_rows_zero_support": 0
+          },
+          "seed": 1734,
+          "test_events": 1200,
+          "train_events": 2400
+        },
+        {
+          "copy_control": {
+            "max_abs_change_bp": 0.0,
+            "max_added_rank": 0
+          },
+          "delta_bp2": {
+            "combined": 7.857574956454672e-05,
+            "geometry": 0.0007169958136047372,
+            "tensor": 3.742335940659647e-05,
+            "trees": -0.0011497194746469819
+          },
+          "gain_nats": {
+            "0_to_1": 0.003270815504167596,
+            "0_to_2": 0.0028871820306552074,
+            "1_to_0": 0.34457509344029347,
+            "2_to_0": 0.0022299668593542222,
+            "joint_to_0": 0.3422828331954115,
+            "joint_to_0_at_one_second": 0.012126698832788222,
+            "joint_to_0_previous_pulse": 0.0031629527574157995,
+            "joint_to_0_previous_pulse_at_one_second": 0.01215128527531138
+          },
+          "mse_bp2": {
+            "boost": 0.4044778552099922,
+            "boost_gte": 0.40562757468463917,
+            "geometry": 0.4007625505710145,
+            "gte": 0.4007251272116079,
+            "imbalance": 1.0039082368919052,
+            "lead_lag": 1.0056537656815563,
+            "linear": 0.40080370296117246,
+            "product_ridge": 0.4011440036060497,
+            "tensor": 0.40144212302521265,
+            "var": 1.0105211060771282,
+            "zero": 1.0
+          },
+          "occupancy": {
+            "empty_context_pairs": 30,
+            "empty_joint_cells": 114,
+            "flat_train_events": 0,
+            "max_context_pair": 115,
+            "median_context_pair": 0.0,
+            "min_context_pair": 0,
+            "occupied_context_pairs_without_flat": 24,
+            "rms_direction_test": 0.7484351549193202,
+            "rms_flat_test": 0.31299396591519724,
+            "singleton_context_pairs": 0,
+            "singleton_joint_cells": 0,
+            "test_rows_under_five": 0,
+            "test_rows_zero_support": 0
+          },
+          "seed": 1735,
+          "test_events": 1200,
+          "train_events": 2400
+        },
+        {
+          "copy_control": {
+            "max_abs_change_bp": 0.0,
+            "max_added_rank": 0
+          },
+          "delta_bp2": {
+            "combined": 0.001283553291548778,
+            "geometry": 0.0008574020213051869,
+            "tensor": -0.000509582061212488,
+            "trees": -0.006355317571861696
+          },
+          "gain_nats": {
+            "0_to_1": 0.005301034454797799,
+            "0_to_2": -0.0010644200810482156,
+            "1_to_0": 0.3791871928307093,
+            "2_to_0": 0.00013585949597217335,
+            "joint_to_0": 0.3758630822219403,
+            "joint_to_0_at_one_second": 0.012113571058266355,
+            "joint_to_0_previous_pulse": 8.568220111925004e-05,
+            "joint_to_0_previous_pulse_at_one_second": 0.01203722483888028
+          },
+          "mse_bp2": {
+            "boost": 0.3523156399829949,
+            "boost_gte": 0.3586709575548566,
+            "geometry": 0.34670740476740874,
+            "gte": 0.34721698682862123,
+            "imbalance": 0.9990718225882275,
+            "lead_lag": 1.0004017307623205,
+            "linear": 0.34850054012017,
+            "product_ridge": 0.3487464094237806,
+            "tensor": 0.3480743888499264,
+            "var": 1.0011066782408966,
+            "zero": 1.0
+          },
+          "occupancy": {
+            "empty_context_pairs": 30,
+            "empty_joint_cells": 114,
+            "flat_train_events": 0,
+            "max_context_pair": 130,
+            "median_context_pair": 0.0,
+            "min_context_pair": 0,
+            "occupied_context_pairs_without_flat": 24,
+            "rms_direction_test": 0.7833580094320947,
+            "rms_flat_test": 0.3086295661259471,
+            "singleton_context_pairs": 0,
+            "singleton_joint_cells": 0,
+            "test_rows_under_five": 0,
+            "test_rows_zero_support": 0
+          },
+          "seed": 1736,
+          "test_events": 1200,
+          "train_events": 2400
+        }
+      ]
+    },
+    "rare_flat": {
+      "delta_bp2": {
+        "combined": {
+          "mean": -0.004550923464257645,
+          "sd": 0.005160980544402572
+        },
+        "geometry": {
+          "mean": -0.0015587191998799321,
+          "sd": 0.005903392119543201
+        },
+        "tensor": {
+          "mean": -0.0018542625923085726,
+          "sd": 0.004130802840943501
+        },
+        "trees": {
+          "mean": 0.0023747052735682422,
+          "sd": 0.008871965706959417
+        }
+      },
+      "gain_nats": {
+        "0_to_1": {
+          "mean": 0.0025116794766392365,
+          "sd": 0.0018853330067084937
+        },
+        "0_to_2": {
+          "mean": 0.0026312461397353173,
+          "sd": 0.0018713888290932997
+        },
+        "1_to_0": {
+          "mean": -0.0025556715785427352,
+          "sd": 0.002664472736025394
+        },
+        "2_to_0": {
+          "mean": -0.0023835345407047844,
+          "sd": 0.0028694149149095516
+        },
+        "joint_to_0": {
+          "mean": -0.004296995123644133,
+          "sd": 0.004102087908395618
+        },
+        "joint_to_0_at_one_second": {
+          "mean": 0.005236919093622903,
+          "sd": 0.002688179568382172
+        },
+        "joint_to_0_previous_pulse": {
+          "mean": -0.005641115322133794,
+          "sd": 0.005263584598569015
+        },
+        "joint_to_0_previous_pulse_at_one_second": {
+          "mean": 0.0044019929013190675,
+          "sd": 0.003774420008978958
+        }
+      },
+      "max_copy_change_bp": 0.0,
+      "max_copy_rank": 0,
+      "mse_bp2": {
+        "boost": {
+          "mean": 1.0114779421263116,
+          "sd": 0.007381649771670821
+        },
+        "boost_gte": {
+          "mean": 1.0091032368527433,
+          "sd": 0.00921094476749819
+        },
+        "geometry": {
+          "mean": 1.0019227904072432,
+          "sd": 0.005225541087296435
+        },
+        "gte": {
+          "mean": 1.0037770529995518,
+          "sd": 0.00564819491340932
+        },
+        "imbalance": {
+          "mean": 0.9960945842456189,
+          "sd": 0.003271786730478079
+        },
+        "lead_lag": {
+          "mean": 0.9956760216897664,
+          "sd": 0.0018208644056459799
+        },
+        "linear": {
+          "mean": 0.999226129535294,
+          "sd": 0.0037090592611880606
+        },
+        "product_ridge": {
+          "mean": 0.9998528451507808,
+          "sd": 0.004747122235695047
+        },
+        "tensor": {
+          "mean": 1.0022183337996717,
+          "sd": 0.0059784649605689145
+        },
+        "var": {
+          "mean": 0.9962252869691925,
+          "sd": 0.00217762754421811
+        },
+        "zero": {
+          "mean": 0.9946875,
+          "sd": 0.001988932672214732
+        }
+      },
+      "occupancy": {
+        "empty_context_pairs": {
+          "mean": 14.125,
+          "sd": 2.5319388392523003
+        },
+        "empty_joint_cells": {
+          "mean": 90,
+          "sd": 3.854496446637726
+        },
+        "flat_train_events": {
+          "mean": 12.125,
+          "sd": 3.6425069859723185
+        },
+        "max_context_pair": {
+          "mean": 343.25,
+          "sd": 10.361329203202786
+        },
+        "median_context_pair": {
+          "mean": 1.75,
+          "sd": 0.4629100498862757
+        },
+        "min_context_pair": {
+          "mean": 0,
+          "sd": 0.0
+        },
+        "occupied_context_pairs_without_flat": {
+          "mean": 32.25,
+          "sd": 3.2841611235921855
+        },
+        "rms_direction_test": {
+          "mean": 0.36583531122896856,
+          "sd": 0.09222857179967558
+        },
+        "rms_flat_test": {
+          "mean": 1.4521918581384408,
+          "sd": 0.11076617559229547
+        },
+        "singleton_context_pairs": {
+          "mean": 10.375,
+          "sd": 2.5035688811888406
+        },
+        "singleton_joint_cells": {
+          "mean": 24,
+          "sd": 4.898979485566356
+        },
+        "test_rows_under_five": {
+          "mean": 20.625,
+          "sd": 4.808846015417836
+        },
+        "test_rows_zero_support": {
+          "mean": 4.25,
+          "sd": 2.49284690951645
+        }
+      },
+      "seeds_with_positive_tensor_delta": 3,
+      "trials": [
+        {
+          "copy_control": {
+            "max_abs_change_bp": 0.0,
+            "max_added_rank": 0
+          },
+          "delta_bp2": {
+            "combined": -0.0015650829418842882,
+            "geometry": -0.0014546795087548858,
+            "tensor": 0.0008168121949586604,
+            "trees": 0.0031832389332485667
+          },
+          "gain_nats": {
+            "0_to_1": 0.0030240453340977737,
+            "0_to_2": 0.003407879426484941,
+            "1_to_0": -0.0017836506725022923,
+            "2_to_0": -0.00037484542515625125,
+            "joint_to_0": -0.004823328218509623,
+            "joint_to_0_at_one_second": 0.005556601317830907,
+            "joint_to_0_previous_pulse": -0.007276769433393001,
+            "joint_to_0_previous_pulse_at_one_second": 0.002500898497884954
+          },
+          "mse_bp2": {
+            "boost": 0.9990351783148305,
+            "boost_gte": 0.9958519393815819,
+            "geometry": 0.9997779592044774,
+            "gte": 0.9989611470095188,
+            "imbalance": 0.991940268221226,
+            "lead_lag": 0.9958340697580835,
+            "linear": 0.9973960640676345,
+            "product_ridge": 0.997405269520885,
+            "tensor": 0.9975064675007639,
+            "var": 0.9955588617497911,
+            "zero": 0.9908333333333333
+          },
+          "occupancy": {
+            "empty_context_pairs": 15,
+            "empty_joint_cells": 89,
+            "flat_train_events": 16,
+            "max_context_pair": 336,
+            "median_context_pair": 2.0,
+            "min_context_pair": 0,
+            "occupied_context_pairs_without_flat": 32,
+            "rms_direction_test": 0.3554972271252038,
+            "rms_flat_test": 1.3809251488732017,
+            "singleton_context_pairs": 10,
+            "singleton_joint_cells": 26,
+            "test_rows_under_five": 23,
+            "test_rows_zero_support": 3
+          },
+          "seed": 1729,
+          "test_events": 1200,
+          "train_events": 2400
+        },
+        {
+          "copy_control": {
+            "max_abs_change_bp": 0.0,
+            "max_added_rank": 0
+          },
+          "delta_bp2": {
+            "combined": 0.0007056437023710282,
+            "geometry": 0.0016599072927011571,
+            "tensor": -5.7557105896721694e-05,
+            "trees": -0.01145093631525973
+          },
+          "gain_nats": {
+            "0_to_1": 0.004141612210932231,
+            "0_to_2": 0.004128442786214488,
+            "1_to_0": 0.002029182607752734,
+            "2_to_0": 0.0011034572871582741,
+            "joint_to_0": 0.0028311340099650573,
+            "joint_to_0_at_one_second": 0.004648957483913059,
+            "joint_to_0_previous_pulse": -0.009746876070814403,
+            "joint_to_0_previous_pulse_at_one_second": 0.006334845015731502
+          },
+          "mse_bp2": {
+            "boost": 1.006692918310379,
+            "boost_gte": 1.0181438546256387,
+            "geometry": 0.9976996642787086,
+            "gte": 0.9977572213846053,
+            "imbalance": 0.9961998071028556,
+            "lead_lag": 0.9980210574396574,
+            "linear": 0.9984628650869763,
+            "product_ridge": 0.9985608466300733,
+            "tensor": 0.9994171286773065,
+            "var": 0.9945946382928393,
+            "zero": 0.995
+          },
+          "occupancy": {
+            "empty_context_pairs": 15,
+            "empty_joint_cells": 94,
+            "flat_train_events": 9,
+            "max_context_pair": 336,
+            "median_context_pair": 1.0,
+            "min_context_pair": 0,
+            "occupied_context_pairs_without_flat": 33,
+            "rms_direction_test": 0.24957565399965873,
+            "rms_flat_test": 1.5556057645986066,
+            "singleton_context_pairs": 13,
+            "singleton_joint_cells": 24,
+            "test_rows_under_five": 17,
+            "test_rows_zero_support": 7
+          },
+          "seed": 1730,
+          "test_events": 1200,
+          "train_events": 2400
+        },
+        {
+          "copy_control": {
+            "max_abs_change_bp": 0.0,
+            "max_added_rank": 0
+          },
+          "delta_bp2": {
+            "combined": -0.0068060193153929305,
+            "geometry": -0.00422594116462649,
+            "tensor": -0.0029264842442364714,
+            "trees": 0.004171797197027427
+          },
+          "gain_nats": {
+            "0_to_1": 0.0023494608477837263,
+            "0_to_2": 0.001781788659430097,
+            "1_to_0": -0.0036073642076675906,
+            "2_to_0": -0.004542056067381101,
+            "joint_to_0": -0.008274645457117825,
+            "joint_to_0_at_one_second": 0.006821057702911461,
+            "joint_to_0_previous_pulse": -0.0004449695029329881,
+            "joint_to_0_previous_pulse_at_one_second": 0.006942094238110041
+          },
+          "mse_bp2": {
+            "boost": 1.0094324730887605,
+            "boost_gte": 1.005260675891733,
+            "geometry": 0.9977954301307483,
+            "gte": 1.0007219143749848,
+            "imbalance": 0.9933412681325806,
+            "lead_lag": 0.9924668903712882,
+            "linear": 0.9939158950595919,
+            "product_ridge": 0.9941904549025111,
+            "tensor": 0.9964959732103583,
+            "var": 0.993452216667021,
+            "zero": 0.995
+          },
+          "occupancy": {
+            "empty_context_pairs": 14,
+            "empty_joint_cells": 88,
+            "flat_train_events": 13,
+            "max_context_pair": 341,
+            "median_context_pair": 2.0,
+            "min_context_pair": 0,
+            "occupied_context_pairs_without_flat": 32,
+            "rms_direction_test": 0.32407161066111306,
+            "rms_flat_test": 1.3300026403671341,
+            "singleton_context_pairs": 9,
+            "singleton_joint_cells": 21,
+            "test_rows_under_five": 17,
+            "test_rows_zero_support": 4
+          },
+          "seed": 1731,
+          "test_events": 1200,
+          "train_events": 2400
+        },
+        {
+          "copy_control": {
+            "max_abs_change_bp": 0.0,
+            "max_added_rank": 0
+          },
+          "delta_bp2": {
+            "combined": -0.0006213458587550624,
+            "geometry": 0.0012859651341450284,
+            "tensor": 0.001292976181711758,
+            "trees": 0.016371945416674638
+          },
+          "gain_nats": {
+            "0_to_1": 0.0015538466932636763,
+            "0_to_2": 0.004172998772671564,
+            "1_to_0": -0.006278588587758427,
+            "2_to_0": -0.006653225029375144,
+            "joint_to_0": -0.007656579727055872,
+            "joint_to_0_at_one_second": 0.0063716519450408215,
+            "joint_to_0_previous_pulse": -0.006315711166438524,
+            "joint_to_0_previous_pulse_at_one_second": 0.0039877855407202505
+          },
+          "mse_bp2": {
+            "boost": 1.016472731091619,
+            "boost_gte": 1.0001007856749444,
+            "geometry": 0.9990517671106764,
+            "gte": 0.9977587909289647,
+            "imbalance": 1.0026837717199344,
+            "lead_lag": 0.9943687582990117,
+            "linear": 0.9971374450702096,
+            "product_ridge": 0.9966646466237262,
+            "tensor": 0.9990447560631097,
+            "var": 0.9969416623483252,
+            "zero": 0.9975
+          },
+          "occupancy": {
+            "empty_context_pairs": 10,
+            "empty_joint_cells": 83,
+            "flat_train_events": 16,
+            "max_context_pair": 339,
+            "median_context_pair": 2.0,
+            "min_context_pair": 0,
+            "occupied_context_pairs_without_flat": 35,
+            "rms_direction_test": 0.43850154511353373,
+            "rms_flat_test": 1.3074077646030022,
+            "singleton_context_pairs": 12,
+            "singleton_joint_cells": 32,
+            "test_rows_under_five": 22,
+            "test_rows_zero_support": 0
+          },
+          "seed": 1732,
+          "test_events": 1200,
+          "train_events": 2400
+        },
+        {
+          "copy_control": {
+            "max_abs_change_bp": 0.0,
+            "max_added_rank": 0
+          },
+          "delta_bp2": {
+            "combined": -0.007954899690844064,
+            "geometry": -0.0007853770356178735,
+            "tensor": -0.011085983874226324,
+            "trees": 0.004665093950312116
+          },
+          "gain_nats": {
+            "0_to_1": -0.0008262563186725776,
+            "0_to_2": 0.0013292612786872397,
+            "1_to_0": -0.00537692586081808,
+            "2_to_0": -0.005329323693059079,
+            "joint_to_0": -0.006564447276158749,
+            "joint_to_0_at_one_second": 0.004822588736051924,
+            "joint_to_0_previous_pulse": -0.01564480955239365,
+            "joint_to_0_previous_pulse_at_one_second": 0.003610153438746568
+          },
+          "mse_bp2": {
+            "boost": 1.0243775533062216,
+            "boost_gte": 1.0197124593559095,
+            "geometry": 0.9980653717426007,
+            "gte": 1.009151355616827,
+            "imbalance": 0.9955682875806611,
+            "lead_lag": 0.9969485804813587,
+            "linear": 1.001196455925983,
+            "product_ridge": 1.0027463786127846,
+            "tensor": 1.0083659785812091,
+            "var": 0.9966975640262005,
+            "zero": 0.9958333333333333
+          },
+          "occupancy": {
+            "empty_context_pairs": 11,
+            "empty_joint_cells": 88,
+            "flat_train_events": 7,
+            "max_context_pair": 341,
+            "median_context_pair": 2.0,
+            "min_context_pair": 0,
+            "occupied_context_pairs_without_flat": 37,
+            "rms_direction_test": 0.37927621652281296,
+            "rms_flat_test": 1.5633894229953007,
+            "singleton_context_pairs": 13,
+            "singleton_joint_cells": 28,
+            "test_rows_under_five": 23,
+            "test_rows_zero_support": 4
+          },
+          "seed": 1733,
+          "test_events": 1200,
+          "train_events": 2400
+        },
+        {
+          "copy_control": {
+            "max_abs_change_bp": 0.0,
+            "max_added_rank": 0
+          },
+          "delta_bp2": {
+            "combined": -0.014858816759994564,
+            "geometry": -0.013806321355307016,
+            "tensor": -9.895607017118557e-05,
+            "trees": -0.007415403499256845
+          },
+          "gain_nats": {
+            "0_to_1": 0.0012788770867436675,
+            "0_to_2": 0.004406836244787217,
+            "1_to_0": -0.00028573485311096197,
+            "2_to_0": -0.00016959829079265205,
+            "joint_to_0": -0.0023518088504778283,
+            "joint_to_0_at_one_second": 0.0074594826955245415,
+            "joint_to_0_previous_pulse": -0.0002225763703441915,
+            "joint_to_0_previous_pulse_at_one_second": 0.0077645726876332186
+          },
+          "mse_bp2": {
+            "boost": 1.0098145491791415,
+            "boost_gte": 1.0172299526783983,
+            "geometry": 1.0118996104804148,
+            "gte": 1.011998566550586,
+            "imbalance": 0.994380170879332,
+            "lead_lag": 0.9943838143119016,
+            "linear": 0.9971397497905914,
+            "product_ridge": 0.9973292996891936,
+            "tensor": 0.9981922451952789,
+            "var": 0.99428330895389,
+            "zero": 0.9933333333333333
+          },
+          "occupancy": {
+            "empty_context_pairs": 17,
+            "empty_joint_cells": 91,
+            "flat_train_events": 15,
+            "max_context_pair": 344,
+            "median_context_pair": 2.0,
+            "min_context_pair": 0,
+            "occupied_context_pairs_without_flat": 26,
+            "rms_direction_test": 0.3581549776759538,
+            "rms_flat_test": 1.3908009317433234,
+            "singleton_context_pairs": 7,
+            "singleton_joint_cells": 19,
+            "test_rows_under_five": 16,
+            "test_rows_zero_support": 5
+          },
+          "seed": 1734,
+          "test_events": 1200,
+          "train_events": 2400
+        },
+        {
+          "copy_control": {
+            "max_abs_change_bp": 0.0,
+            "max_added_rank": 0
+          },
+          "delta_bp2": {
+            "combined": -0.004125779605680391,
+            "geometry": -0.001813020249692654,
+            "tensor": -0.0035421653729750258,
+            "trees": -0.0001520407833808246
+          },
+          "gain_nats": {
+            "0_to_1": 0.003270815504167596,
+            "0_to_2": 0.0028871820306552074,
+            "1_to_0": -0.002559640188120374,
+            "2_to_0": -0.00021210709983773965,
+            "joint_to_0": 0.00011191238732498859,
+            "joint_to_0_at_one_second": 0.007117425462072554,
+            "joint_to_0_previous_pulse": -0.002161534627099592,
+            "joint_to_0_previous_pulse_at_one_second": 0.007634097772572634
+          },
+          "mse_bp2": {
+            "boost": 1.013622004771338,
+            "boost_gte": 1.0137740455547188,
+            "geometry": 1.0043725265348307,
+            "gte": 1.0079146919078057,
+            "imbalance": 0.9968538579057199,
+            "lead_lag": 0.9970934559959134,
+            "linear": 1.0037889123021253,
+            "product_ridge": 1.002925510052074,
+            "tensor": 1.006101671658113,
+            "var": 0.9998216595112365,
+            "zero": 0.9958333333333333
+          },
+          "occupancy": {
+            "empty_context_pairs": 14,
+            "empty_joint_cells": 92,
+            "flat_train_events": 13,
+            "max_context_pair": 341,
+            "median_context_pair": 2.0,
+            "min_context_pair": 0,
+            "occupied_context_pairs_without_flat": 33,
+            "rms_direction_test": 0.5423534355591431,
+            "rms_flat_test": 1.5226998511525387,
+            "singleton_context_pairs": 7,
+            "singleton_joint_cells": 17,
+            "test_rows_under_five": 17,
+            "test_rows_zero_support": 3
+          },
+          "seed": 1735,
+          "test_events": 1200,
+          "train_events": 2400
+        },
+        {
+          "copy_control": {
+            "max_abs_change_bp": 0.0,
+            "max_added_rank": 0
+          },
+          "delta_bp2": {
+            "combined": -0.001181087243880885,
+            "geometry": 0.006669713288113277,
+            "tensor": 0.0007672575523667291,
+            "trees": 0.00962394728918059
+          },
+          "gain_nats": {
+            "0_to_1": 0.005301034454797799,
+            "0_to_2": -0.0010644200810482156,
+            "1_to_0": -0.002582650866116891,
+            "2_to_0": -0.0028905780071945826,
+            "joint_to_0": -0.007648197857123212,
+            "joint_to_0_at_one_second": -0.0009024125943620394,
+            "joint_to_0_previous_pulse": -0.003315675853654,
+            "joint_to_0_previous_pulse_at_one_second": -0.003558503980846624
+          },
+          "mse_bp2": {
+            "boost": 1.0123761289482027,
+            "boost_gte": 1.0027521816590221,
+            "geometry": 1.0067199937754878,
+            "gte": 1.005952736223121,
+            "imbalance": 0.9977892424226417,
+            "lead_lag": 0.9962915468609165,
+            "linear": 1.0047716489792402,
+            "product_ridge": 1.0090003551749982,
+            "tensor": 1.0126224495112344,
+            "var": 0.9984523842042364,
+            "zero": 0.9941666666666666
+          },
+          "occupancy": {
+            "empty_context_pairs": 17,
+            "empty_joint_cells": 95,
+            "flat_train_events": 8,
+            "max_context_pair": 368,
+            "median_context_pair": 1.0,
+            "min_context_pair": 0,
+            "occupied_context_pairs_without_flat": 30,
+            "rms_direction_test": 0.2792518231743294,
+            "rms_flat_test": 1.5667033407744184,
+            "singleton_context_pairs": 12,
+            "singleton_joint_cells": 25,
+            "test_rows_under_five": 30,
+            "test_rows_zero_support": 8
+          },
+          "seed": 1736,
+          "test_events": 1200,
+          "train_events": 2400
+        }
+      ]
+    },
+    "xor": {
+      "delta_bp2": {
+        "combined": {
+          "mean": 0.62670913018088,
+          "sd": 0.02140930182493928
+        },
+        "geometry": {
+          "mean": 9.45575501659357e-05,
+          "sd": 0.0013039505870247967
+        },
+        "tensor": {
+          "mean": 0.6386637018871268,
+          "sd": 0.021362643255093024
+        },
+        "trees": {
+          "mean": 0.4028753573354221,
+          "sd": 0.17956443947233983
+        }
+      },
+      "gain_nats": {
+        "0_to_1": {
+          "mean": 0.0025116794766392365,
+          "sd": 0.0018853330067084937
+        },
+        "0_to_2": {
+          "mean": 0.0026312461397353173,
+          "sd": 0.0018713888290932997
+        },
+        "1_to_0": {
+          "mean": 0.0017199862453957937,
+          "sd": 0.0017054751653961572
+        },
+        "2_to_0": {
+          "mean": 0.0029421209508785056,
+          "sd": 0.0006410243956928642
+        },
+        "joint_to_0": {
+          "mean": 0.36183139633876105,
+          "sd": 0.014049163873380312
+        },
+        "joint_to_0_at_one_second": {
+          "mean": 0.012085737799922076,
+          "sd": 2.427948097787466e-05
+        },
+        "joint_to_0_previous_pulse": {
+          "mean": 0.0019891997986578053,
+          "sd": 0.0032578704875454
+        },
+        "joint_to_0_previous_pulse_at_one_second": {
+          "mean": 0.012072206746682199,
+          "sd": 4.92267283261276e-05
+        }
+      },
+      "max_copy_change_bp": 0.0,
+      "max_copy_rank": 0,
+      "mse_bp2": {
+        "boost": {
+          "mean": 0.784079029065641,
+          "sd": 0.18162460338065464
+        },
+        "boost_gte": {
+          "mean": 0.3812036717302188,
+          "sd": 0.023625578595564502
+        },
+        "geometry": {
+          "mean": 1.0176433511831473,
+          "sd": 0.014203840879657013
+        },
+        "gte": {
+          "mean": 0.37897964929602046,
+          "sd": 0.020856832177450796
+        },
+        "imbalance": {
+          "mean": 1.0016556982401486,
+          "sd": 0.0024534416444218915
+        },
+        "lead_lag": {
+          "mean": 1.0018438167664252,
+          "sd": 0.0015268809765131616
+        },
+        "linear": {
+          "mean": 1.0056887794769005,
+          "sd": 0.006310368161250961
+        },
+        "product_ridge": {
+          "mean": 0.3736082951420034,
+          "sd": 0.021332487287645602
+        },
+        "tensor": {
+          "mean": 0.37907420684618637,
+          "sd": 0.020618920517543014
+        },
+        "var": {
+          "mean": 1.0026255807079085,
+          "sd": 0.0028268193113660254
+        },
+        "zero": {
+          "mean": 1.0,
+          "sd": 0.0
+        }
+      },
+      "occupancy": {
+        "empty_context_pairs": {
+          "mean": 30,
+          "sd": 0.0
+        },
+        "empty_joint_cells": {
+          "mean": 114,
+          "sd": 0.0
+        },
+        "flat_train_events": {
+          "mean": 0,
+          "sd": 0.0
+        },
+        "max_context_pair": {
+          "mean": 120.25,
+          "sd": 6.3189058727418494
+        },
+        "median_context_pair": {
+          "mean": 0.0,
+          "sd": 0.0
+        },
+        "min_context_pair": {
+          "mean": 0,
+          "sd": 0.0
+        },
+        "occupied_context_pairs_without_flat": {
+          "mean": 24,
+          "sd": 0.0
+        },
+        "rms_direction_test": {
+          "mean": 2.2008152852815095,
+          "sd": 0.10776946344748296
+        },
+        "rms_flat_test": {
+          "mean": 0.30953451991866154,
+          "sd": 0.005083375544053859
+        },
+        "singleton_context_pairs": {
+          "mean": 0,
+          "sd": 0.0
+        },
+        "singleton_joint_cells": {
+          "mean": 0,
+          "sd": 0.0
+        },
+        "test_rows_under_five": {
+          "mean": 0,
+          "sd": 0.0
+        },
+        "test_rows_zero_support": {
+          "mean": 0,
+          "sd": 0.0
+        }
+      },
+      "seeds_with_positive_tensor_delta": 8,
+      "trials": [
+        {
+          "copy_control": {
+            "max_abs_change_bp": 0.0,
+            "max_added_rank": 0
+          },
+          "delta_bp2": {
+            "combined": 0.5988009056899245,
+            "geometry": 0.00018477300444397216,
+            "tensor": 0.6140914207653579,
+            "trees": 0.49683257149117294
+          },
+          "gain_nats": {
+            "0_to_1": 0.0030240453340977737,
+            "0_to_2": 0.003407879426484941,
+            "1_to_0": 0.0026769400745192116,
+            "2_to_0": 0.003027535076391864,
+            "joint_to_0": 0.34731144755135307,
+            "joint_to_0_at_one_second": 0.012067367394623739,
+            "joint_to_0_previous_pulse": 0.005714831875180379,
+            "joint_to_0_previous_pulse_at_one_second": 0.012044630168968977
+          },
+          "mse_bp2": {
+            "boost": 0.9015478484689338,
+            "boost_gte": 0.40471527697776083,
+            "geometry": 1.0155266898103945,
+            "gte": 0.40143526904503657,
+            "imbalance": 1.0004758130448805,
+            "lead_lag": 1.0021339947145567,
+            "linear": 1.000236174734961,
+            "product_ridge": 0.3979285081181313,
+            "tensor": 0.40162004204948054,
+            "var": 1.0001500775416539,
+            "zero": 1.0
+          },
+          "occupancy": {
+            "empty_context_pairs": 30,
+            "empty_joint_cells": 114,
+            "flat_train_events": 0,
+            "max_context_pair": 125,
+            "median_context_pair": 0.0,
+            "min_context_pair": 0,
+            "occupied_context_pairs_without_flat": 24,
+            "rms_direction_test": 2.0272570583230847,
+            "rms_flat_test": 0.3175183287852334,
+            "singleton_context_pairs": 0,
+            "singleton_joint_cells": 0,
+            "test_rows_under_five": 0,
+            "test_rows_zero_support": 0
+          },
+          "seed": 1729,
+          "test_events": 1200,
+          "train_events": 2400
+        },
+        {
+          "copy_control": {
+            "max_abs_change_bp": 0.0,
+            "max_added_rank": 0
+          },
+          "delta_bp2": {
+            "combined": 0.6273256760020534,
+            "geometry": -0.0004765952088054415,
+            "tensor": 0.6266528590929108,
+            "trees": 0.6256935443650047
+          },
+          "gain_nats": {
+            "0_to_1": 0.004141612210932231,
+            "0_to_2": 0.004128442786214488,
+            "1_to_0": 0.0014098524321968604,
+            "2_to_0": 0.0018075499410082892,
+            "joint_to_0": 0.36118064238273423,
+            "joint_to_0_at_one_second": 0.012068077187006658,
+            "joint_to_0_previous_pulse": -0.0010068579256528457,
+            "joint_to_0_previous_pulse_at_one_second": 0.01209202064811435
+          },
+          "mse_bp2": {
+            "boost": 0.9998201898024752,
+            "boost_gte": 0.3741266454374705,
+            "geometry": 1.0049444151910454,
+            "gte": 0.37829155609813453,
+            "imbalance": 1.0016350007511354,
+            "lead_lag": 0.9997699940103666,
+            "linear": 1.005617232100188,
+            "product_ridge": 0.3682591714434099,
+            "tensor": 0.3778149608893291,
+            "var": 1.001519506200087,
+            "zero": 1.0
+          },
+          "occupancy": {
+            "empty_context_pairs": 30,
+            "empty_joint_cells": 114,
+            "flat_train_events": 0,
+            "max_context_pair": 124,
+            "median_context_pair": 0.0,
+            "min_context_pair": 0,
+            "occupied_context_pairs_without_flat": 24,
+            "rms_direction_test": 2.242500469731994,
+            "rms_flat_test": 0.3055388375767279,
+            "singleton_context_pairs": 0,
+            "singleton_joint_cells": 0,
+            "test_rows_under_five": 0,
+            "test_rows_zero_support": 0
+          },
+          "seed": 1730,
+          "test_events": 1200,
+          "train_events": 2400
+        },
+        {
+          "copy_control": {
+            "max_abs_change_bp": 0.0,
+            "max_added_rank": 0
+          },
+          "delta_bp2": {
+            "combined": 0.6570583856296691,
+            "geometry": 0.00039256160408407403,
+            "tensor": 0.661036302702117,
+            "trees": 0.2610718685301309
+          },
+          "gain_nats": {
+            "0_to_1": 0.0023494608477837263,
+            "0_to_2": 0.001781788659430097,
+            "1_to_0": 0.00043030396330737906,
+            "2_to_0": 0.003913765039301026,
+            "joint_to_0": 0.38351633070378827,
+            "joint_to_0_at_one_second": 0.012099953453921047,
+            "joint_to_0_previous_pulse": -0.00020481386151481576,
+            "joint_to_0_previous_pulse_at_one_second": 0.012085039813530363
+          },
+          "mse_bp2": {
+            "boost": 0.6004697488277363,
+            "boost_gte": 0.33939788029760537,
+            "geometry": 1.0081611665084174,
+            "gte": 0.34712486380630037,
+            "imbalance": 1.000201228246644,
+            "lead_lag": 1.0033231420576727,
+            "linear": 1.0041832494359695,
+            "product_ridge": 0.3450046637018402,
+            "tensor": 0.34751742541038444,
+            "var": 1.0037083892375418,
+            "zero": 1.0
+          },
+          "occupancy": {
+            "empty_context_pairs": 30,
+            "empty_joint_cells": 114,
+            "flat_train_events": 0,
+            "max_context_pair": 124,
+            "median_context_pair": 0.0,
+            "min_context_pair": 0,
+            "occupied_context_pairs_without_flat": 24,
+            "rms_direction_test": 2.1783717178177966,
+            "rms_flat_test": 0.3096746706750281,
+            "singleton_context_pairs": 0,
+            "singleton_joint_cells": 0,
+            "test_rows_under_five": 0,
+            "test_rows_zero_support": 0
+          },
+          "seed": 1731,
+          "test_events": 1200,
+          "train_events": 2400
+        },
+        {
+          "copy_control": {
+            "max_abs_change_bp": 0.0,
+            "max_added_rank": 0
+          },
+          "delta_bp2": {
+            "combined": 0.6216241801189166,
+            "geometry": -0.0016365705601170677,
+            "tensor": 0.6511400750571548,
+            "trees": 0.5939406573410471
+          },
+          "gain_nats": {
+            "0_to_1": 0.0015538466932636763,
+            "0_to_2": 0.004172998772671564,
+            "1_to_0": 0.0017722314470295264,
+            "2_to_0": 0.00349843738517613,
+            "joint_to_0": 0.35965205772476566,
+            "joint_to_0_at_one_second": 0.012072529508564394,
+            "joint_to_0_previous_pulse": 0.0002120201794442663,
+            "joint_to_0_previous_pulse_at_one_second": 0.011998875728232005
+          },
+          "mse_bp2": {
+            "boost": 0.9809251688840853,
+            "boost_gte": 0.38698451154303826,
+            "geometry": 1.0391900193519632,
+            "gte": 0.38804994429480844,
+            "imbalance": 1.001248772785336,
+            "lead_lag": 1.0039727962730445,
+            "linear": 1.009674124413725,
+            "product_ridge": 0.3845920322949777,
+            "tensor": 0.38641337373469137,
+            "var": 1.0043621833574483,
+            "zero": 1.0
+          },
+          "occupancy": {
+            "empty_context_pairs": 30,
+            "empty_joint_cells": 114,
+            "flat_train_events": 0,
+            "max_context_pair": 117,
+            "median_context_pair": 0.0,
+            "min_context_pair": 0,
+            "occupied_context_pairs_without_flat": 24,
+            "rms_direction_test": 2.177042295283189,
+            "rms_flat_test": 0.31162032172556875,
+            "singleton_context_pairs": 0,
+            "singleton_joint_cells": 0,
+            "test_rows_under_five": 0,
+            "test_rows_zero_support": 0
+          },
+          "seed": 1732,
+          "test_events": 1200,
+          "train_events": 2400
+        },
+        {
+          "copy_control": {
+            "max_abs_change_bp": 0.0,
+            "max_added_rank": 0
+          },
+          "delta_bp2": {
+            "combined": 0.6289544421680092,
+            "geometry": 0.0025047666791360723,
+            "tensor": 0.657869662425991,
+            "trees": 0.47166714418678557
+          },
+          "gain_nats": {
+            "0_to_1": -0.0008262563186725776,
+            "0_to_2": 0.0013292612786872397,
+            "1_to_0": -6.35270742272015e-05,
+            "2_to_0": 0.002962209654205201,
+            "joint_to_0": 0.36499007100856734,
+            "joint_to_0_at_one_second": 0.012075090076113877,
+            "joint_to_0_previous_pulse": 0.0036260960947009785,
+            "joint_to_0_previous_pulse_at_one_second": 0.012119634288045442
+          },
+          "mse_bp2": {
+            "boost": 0.8601690388912889,
+            "boost_gte": 0.38850189470450336,
+            "geometry": 1.02709079608998,
+            "gte": 0.369221133663989,
+            "imbalance": 0.9978022349871516,
+            "lead_lag": 1.0012906042211556,
+            "linear": 0.9981755758319982,
+            "product_ridge": 0.36171104731647696,
+            "tensor": 0.3717259003431251,
+            "var": 1.002860516837213,
+            "zero": 1.0
+          },
+          "occupancy": {
+            "empty_context_pairs": 30,
+            "empty_joint_cells": 114,
+            "flat_train_events": 0,
+            "max_context_pair": 115,
+            "median_context_pair": 0.0,
+            "min_context_pair": 0,
+            "occupied_context_pairs_without_flat": 24,
+            "rms_direction_test": 2.405567400973627,
+            "rms_flat_test": 0.30037648174326453,
+            "singleton_context_pairs": 0,
+            "singleton_joint_cells": 0,
+            "test_rows_under_five": 0,
+            "test_rows_zero_support": 0
+          },
+          "seed": 1733,
+          "test_events": 1200,
+          "train_events": 2400
+        },
+        {
+          "copy_control": {
+            "max_abs_change_bp": 0.0,
+            "max_added_rank": 0
+          },
+          "delta_bp2": {
+            "combined": 0.610511506363568,
+            "geometry": -0.0013004609194520733,
+            "tensor": 0.6093837875188942,
+            "trees": 0.12200998178286027
+          },
+          "gain_nats": {
+            "0_to_1": 0.0012788770867436675,
+            "0_to_2": 0.004406836244787217,
+            "1_to_0": 0.004130845169645178,
+            "2_to_0": 0.0024821315537919358,
+            "joint_to_0": 0.3563751933197008,
+            "joint_to_0_at_one_second": 0.012062614888092313,
+            "joint_to_0_previous_pulse": 0.0018945310609878756,
+            "joint_to_0_previous_pulse_at_one_second": 0.012048943212374798
+          },
+          "mse_bp2": {
+            "boost": 0.513103623316547,
+            "boost_gte": 0.39109364153368675,
+            "geometry": 0.9986938328953269,
+            "gte": 0.38931004537643266,
+            "imbalance": 1.0021604277301994,
+            "lead_lag": 1.000140752264815,
+            "linear": 0.9998215517400006,
+            "product_ridge": 0.38280400657275065,
+            "tensor": 0.3880095844569806,
+            "var": 0.9976138417483879,
+            "zero": 1.0
+          },
+          "occupancy": {
+            "empty_context_pairs": 30,
+            "empty_joint_cells": 114,
+            "flat_train_events": 0,
+            "max_context_pair": 112,
+            "median_context_pair": 0.0,
+            "min_context_pair": 0,
+            "occupied_context_pairs_without_flat": 24,
+            "rms_direction_test": 2.1641426185140293,
+            "rms_flat_test": 0.30992398680232525,
+            "singleton_context_pairs": 0,
+            "singleton_joint_cells": 0,
+            "test_rows_under_five": 0,
+            "test_rows_zero_support": 0
+          },
+          "seed": 1734,
+          "test_events": 1200,
+          "train_events": 2400
+        },
+        {
+          "copy_control": {
+            "max_abs_change_bp": 0.0,
+            "max_added_rank": 0
+          },
+          "delta_bp2": {
+            "combined": 0.6113832626410417,
+            "geometry": 0.0009457862782927817,
+            "tensor": 0.6288453298731805,
+            "trees": 0.23887755051828002
+          },
+          "gain_nats": {
+            "0_to_1": 0.003270815504167596,
+            "0_to_2": 0.0028871820306552074,
+            "1_to_0": -0.0003826920855314684,
+            "2_to_0": 0.002682348598065136,
+            "joint_to_0": 0.3427352149341224,
+            "joint_to_0_at_one_second": 0.012126698832788222,
+            "joint_to_0_previous_pulse": -0.0015959057544425467,
+            "joint_to_0_previous_pulse_at_one_second": 0.01215128527531138
+          },
+          "mse_bp2": {
+            "boost": 0.6474471049842698,
+            "boost_gte": 0.4085695544659898,
+            "geometry": 1.0329601827422832,
+            "gte": 0.40411485286910265,
+            "imbalance": 1.0036758415137395,
+            "lead_lag": 1.0010813518070099,
+            "linear": 1.0154981155101444,
+            "product_ridge": 0.40073730937112295,
+            "tensor": 0.40506063914739543,
+            "var": 1.0067885787613295,
+            "zero": 1.0
+          },
+          "occupancy": {
+            "empty_context_pairs": 30,
+            "empty_joint_cells": 114,
+            "flat_train_events": 0,
+            "max_context_pair": 115,
+            "median_context_pair": 0.0,
+            "min_context_pair": 0,
+            "occupied_context_pairs_without_flat": 24,
+            "rms_direction_test": 2.155559022230106,
+            "rms_flat_test": 0.31299396591519724,
+            "singleton_context_pairs": 0,
+            "singleton_joint_cells": 0,
+            "test_rows_under_five": 0,
+            "test_rows_zero_support": 0
+          },
+          "seed": 1735,
+          "test_events": 1200,
+          "train_events": 2400
+        },
+        {
+          "copy_control": {
+            "max_abs_change_bp": 0.0,
+            "max_added_rank": 0
+          },
+          "delta_bp2": {
+            "combined": 0.658014682833858,
+            "geometry": 0.00014219952374516787,
+            "tensor": 0.660290177661409,
+            "trees": 0.41290954046809564
+          },
+          "gain_nats": {
+            "0_to_1": 0.005301034454797799,
+            "0_to_2": -0.0010644200810482156,
+            "1_to_0": 0.0037859360362268637,
+            "2_to_0": 0.0031629903590884643,
+            "joint_to_0": 0.37889021308505655,
+            "joint_to_0_at_one_second": 0.012113571058266355,
+            "joint_to_0_previous_pulse": 0.007273696720559151,
+            "joint_to_0_previous_pulse_at_one_second": 0.01203722483888028
+          },
+          "mse_bp2": {
+            "boost": 0.7691495093497912,
+            "boost_gte": 0.35623996888169557,
+            "geometry": 1.0145797068757683,
+            "gte": 0.3542895292143593,
+            "imbalance": 1.006046266862102,
+            "lead_lag": 1.00303789878278,
+            "linear": 1.0123042120482173,
+            "product_ridge": 0.3478296223173176,
+            "tensor": 0.35443172873810447,
+            "var": 1.0040015519796077,
+            "zero": 1.0
+          },
+          "occupancy": {
+            "empty_context_pairs": 30,
+            "empty_joint_cells": 114,
+            "flat_train_events": 0,
+            "max_context_pair": 130,
+            "median_context_pair": 0.0,
+            "min_context_pair": 0,
+            "occupied_context_pairs_without_flat": 24,
+            "rms_direction_test": 2.2560816993782487,
+            "rms_flat_test": 0.30862956612594705,
+            "singleton_context_pairs": 0,
+            "singleton_joint_cells": 0,
+            "test_rows_under_five": 0,
+            "test_rows_zero_support": 0
+          },
+          "seed": 1736,
+          "test_events": 1200,
+          "train_events": 2400
+        }
+      ]
+    }
+  },
+  "scope": "Synthetic conditional-law and regression controls only. No market or execution data.",
+  "seeds": [
+    1729,
+    1730,
+    1731,
+    1732,
+    1733,
+    1734,
+    1735,
+    1736
+  ],
+  "sparse_source_parameters": {
+    "active_probability": 0.2,
+    "copy_probability": 0.95,
+    "correlated_main_flat_probability": 0.1,
+    "rare_flat_probability": 0.005
+  },
+  "stride_seconds": 6,
+  "table_examples": {
+    "independent_signs": {
+      "conditioning_counts": [
+        [
+          40,
+          2,
+          0
+        ],
+        [
+          2,
+          800,
+          2
+        ],
+        [
+          0,
+          2,
+          40
+        ]
+      ],
+      "flat_coordinate_at_neutral": -1.8801251564694204,
+      "max_abs_direction": 0.0,
+      "neutral_direction_change_after_one_corner_up": 0.12206803207423444
+    },
+    "main_effect": {
+      "conditioning_counts": [
+        [
+          100,
+          10,
+          10
+        ],
+        [
+          10,
+          800,
+          10
+        ],
+        [
+          10,
+          10,
+          100
+        ]
+      ],
+      "max_abs_after": 0.08221362118515096,
+      "max_abs_before": 4.440892098500626e-16,
+      "responses_per_ten_by_a": [
+        [
+          8,
+          1,
+          1
+        ],
+        [
+          4,
+          2,
+          4
+        ],
+        [
+          1,
+          1,
+          8
+        ]
+      ]
+    }
+  }
+}

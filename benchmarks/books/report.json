@@ -1,0 +1,563 @@
+{
+  "book_sha256": "1155e0d05beedce0da7d9091efcc830eaa4837a37109ebfd0b02176781c7027a",
+  "exploratory": {
+    "flow": {
+      "sha256": "459eaae009df11c98733cdad64a1c31fe2370d19e197303165d6e95b910ed5b5",
+      "sources": {
+        "bitfinex": {
+          "signed_next_move_bp": {
+            "bitfinex": {
+              "max": 12.12233431443721,
+              "mean": 0.5066279372685963,
+              "median": -0.15404918278782986,
+              "min": -7.037762255066582
+            },
+            "bitstamp": {
+              "max": 9.248036352040856,
+              "mean": 0.09526293031155338,
+              "median": 0.4502687639540426,
+              "min": -10.292420956616866
+            },
+            "coinbase": {
+              "max": 10.065792783109373,
+              "mean": 0.16079650994260675,
+              "median": 0.2860851935970743,
+              "min": -9.838609206642701
+            }
+          },
+          "windows": {
+            "balanced": 2,
+            "buy": 15,
+            "no_trades": 23,
+            "outside_overlap": 24,
+            "sell": 33
+          }
+        },
+        "bitstamp": {
+          "signed_next_move_bp": {
+            "bitfinex": {
+              "max": 12.12233431443721,
+              "mean": 1.31881210277973,
+              "median": 0.6732028769107501,
+              "min": -7.037762255066582
+            },
+            "bitstamp": {
+              "max": 10.292420956616866,
+              "mean": 0.8984089544565247,
+              "median": 0.37067022432779595,
+              "min": -7.730318178875706
+            },
+            "coinbase": {
+              "max": 10.065792783109373,
+              "mean": 1.2149661904863984,
+              "median": 0.9396348234780305,
+              "min": -7.981014952243015
+            }
+          },
+          "windows": {
+            "buy": 44,
+            "no_trades": 12,
+            "outside_overlap": 24,
+            "sell": 17
+          }
+        },
+        "coinbase": {
+          "signed_next_move_bp": {
+            "bitfinex": {
+              "max": 10.583805711625871,
+              "mean": -0.221875157596169,
+              "median": -0.1028293495508592,
+              "min": -12.12233431443721
+            },
+            "bitstamp": {
+              "max": 8.030012911977025,
+              "mean": -0.39948840054697493,
+              "median": -0.35413766827474547,
+              "min": -10.292420956616866
+            },
+            "coinbase": {
+              "max": 10.065792783109373,
+              "mean": -0.11589426969252777,
+              "median": -0.11640072408169999,
+              "min": -9.838609206642701
+            }
+          },
+          "windows": {
+            "buy": 28,
+            "outside_overlap": 24,
+            "sell": 45
+          }
+        }
+      }
+    },
+    "half_close": {
+      "bitfinex": {
+        "censored": {
+          "end": 1,
+          "gap": 206,
+          "window": 1
+        },
+        "crossed_at_hit": 0,
+        "hits": 0,
+        "observed_hit_seconds": null,
+        "starts": 208
+      },
+      "bitstamp": {
+        "censored": {
+          "end": 1,
+          "gap": 206,
+          "window": 1
+        },
+        "crossed_at_hit": 0,
+        "hits": 0,
+        "observed_hit_seconds": null,
+        "starts": 208
+      },
+      "coinbase": {
+        "censored": {
+          "end": 1,
+          "gap": 203
+        },
+        "crossed_at_hit": 0,
+        "hits": 4,
+        "observed_hit_seconds": {
+          "max": 50.034556,
+          "mean": 29.86303525,
+          "median": 29.856070000000003,
+          "min": 9.705445
+        },
+        "starts": 208
+      }
+    },
+    "one_step": {
+      "bitfinex": {
+        "crossed": 0,
+        "n_nonzero": 97,
+        "narrowed": 48,
+        "outside_reversal_bp": {
+          "max": 10.889105341433947,
+          "mean": 0.34509303810680947,
+          "median": 0.09790550767441175,
+          "min": -9.047902847543199
+        },
+        "signed_closure_bp": {
+          "max": 4.604766940348171,
+          "mean": -0.07122918598111966,
+          "median": -0.06450031286853175,
+          "min": -4.911328250880587
+        },
+        "target_contribution_bp": {
+          "max": 10.583805711625871,
+          "mean": -0.41632222408792907,
+          "median": -0.0,
+          "min": -12.12233431443721
+        },
+        "zero_start": 0
+      },
+      "bitstamp": {
+        "crossed": 0,
+        "n_nonzero": 97,
+        "narrowed": 49,
+        "outside_reversal_bp": {
+          "max": 10.324799247367622,
+          "mean": -0.39188450026784877,
+          "median": -0.06611520574573149,
+          "min": -11.043520012945507
+        },
+        "signed_closure_bp": {
+          "max": 3.1221203946696363,
+          "mean": -0.0691452005019983,
+          "median": 0.031765706376418734,
+          "min": -4.341801378098253
+        },
+        "target_contribution_bp": {
+          "max": 11.075285719321926,
+          "mean": 0.3227392997658505,
+          "median": -0.2306850449862452,
+          "min": -8.030012911977025
+        },
+        "zero_start": 0
+      },
+      "coinbase": {
+        "crossed": 0,
+        "n_nonzero": 97,
+        "narrowed": 50,
+        "outside_reversal_bp": {
+          "max": 9.306909311801448,
+          "mean": -0.3695307619268898,
+          "median": -0.03712851946779949,
+          "min": -11.229700390833486
+        },
+        "signed_closure_bp": {
+          "max": 4.783838745705538,
+          "mean": -0.002083985479121363,
+          "median": 0.12635485477474617,
+          "min": -4.739731976028949
+        },
+        "target_contribution_bp": {
+          "max": 10.702924963545968,
+          "mean": 0.3674467764477684,
+          "median": 0.13262740521824412,
+          "min": -10.065792783109373
+        },
+        "zero_start": 0
+      }
+    }
+  },
+  "first_slot": "2026-12-30T05:05:41.029929+00:00",
+  "forecast": {
+    "bitfinex": {
+      "mse_bp2": {
+        "gte": 49.73406505818064,
+        "half": 90.1160763209397,
+        "pair": 17.321285107070395,
+        "zero": 12.022569180573617
+      },
+      "n": 97
+    },
+    "bitstamp": {
+      "mse_bp2": {
+        "gte": 21.434740014453208,
+        "half": 29.65950197623465,
+        "pair": 14.234608826753913,
+        "zero": 13.794740049479579
+      },
+      "n": 97
+    },
+    "coinbase": {
+      "mse_bp2": {
+        "gte": 13.959488221604799,
+        "half": 26.185931029230737,
+        "pair": 12.261630069748335,
+        "zero": 12.605608970664944
+      },
+      "n": 97
+    },
+    "excluded": {
+      "no_forecast": 152,
+      "unavailable_next": 110
+    },
+    "pooled": {
+      "mse_bp2": {
+        "gte": 28.376097764746216,
+        "half": 48.653836442135024,
+        "pair": 14.605841334524214,
+        "zero": 12.807639400239381
+      },
+      "n": 291
+    },
+    "scored_transitions": 97,
+    "valid_triples": 208
+  },
+  "last_slot": "2026-12-30T06:05:30.982308+00:00",
+  "missed": 0,
+  "quantity_btc": 0.01,
+  "rejected_books": {
+    "bitfinex": 1,
+    "bitstamp": 0,
+    "coinbase": 0
+  },
+  "routes": {
+    "all": {
+      "break_even_fee_bp": {
+        "max": 8.53655421594291,
+        "mean": -2.7216562041030374,
+        "median": -2.104638920718929,
+        "min": -15.899895376890893
+      },
+      "gross": {
+        "censored": {
+          "end": 3,
+          "unavailable_next": 192
+        },
+        "checked": 588,
+        "lost": 114,
+        "positive": 783,
+        "retained": 474,
+        "retained_fraction_of_checked": 0.8061224489795918
+      },
+      "gross_usd": {
+        "max": 1.0187,
+        "mean": -0.07017035777969662,
+        "median": -0.01012010015,
+        "min": -1.3443284
+      },
+      "net": {
+        "censored": {},
+        "checked": 0,
+        "lost": 0,
+        "positive": 0,
+        "retained": 0,
+        "retained_fraction_of_checked": null
+      },
+      "net_usd": {
+        "max": -0.14150369,
+        "mean": -1.235900335598185,
+        "median": -1.175286956906285,
+        "min": -2.50515890692
+      },
+      "status": {
+        "book_unavailable": 4,
+        "eligible": 1714,
+        "skew": 442
+      }
+    },
+    "bitfinex->bitstamp": {
+      "break_even_fee_bp": {
+        "max": -9.73787715808158,
+        "mean": -11.516484601062213,
+        "median": -11.529241458307819,
+        "min": -13.821989760362602
+      },
+      "gross": {
+        "censored": {},
+        "checked": 0,
+        "lost": 0,
+        "positive": 0,
+        "retained": 0,
+        "retained_fraction_of_checked": null
+      },
+      "gross_usd": {
+        "max": -0.7523,
+        "mean": -0.9247683226849785,
+        "median": -0.9271,
+        "min": -1.1519
+      },
+      "net": {
+        "censored": {},
+        "checked": 0,
+        "lost": 0,
+        "positive": 0,
+        "retained": 0,
+        "retained_fraction_of_checked": null
+      },
+      "net_usd": {
+        "max": -1.91916847,
+        "mean": -2.091135445589493,
+        "median": -2.09185619,
+        "min": -2.32137691
+      },
+      "status": {
+        "book_unavailable": 1,
+        "eligible": 233,
+        "skew": 126
+      }
+    },
+    "bitfinex->coinbase": {
+      "break_even_fee_bp": {
+        "max": -6.634039776176301,
+        "mean": -11.557233603441928,
+        "median": -11.525681247226602,
+        "min": -15.899895376890893
+      },
+      "gross": {
+        "censored": {},
+        "checked": 0,
+        "lost": 0,
+        "positive": 0,
+        "retained": 0,
+        "retained_fraction_of_checked": null
+      },
+      "gross_usd": {
+        "max": -0.4508697504,
+        "mean": -0.9286429657137809,
+        "median": -0.92593044,
+        "min": -1.3443284
+      },
+      "net": {
+        "censored": {},
+        "checked": 0,
+        "lost": 0,
+        "positive": 0,
+        "retained": 0,
+        "retained_fraction_of_checked": null
+      },
+      "net_usd": {
+        "max": -1.61857379367456,
+        "mean": -2.094949741831736,
+        "median": -2.092582789572,
+        "min": -2.50515890692
+      },
+      "status": {
+        "book_unavailable": 1,
+        "eligible": 283,
+        "skew": 76
+      }
+    },
+    "bitstamp->bitfinex": {
+      "break_even_fee_bp": {
+        "max": 7.214586851618811,
+        "mean": 5.382237270903707,
+        "median": 5.435602069252395,
+        "min": 2.6524301201221774
+      },
+      "gross": {
+        "censored": {
+          "end": 1,
+          "unavailable_next": 106
+        },
+        "checked": 126,
+        "lost": 0,
+        "positive": 233,
+        "retained": 126,
+        "retained_fraction_of_checked": 1.0
+      },
+      "gross_usd": {
+        "max": 0.89562156,
+        "mean": 0.7171969860708155,
+        "median": 0.7228,
+        "min": 0.4529
+      },
+      "net": {
+        "censored": {},
+        "checked": 0,
+        "lost": 0,
+        "positive": 0,
+        "retained": 0,
+        "retained_fraction_of_checked": null
+      },
+      "net_usd": {
+        "max": -0.270758263716,
+        "mean": -0.4487759722526144,
+        "median": -0.443046267862,
+        "min": -0.71533523
+      },
+      "status": {
+        "book_unavailable": 1,
+        "eligible": 233,
+        "skew": 126
+      }
+    },
+    "bitstamp->coinbase": {
+      "break_even_fee_bp": {
+        "max": 0.4732228614087069,
+        "mean": -2.0834964708876123,
+        "median": -2.0123649266833166,
+        "min": -4.886702697501956
+      },
+      "gross": {
+        "censored": {
+          "end": 1,
+          "unavailable_next": 12
+        },
+        "checked": 154,
+        "lost": 60,
+        "positive": 167,
+        "retained": 94,
+        "retained_fraction_of_checked": 0.6103896103896104
+      },
+      "gross_usd": {
+        "max": 0.2403,
+        "mean": -0.008085583160997067,
+        "median": -0.0012,
+        "min": -0.2808
+      },
+      "net": {
+        "censored": {},
+        "checked": 0,
+        "lost": 0,
+        "positive": 0,
+        "retained": 0,
+        "retained_fraction_of_checked": null
+      },
+      "net_usd": {
+        "max": -0.92572065,
+        "mean": -1.1731901561098335,
+        "median": -1.16693405,
+        "min": -1.44822816
+      },
+      "status": {
+        "eligible": 341,
+        "skew": 19
+      }
+    },
+    "coinbase->bitfinex": {
+      "break_even_fee_bp": {
+        "max": 8.53655421594291,
+        "mean": 5.282358449845435,
+        "median": 5.260320763330968,
+        "min": -1.1900702677392847
+      },
+      "gross": {
+        "censored": {
+          "end": 1,
+          "unavailable_next": 72
+        },
+        "checked": 210,
+        "lost": 0,
+        "positive": 283,
+        "retained": 210,
+        "retained_fraction_of_checked": 1.0
+      },
+      "gross_usd": {
+        "max": 1.0187,
+        "mean": 0.7074320587180212,
+        "median": 0.7069923426,
+        "min": 0.0788
+      },
+      "net": {
+        "censored": {},
+        "checked": 0,
+        "lost": 0,
+        "positive": 0,
+        "retained": 0,
+        "retained_fraction_of_checked": null
+      },
+      "net_usd": {
+        "max": -0.14150369,
+        "mean": -0.4584892067995676,
+        "median": -0.46109889117502,
+        "min": -1.08881756
+      },
+      "status": {
+        "book_unavailable": 1,
+        "eligible": 283,
+        "skew": 76
+      }
+    },
+    "coinbase->bitstamp": {
+      "break_even_fee_bp": {
+        "max": 0.6277071620680907,
+        "mean": -2.197586923358332,
+        "median": -2.183975392925466,
+        "min": -4.568680676215178
+      },
+      "gross": {
+        "censored": {
+          "unavailable_next": 2
+        },
+        "checked": 98,
+        "lost": 54,
+        "positive": 100,
+        "retained": 44,
+        "retained_fraction_of_checked": 0.4489795918367347
+      },
+      "gross_usd": {
+        "max": 0.2556,
+        "mean": -0.01920234975249267,
+        "median": -0.0179,
+        "min": -0.2495759466
+      },
+      "net": {
+        "censored": {},
+        "checked": 0,
+        "lost": 0,
+        "positive": 0,
+        "retained": 0,
+        "retained_fraction_of_checked": null
+      },
+      "net_usd": {
+        "max": -0.91174452,
+        "mean": -1.184318912498434,
+        "median": -1.18339895,
+        "min": -1.41565119533058
+      },
+      "status": {
+        "eligible": 341,
+        "skew": 19
+      }
+    }
+  },
+  "scheduled": 360,
+  "study": "BTC/USD prospective REST screen"
+}

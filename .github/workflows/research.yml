@@ -38,6 +38,8 @@ jobs:
         run: |
           lake env lean Audit.lean > audit.txt
           lake env lean RotationAudit.lean >> audit.txt
+          lake env lean DirectedAudit.lean >> audit.txt
+          lake env lean InformationValueAudit.lean >> audit.txt
           cat audit.txt
           python3 check_axioms.py < audit.txt
   paper:

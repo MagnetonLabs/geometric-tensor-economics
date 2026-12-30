@@ -13,12 +13,12 @@ HORIZONS = (1, 4, 12)
 def tensor(prices, horizons=HORIZONS):
     """Positive prices [asset,source,time] -> log returns [asset,source,time,horizon]."""
     x = np.asarray(prices, float)
-    if x.ndim != 3 or (x <= 0).any() or np.isinf(x).any():
+    if x.ndim != 3 or 0 in x.shape or (x <= 0).any() or np.isinf(x).any():
         raise ValueError("Expect positive prices or NaN")
     log = np.log(x)
     out = np.full((*x.shape, len(horizons)), np.nan)
     for i, h in enumerate(horizons):
-        if h <= 0:
+        if not isinstance(h, (int, np.integer)) or isinstance(h, bool) or h <= 0:
             raise ValueError("Positive horizons required")
         out[:, :, h:, i] = log[:, :, h:] - log[:, :, :-h]
     return out
@@ -26,6 +26,11 @@ def tensor(prices, horizons=HORIZONS):
 
 def transfer(x, y):
     """Plug-in I(X_prev; Y_next | Y_prev), in bits, for binary directions."""
+    x, y = np.asarray(x), np.asarray(y)
+    if x.ndim != 1 or x.shape != y.shape or len(x) < 2:
+        raise ValueError("Need matching one-dimensional sequences with a transition")
+    if not all(np.all((v == 0) | (v == 1)) for v in (x, y)):
+        raise ValueError("Need binary directions")
     i, j, k = (np.asarray(v, dtype=int) for v in (x[:-1], y[1:], y[:-1]))
     p = np.bincount(4 * i + 2 * j + k, minlength=8).reshape(2, 2, 2) / len(i)
     numer = p * p.sum((0, 1))
@@ -36,6 +41,15 @@ def transfer(x, y):
 
 def graph(window):
     """Rows are sources. Distances use uncentered truncated venue-mode SVD."""
+    window = np.asarray(window, dtype=float)
+    if (
+        window.ndim != 3
+        or window.shape[0] != 3
+        or window.shape[1] < 2
+        or window.shape[2] != len(HORIZONS)
+        or not np.isfinite(window).all()
+    ):
+        raise ValueError("Expected finite returns by 3 venues, time and 3 horizons")
     bins = np.digitize(window, [-0.0005, 0.0005])
     counts = np.eye(3)[bins].sum(axis=1)
     z = np.sqrt((counts + 0.5) / (window.shape[1] + 1.5) / 6).reshape(3, -1)
@@ -53,6 +67,13 @@ def graph(window):
 
 def quote(log_prices, distances, lam=8.0):
     """Returns three-site copy cost, fitted quote and independent proxy quote."""
+    if (
+        np.shape(log_prices) != (3,)
+        or np.shape(distances) != (3,)
+        or not np.isscalar(lam)
+        or not np.isfinite([*log_prices, *distances, lam]).all()
+    ):
+        raise ValueError("Need finite log prices, distances and penalty")
     x, y, target = log_prices
     a, b, c = distances
     if min(distances) < 0 or 2 * max(distances) > sum(distances) + 1e-12 or lam < 0:

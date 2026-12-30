@@ -104,3 +104,68 @@ class JobsTest(unittest.TestCase):
         results = {j["id"]: j["state"] for j in jobs.snapshot()[0]}
         self.assertEqual(results[first.stem], "Superseded")
         self.assertEqual(results[second.stem], "Completed")
+
+    def test_capture_is_metadata_only_and_never_exposes_recordings(self):
+        base = self.root / "data/raw/v2"
+        base.mkdir(parents=True)
+        final = base / "holdout.jsonl.gz"
+        final.write_text("private-number-749")
+        old = base / "development.jsonl.gz"
+        old.symlink_to(final)
+        rows, files = jobs.snapshot()
+        self.assertEqual(rows[0]["state"], "Running")
+        self.assertEqual(rows[0]["id"], "measure-holdout")
+        self.assertNotIn("private-number", json.dumps(rows))
+        self.assertFalse(files)
+        self.assertEqual(len(rows), 2)
+        os.utime(final, (1, 1))
+        self.assertEqual(jobs.snapshot()[0][0]["state"], "Unknown")
+        marker = self.root / "benchmarks/v2/first/recorded.json"
+        marker.parent.mkdir(parents=True)
+        marker.touch()
+        self.assertEqual(jobs.snapshot()[0][0]["state"], "Unknown")
+        marker.write_text('{"status":"closed"}')
+        self.assertEqual(jobs.snapshot()[0][0]["state"], "Completed")
+
+    def test_review_can_be_partial_and_history_can_be_missing(self):
+        review = self.reviews / "draft-agy-review-round-1.md"
+        review.write_text("Review in progress")
+        (jobs.CODEX / "state_5.sqlite").unlink()
+        rows, _ = jobs.snapshot()
+        self.assertEqual(rows[0]["state"], "Unknown")
+        self.assertEqual(rows[-1]["state"], "Running")
+        os.utime(review, (1, 1))
+        self.assertEqual(jobs.snapshot()[0][-1]["state"], "Unknown")
+
+    def test_local_web_results_and_host_boundary(self):
+        import http.client
+        import threading
+
+        file = self.reviews / "draft-agy-review-round-1.md"
+        file.write_text("VERDICT: PUBLISHABLE")
+        server = jobs.ThreadingHTTPServer(("127.0.0.1", 0), jobs.Handler)
+        worker = threading.Thread(target=server.serve_forever, daemon=True)
+        worker.start()
+        self.addCleanup(server.server_close)
+        self.addCleanup(worker.join, 5)
+        self.addCleanup(server.shutdown)
+
+        def get(path, host="127.0.0.1:8766"):
+            conn = http.client.HTTPConnection(*server.server_address, timeout=5)
+            try:
+                conn.request("GET", path, headers={"Host": host})
+                response = conn.getresponse()
+                return response.status, response.read()
+            finally:
+                conn.close()
+
+        self.assertEqual(get("/api/jobs", "bad.example")[0], 403)
+        self.assertEqual(get("/api/jobs")[0], 200)
+        link = next(iter(jobs.snapshot()[1]))
+        self.assertEqual(get(link), (200, file.read_bytes()))
+        paths = jobs.snapshot()
+        file.unlink()
+        with patch.object(jobs, "snapshot", return_value=paths):
+            self.assertEqual(get(link)[0], 404)
+            file.symlink_to(self.root / ".codex/state_5.sqlite")
+            self.assertEqual(get(link)[0], 404)

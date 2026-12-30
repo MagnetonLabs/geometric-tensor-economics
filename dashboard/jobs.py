@@ -2,9 +2,12 @@
 
 import hashlib
 import json
+import os
 import re
 import sqlite3
+import stat as filestat
 import time
+from contextlib import closing
 from datetime import datetime
 from functools import lru_cache
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -16,7 +19,13 @@ STALE = 600
 ARTIFACTS = {
     "root": (
         "Research note",
-        ["experiments/protocol.md", "benchmarks/report.md", "paper/main.pdf"],
+        [
+            "docs/information-plan.md",
+            "docs/defects.md",
+            "docs/information-quality.md",
+            "paper/main.pdf",
+            "paper/v2/main.pdf",
+        ],
     ),
     "simulation": ("Other", ["src/gte_ade/backtest.py", "benchmarks/report.md"]),
     "analytics": ("Other", ["dashboard/research.py"]),
@@ -25,6 +34,23 @@ ARTIFACTS = {
     "foundations": ("Lean proof", ["lean/GTE.lean"]),
     "feeds": ("Research note", ["docs/feeds.md"]),
     "economic_theory": ("Paper section", ["paper/sections/economics.tex"]),
+    "v2_lean": ("Lean proof", ["lean/Directed.lean", "lean/V2.md"]),
+    "alpha_forecast": ("Research note", ["benchmarks/validation/README.md"]),
+    "validation_feeds": ("Other", ["src/gte_ade/validation_data.py"]),
+    "exp_ui": ("Other", ["website/components/Experiment.tsx"]),
+    "paper_html": ("Other", ["website/components/Reader.tsx"]),
+    "source_registry": ("Research note", ["docs/source-registry.md"]),
+    "registry_ui": ("Other", ["website/components/SourceExplorer.tsx"]),
+    "provenance": ("Research note", ["docs/provenance.md", "docs/receipt-overlap.md"]),
+    "tape_quality": ("Research note", ["docs/v2-quality.md"]),
+    "v2_predict": ("Research note", ["docs/v2-predict.md"]),
+    "v2_execution": ("Research note", ["docs/v2-execution.md"]),
+    "v2_replay": ("Research note", ["docs/v2-replay.md"]),
+    "v2_rest": ("Research note", ["benchmarks/books/README.md"]),
+    "v2_reproduce": ("Research note", ["docs/v2-reproduce.md", "docs/public-check.md"]),
+    "v2_news": ("Research note", ["docs/v2-news.md"]),
+    "v2_synthetic": ("Research note", ["docs/v2-synthetic.md"]),
+    "v2_statistics": ("Research note", ["docs/v2-statistics.md"]),
 }
 DESIGNS = ["Clocks", "Geometry", "Accounting", "Statistics", "Provenance"]
 REVIEW = re.compile(r"([a-zA-Z0-9_-]+)-(claude-code|agy)-review-round-([0-9]+)\.md")
@@ -64,6 +90,33 @@ def lifecycle(path, version):
     return state, start, end
 
 
+def capture_state(now):
+    """Summarize the first campaign from file metadata only, without opening a tape."""
+    results = ROOT / "benchmarks/v2/first"
+    for stem, receipt, step in (
+        ("holdout", "recorded.json", "Evaluation"),
+        ("development", "development-quality.json", "Development"),
+    ):
+        tape = ROOT / "data/raw/v2" / (stem + ".jsonl.gz")
+        if tape.resolve() != tape or not tape.is_file():
+            continue
+        info = tape.stat()
+        start = getattr(info, "st_birthtime", info.st_mtime)
+        marker = results / receipt
+        if marker.resolve() == marker and marker.is_file() and marker.stat().st_size:
+            state = "Completed"
+            caption = (
+                "Recording closed. Check the research report for quality and results."
+            )
+        elif info.st_size and 0 <= now - info.st_mtime <= 60:
+            state = "Running"
+            caption = "Recent writes to the private recording. No performance shown."
+        else:
+            state = "Unknown"
+            caption = "No recent write or completion record."
+        yield stem, step, state, start, info.st_mtime, caption
+
+
 def snapshot():
     now = time.time()
     jobs, files = [], {}
@@ -96,24 +149,49 @@ def snapshot():
             )
         )
 
-    db = sqlite3.connect(
-        (CODEX / "state_5.sqlite").as_uri() + "?mode=ro", uri=True, timeout=1
-    )
+    for stem, step, state, start, seen, caption in capture_state(now):
+        add(
+            "measure-" + stem,
+            step + " · BTC/USD recording",
+            "GTE-ADE",
+            "WebSocket",
+            state,
+            "Recording",
+            start,
+            seen,
+            ["docs/v2-stream.md", "experiments/information-protocol.md"],
+        )
+        jobs[-1]["summary"] = caption
     try:
-        rows = db.execute(
-            """SELECT id,agent_path,model,reasoning_effort,created_at,updated_at,rollout_path
-                             FROM threads WHERE cwd=? ORDER BY created_at DESC,id""",
-            (str(ROOT),),
-        ).fetchall()
-    finally:
-        db.close()
+        uri = (CODEX / "state_5.sqlite").as_uri() + "?mode=ro"
+        with closing(sqlite3.connect(uri, uri=True, timeout=1)) as db:
+            rows = db.execute(
+                """SELECT id,agent_path,model,reasoning_effort,created_at,updated_at,rollout_path
+                                 FROM threads WHERE cwd=? ORDER BY created_at DESC,id""",
+                (str(ROOT),),
+            ).fetchall()
+    except sqlite3.Error:
+        rows = []
+        add(
+            "threads",
+            "Agent history unavailable",
+            "Codex",
+            "",
+            "Unknown",
+            "Other",
+            now,
+            now,
+            [],
+        )
     for thread, agent, model, effort, created, updated, rollout in rows:
         name = (agent or "/root").split("/")[-1]
         kind, paths = ARTIFACTS.get(name, ("Other", []))
         state, start, end, seen = "Unknown", None, None, updated
         try:
             path = Path(rollout).resolve()
-            if CODEX / "sessions" in path.parents and path.name.startswith("rollout-"):
+            if CODEX.resolve() / "sessions" in path.parents and path.name.startswith(
+                "rollout-"
+            ):
                 info = path.stat()
                 seen = info.st_mtime
                 state, start, end = lifecycle(path, (info.st_mtime_ns, info.st_size))
@@ -139,18 +217,18 @@ def snapshot():
         stat = path.stat()
         if design:
             label = DESIGNS[int(design[1]) - 1] + " · design"
-            model, kind = "Claude Opus 5.5", "Design review"
+            model, kind = "Claude CLI", "Design review"
             state = "Completed" if stat.st_size else "Unknown"
         else:
             label = review[1].replace("-", " ") + " · round " + review[3]
             model, kind = (
                 ("AGY", "Science review")
                 if review[2] == "agy"
-                else ("Claude Opus 5.5", "Code review")
+                else ("Claude CLI", "Code review")
             )
             verdict = path.read_text(errors="replace").strip().splitlines()
             state = "Running"
-            if verdict:
+            if verdict and verdict[-1].strip().startswith("VERDICT:"):
                 state = (
                     "Completed"
                     if verdict[-1].strip() in ("VERDICT: PASS", "VERDICT: PUBLISHABLE")
@@ -183,6 +261,17 @@ def snapshot():
     return jobs, files
 
 
+def read_result(path):
+    """Serve a regular result without following a new final symlink."""
+    if not path.is_relative_to(ROOT) or path.resolve() != path:
+        raise FileNotFoundError()
+    fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+    with os.fdopen(fd, "rb") as file:
+        if not filestat.S_ISREG(os.fstat(fd).st_mode) or path.resolve() != path:
+            raise FileNotFoundError()
+        return file.read()
+
+
 class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if self.headers.get("Host") not in ("localhost:8766", "127.0.0.1:8766"):
@@ -201,7 +290,10 @@ class Handler(BaseHTTPRequestHandler):
             elif self.path in files:
                 path = files[self.path]
                 mime = "application/pdf" if path.suffix == ".pdf" else "text/plain"
-                data = path.read_bytes()
+                try:
+                    data = read_result(path)
+                except OSError:
+                    return self.send_error(404)
             else:
                 return self.send_error(404)
         else:

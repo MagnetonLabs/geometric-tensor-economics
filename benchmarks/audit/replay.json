@@ -1,0 +1,106 @@
+{
+  "checks": {
+    "pilot": {
+      "checked": 65,
+      "max_abs_error": {
+        "mse_bp2": 3.2544491546104837e-09,
+        "other": 5.574846140277145e-13,
+        "turnover": 2.112443553414778e-11,
+        "net": 5.786066070712081e-13
+      },
+      "mismatches": []
+    },
+    "followup": {
+      "checked": 297,
+      "max_abs_error": {
+        "other": 4.579669976578771e-16,
+        "turnover": 1.4210854715202004e-14,
+        "net": 4.458239333260394e-16,
+        "mse_bp2": 7.694325176998973e-10
+      },
+      "mismatches": []
+    }
+  },
+  "clocks": {
+    "pilot": {
+      "refits": 7,
+      "min_exit_age_hours": 1,
+      "training_counts": [
+        275,
+        323,
+        371,
+        390,
+        407,
+        455,
+        503
+      ],
+      "decisions": 334,
+      "skipped_inputs": 60,
+      "entry_lag_hours": 1,
+      "holding_hours": 1
+    },
+    "followup": {
+      "refits": 11,
+      "min_exit_age_hours": 1,
+      "training_counts": [
+        8624,
+        9368,
+        10040,
+        10719,
+        11439,
+        12121,
+        12841,
+        13585,
+        14329,
+        15049,
+        15793
+      ],
+      "decisions": 1335,
+      "skipped_inputs": 21,
+      "entry_lag_hours": 1,
+      "holding_hours": 6
+    }
+  },
+  "trade_changes": {
+    "validation": {
+      "common": 34,
+      "added": 3,
+      "removed": 0,
+      "added_net": 0.005054020874678471,
+      "removed_net": 0.0,
+      "delta": 0.005054020874678471,
+      "min_delta_omitting_one_change": 0.0015956731970240483,
+      "max_delta_omitting_one_change": 0.006369953037376251
+    },
+    "report": {
+      "common": 5,
+      "added": 2,
+      "removed": 0,
+      "added_net": 0.001823712850591559,
+      "removed_net": 0.0,
+      "delta": 0.001823712850591559,
+      "min_delta_omitting_one_change": -0.008694567064569819,
+      "max_delta_omitting_one_change": 0.010518279915161377
+    },
+    "common_margin": {
+      "common": 5,
+      "added": 2,
+      "removed": 0,
+      "added_net": 0.001823712850591559,
+      "removed_net": 0.0,
+      "delta": 0.001823712850591559,
+      "min_delta_omitting_one_change": -0.008694567064569819,
+      "max_delta_omitting_one_change": 0.010518279915161377
+    }
+  },
+  "leave_one_hour_out": {
+    "min_net_delta": 0.0011303913118778167,
+    "max_net_delta": 0.0015858048921891035,
+    "nonpositive": 0,
+    "min_loss_delta_bp2": -1.1889127970746833,
+    "max_loss_delta_bp2": 0.30837858357061143,
+    "nonnegative_loss_delta": 10,
+    "n": 274
+  },
+  "note": "Small numerical differences can arise from entropy identities, direct log-gap adjustments, linear solvers, and BTC-unit accounting. The omission diagnostic sets one eligible pilot decision flat without refitting."
+}

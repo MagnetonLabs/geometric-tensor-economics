@@ -87,50 +87,163 @@ if (essay.querySelector(".math") || /\\|\$/.test(essay.textContent))
 json("blog", { title, by, html: essay.innerHTML });
 copy("../docs/forecast-windows.png", "public/images/forecast-windows.png");
 
-const descriptions = new Map();
-for (const match of text("../lean/README.md").matchAll(
-  /^\| .(\w+). \| (.+) \|$/gm,
-))
-  descriptions.set(match[1], match[2]);
-descriptions.set(
-  "rotation_cost_sum",
-  "The two marginal costs from rotating the target add to the distance along the fixed edge.",
-);
-descriptions.set(
-  "rotation_linear",
-  "A nonnegative response on nonnegative costs, zero at zero and satisfying the segment addition law, is linear on that domain.",
-);
-descriptions.set(
-  "rotation_sum",
-  "Under linear log odds, the sum of the two rotated responses depends only on the fixed distance.",
-);
+// The guides use text, inline code and inline math. Split first, so a
+// comparison such as $x<y$ never reaches the HTML parser as a start tag.
+const doc = new JSDOM("").window.document;
+function decode(value) {
+  const text = doc.createElement("textarea");
+  text.innerHTML = value.replaceAll("<", "&lt;");
+  return text.textContent;
+}
+function renderSummary(raw) {
+  const output = doc.createElement("div");
+  let terms = "";
+  for (const part of raw.split(/(\$[^$]+\$|\x60[^\x60]+\x60)/g)) {
+    if (part.startsWith("$") && part.endsWith("$") && part.length > 2) {
+      const tex = decode(part.slice(1, -1))
+        .replaceAll("α", "\\alpha ")
+        .replaceAll("ε", "\\varepsilon ");
+      const math = doc.createElement("span");
+      math.innerHTML = katex.renderToString(tex, {
+        throwOnError: true,
+        trust: false,
+      });
+      // Index one presentation tree. KaTeX also emits a visual copy and
+      // a TeX annotation, both of which would give spurious search hits.
+      const presentation = math.querySelector(
+        ".katex-mathml semantics > :first-child",
+      );
+      if (!presentation) throw Error("Missing math presentation for " + tex);
+      terms += presentation.textContent;
+      output.append(...math.childNodes);
+    } else if (
+      part.startsWith("\x60") &&
+      part.endsWith("\x60") &&
+      part.length > 2
+    ) {
+      const code = doc.createElement("code");
+      code.textContent = part.slice(1, -1);
+      output.append(code);
+      terms += code.textContent;
+    } else {
+      if (/[$\x60]/.test(part)) throw Error("Malformed proof summary: " + raw);
+      const prose = decode(part);
+      output.append(prose);
+      terms += prose;
+    }
+  }
+  return { html: output.innerHTML, terms };
+}
+
+const rotation = [
+  [
+    "rotation_cost_sum",
+    "The two marginal costs from rotating the target add to the distance along the fixed edge.",
+  ],
+  [
+    "rotation_linear",
+    "A nonnegative response on nonnegative costs, zero at zero and satisfying the segment addition law, is linear on that domain.",
+  ],
+  [
+    "rotation_sum",
+    "Under linear log odds, the sum of the two rotated responses depends only on the fixed distance.",
+  ],
+];
+
+// Sections identify topics. The order of declarations in Lean has no bearing
+// on their classification. Only theorem sections supply descriptions.
+const modules = [
+  {
+    name: "GTE",
+    namespace: "GTE",
+    guide: "README.md",
+    topics: new Map([
+      ["Finite graph costs", "Finite graph costs"],
+      ["Three-site extension", "Three-site extension"],
+      ["Quadratic price", "Quadratic price"],
+    ]),
+  },
+  {
+    name: "Rotation",
+    namespace: "GTE",
+    topics: new Map([["Target rotation", "Target rotation"]]),
+  },
+  {
+    name: "Directed",
+    namespace: "GTE.Directed",
+    guide: "V2.md",
+    topics: new Map([["Checked statements", "Directed information"]]),
+  },
+  {
+    name: "InformationValue",
+    namespace: "GTE.InformationValue",
+    guide: "InformationValue.md",
+    topics: new Map([["Index of checked statements", "Value of information"]]),
+  },
+];
+
+function descriptions(module) {
+  const summaries = new Map();
+  function add(name, summary, topic) {
+    const id = module.namespace + "." + name;
+    if (summaries.has(id)) throw Error("Duplicate summary for " + id);
+    summaries.set(id, { summary, topic });
+  }
+  if (module.guide) {
+    let topic;
+    for (const line of text("../lean/" + module.guide).split(/\r?\n/)) {
+      if (line.startsWith("## "))
+        topic = module.topics.get(line.slice(3).trim());
+      const entry = line.match(/^\| \x60(\w+)\x60 \| (.+) \|$/);
+      if (topic && entry) add(entry[1], entry[2], topic);
+    }
+  } else {
+    for (const [name, summary] of rotation)
+      add(name, summary, "Target rotation");
+  }
+  for (const title of module.topics.values()) {
+    if (![...summaries.values()].some((row) => row.topic === title))
+      throw Error("Missing proof section for " + title);
+  }
+  return summaries;
+}
+
 const proofs = [];
-for (const file of ["GTE.lean", "Rotation.lean"]) {
-  const src = text("../lean/" + file).split("\n");
+const ids = new Set();
+for (const module of modules) {
+  const file = module.name + ".lean";
+  const src = text("../lean/" + file).split(/\r?\n/);
+  const prefix = file === "GTE.lean" ? "" : module.name;
+  const audit = new Set();
+  for (const [, id] of text("../lean/" + prefix + "Audit.lean").matchAll(
+    /^#print axioms (\S+)$/gm,
+  )) {
+    if (audit.has(id)) throw Error("Duplicate audit entry for " + id);
+    audit.add(id);
+  }
+  const summaries = descriptions(module);
   src.forEach((line, i) => {
-    const name = line.match(/^theorem (\w+)/)?.[1];
-    if (!name) return;
-    const summary = descriptions.get(name);
-    if (!summary) throw Error("Missing summary for " + name);
-    const clean = cleaner.sanitize(
-      summary.replace(/\x60([^\x60]+)\x60/g, "<code>$1</code>"),
-    );
+    const decl = line.match(/^\s*theorem\s+(\S+)/);
+    if (!decl) return;
+    const name = decl[1];
+    const id = module.namespace + "." + name;
+    if (!audit.delete(id)) throw Error("Missing audit entry for " + id);
+    if (ids.has(id)) throw Error("Duplicate declaration for " + id);
+    ids.add(id);
+    const entry = summaries.get(id);
+    if (!entry) throw Error("Missing summary for " + id);
+    summaries.delete(id);
     proofs.push({
+      id,
       name,
       file,
       line: i + 1,
-      html: clean.replace(/\$([^$]+)\$/g, (_, tex) =>
-        katex.renderToString(
-          tex
-            .replaceAll("&lt;", "<")
-            .replaceAll("&gt;", ">")
-            .replaceAll("α", "\\alpha ")
-            .replaceAll("ε", "\\varepsilon "),
-          { throwOnError: true },
-        ),
-      ),
+      topic: entry.topic,
+      ...renderSummary(entry.summary),
     });
   });
+  if (audit.size) throw Error("Unexpected audit entries in " + file);
+  if (summaries.size) throw Error("Unexpected summaries for " + file);
 }
 json("proofs", proofs);
 console.log(

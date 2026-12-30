@@ -4,13 +4,33 @@
 
 [![Research checks](https://github.com/MagnetonLabs/geometric-tensor-economics/actions/workflows/research.yml/badge.svg)](https://github.com/MagnetonLabs/geometric-tensor-economics/actions/workflows/research.yml)
 
-If two markets already carry the same report, how much should a third market pay to learn it? This project derives a quote adjustment from a geometric cost of sharing information and tests it on hourly Bitcoin prices. The economic interpretation is a hypothesis.
+What is an observation worth in predicting a price? The original paper derives a quote adjustment from a geometric cost of sharing information and tests it on hourly Bitcoin prices. The follow-up separates what we can observe, what a model extracts from it and what a delayed trade could realize.
 
 **YonedaAI Research** develops the pricing model and proofs. **Magneton Labs** implements the GTE Alpha Discovery Engine (GTE-ADE). This is a research implementation. Live order submission is absent.
 
 [Research website](https://geometric-tensor-economics.vercel.app/) · [Interactive experiments](https://geometric-tensor-economics.vercel.app/experiments/) · [Paper on alphaXiv](https://www.alphaxiv.org/abs/2612.geometric-tensor-economics) · [PDF](paper/main.pdf) · [Companion blog](docs/gte-price-discovery.md) · [LaTeX](paper/main.tex) · [Lean results](lean/README.md) · [Pilot report](benchmarks/report.md) · [Feed guide](docs/feeds.md)
 
 **[Can Information Geometry Explain Bitcoin Price Discovery?](docs/gte-price-discovery.md)** explains why a duplicate predictor changed how we interpret the experiment.
+
+## GTE-ADE V2
+
+Start with the [information plan](docs/information-plan.md), [52-path source registry](docs/source-registry.md), [forensic audit](docs/defects.md), [architecture](docs/architecture.md) and [reproduction guide](docs/v2-runbook.md). The [paired experiment](experiments/information-protocol.md) fixes the forecast target and decision clock while varying two things.
+
+| BTC/USD inputs at the decision | Fixed linear regression | Same regression with directed and tensor features |
+|---|---|---|
+| Recent prices | A | B |
+| Prices, depth, quote changes, trades and timing | C | D |
+
+The primary outcome is the five-second change in the median log midquote of Coinbase, Kraken and Bitstamp. No fundamental value is observed. The [comparison with ordinary methods](experiments/v2-protocol.md) also covers one and thirty seconds. Follow the [dated amendment](experiments/v2-amendment.md) for the final estimation and decision rules. It supersedes the initial whitening step. No market alpha claim follows from passing the [synthetic experiments](docs/v2-synthetic.md).
+
+### Evidence that motivated the design
+
+* The [hourly follow-up](benchmarks/validation/README.md) reconciles seven trades at half of starting capital. Both sides together cost 70.007 bp of initial capital at 10 bp per side. The net loss was 0.629%. No change beat the fitted ridge forecasts on squared error.
+* In a [separate equity test](benchmarks/industries/README.md), a zero relative-return forecast also beat both ridge models across twelve industry portfolios. These portfolios have different economic risks.
+* The [ten-second snapshot check](benchmarks/books/README.md) found 783 gross-positive quotes among 1,714 eligible directed comparisons. None covered the assumed fees, adverse fills and rebalancing. Only 97 of 359 transitions met the forecast rules.
+* The [Coinbase delivery comparison](docs/receipt-overlap.md) matched 2,739 trade IDs on two paths. Additional deliveries are evidence about availability. Count each trade once.
+
+The [original model](lean/README.md), [directed comparisons](lean/V2.md) and [information value](lean/InformationValue.md) have separate formal statements. Lean checks algebra and finite-law implications under explicit assumptions. It cannot verify the meaning of a market variable.
 
 ## What the pilot found
 
@@ -39,17 +59,18 @@ uv run streamlit run dashboard/research.py --server.address 127.0.0.1 --server.p
 
 [Agent monitor](http://127.0.0.1:8766/) refreshes every three seconds. It reads native Codex thread metadata for this checkout and lifecycle events from associated local sessions, plus review outputs in this repository. It requires the local Codex state_5.sqlite schema. It shows the latest turn per native thread and one row per file-based review attempt. A completed native turn indicates that the turn ended. Check the linked artifacts for the substantive result. A later passing review supersedes an unsuccessful attempt. Unknown means evidence is missing or ten minutes have passed without activity. A session file timestamp can advance without new scientific results. Live indicates the page reached its local server.
 
-[Experiment explorer](http://127.0.0.1:8767/) displays performance and fee scenarios from the published tables. Replaying the pilot adds P&L curves, geometry and decision-level inspection. Use Reload after rerunning the analysis. Both servers are local, with no external publication or order controls.
+[Experiment explorer](http://127.0.0.1:8767/) opens with the four matched forecasts. It checks completed reports before displaying scores. The source registry, same-trade comparison, quote screens and hourly pilot are separate views. The pilot includes performance and fee scenarios from the published tables. Replaying the pilot adds P&L curves, geometry and decision-level inspection. Use Reload after rerunning the analysis. Both servers are local, with no external publication or order controls.
 
 ## Verification
 
-The public release includes the aggregate model results, transaction cost scenarios, folds, diagnostics and input digests. Python tests, Lean proofs and the paper build work without exchange data. The test that replays actual HTTP responses skips when the responses are absent. A separate synthetic fixture exercises each parser on every run.
+The public release includes the aggregate model results, transaction cost scenarios, folds, diagnostics and input digests. Python tests, Lean proofs and the paper build work without exchange data. Two tests need private inputs and skip in a public checkout. These replay the HTTP archive and the two hourly panels. Synthetic fixtures exercise the parsers without those inputs.
 
 ```sh
 uv sync --locked --python 3.12
 uv run python -m pytest -q
 uv run ruff check src tests experiments dashboard
-(cd lean && lake exe cache get && lake build && lake env lean Audit.lean && lake env lean RotationAudit.lean)
+uv run --locked python -m experiments.v2_rehearsal
+(cd lean && set -e -o pipefail && lake exe cache get && lake build && (for audit in *Audit.lean; do lake env lean "$audit" || exit 1; done) | python3 check_axioms.py)
 (cd paper && latexmk -g -pdf -interaction=nonstopmode -halt-on-error main.tex)
 ```
 
@@ -59,7 +80,7 @@ Exact replay requires the original `data/pilot/bars.csv` matching the published 
 
 ```sh
 reference=$(mktemp -d)
-cp benchmarks/* "$reference/"
+cp -R benchmarks/. "$reference/"
 uv run python experiments/pilot.py
 uv run python experiments/diagnostic.py
 uv run python experiments/placement.py
@@ -78,6 +99,6 @@ The [manifest](data/pilot/manifest.json) records the five exchange requests, ret
 - [Data adapters](docs/feeds.md) provide event-time and availability-time records for stocks, options, fundamentals, macro releases, news and crypto. Only the three-venue spot panel entered the experiment. Optional Databento and Interactive Brokers clients require their own SDKs and authorized access.
 - [The mathematical starting point](https://github.com/openai/math/tree/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026) supplies a tensor resource price. Treating reports as a shared label and mapping this cost into demand are economic hypotheses.
 
-## Next decisive test
+## A separate test of the original geometry
 
 Use at least four venues with common event identifiers and independently observed receipt times. Estimate each venue's response share without imposing the geometric law. Compare rotated log-odds sums at fixed pair distances across holders and test the centered Gram matrix before projecting it. Use a fresh holdout for any trading evaluation, with matched regularization and explicit duplicate-feature controls.

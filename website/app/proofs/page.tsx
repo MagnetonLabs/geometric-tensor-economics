@@ -8,7 +8,7 @@ import { meta, paperUrl, repo } from "../../lib/site";
 
 export const metadata = meta(
   "Lean proofs · Geometric Tensor Economics",
-  "Search 20 Lean 4 theorems on network costs, shared information, dealer prices and target rotation. Inspect the assumptions and source of each proof.",
+  "Search Lean 4 theorems on network costs, dealer prices, directed information and the value of predictive signals. Inspect assumptions and proofs.",
   "/proofs/",
   "proofs",
 );
@@ -18,40 +18,59 @@ const topics = [
     title: "Finite graph costs",
     description:
       "Each edge carries a load. The network cost sums each load times the distance it travels.",
-    rows: proofs.slice(0, 7),
   },
   {
     title: "Three-site extension",
     description:
       "The shared price starts at half the triangle’s perimeter. These results bound the cost of reaching the third site.",
-    rows: proofs.slice(7, 10),
   },
   {
     title: "Quadratic price",
     description:
       "Total weight must be positive. The interval and stability bounds also require nonnegative individual weights. The updates use a fixed target.",
-    rows: proofs.slice(10, 17),
   },
   {
     title: "Target rotation",
     description:
       "Keep one edge fixed and vary which venue receives the report. A segment addition law restricts how log odds can respond to cost.",
-    rows: proofs.slice(17),
   },
-];
+  {
+    title: "Directed information",
+    description:
+      "Compare positive conditional laws on a finite set. The proofs cover model error, limits on geometric interpretations and the cost of a matched trade.",
+  },
+  {
+    title: "Value of information",
+    description:
+      "Group detailed observations into summaries. Learn when the summary preserves the distribution of future moves and when it preserves only the conditional mean.",
+  },
+].map((topic) => ({
+  ...topic,
+  rows: proofs.filter((p) => p.topic === topic.title),
+}));
+
+const grouped = topics.flatMap((topic) => topic.rows.map((row) => row.id));
+if (
+  topics.some((topic) => !topic.rows.length) ||
+  grouped.length !== proofs.length ||
+  new Set(grouped).size !== proofs.length
+) {
+  throw Error("Each Lean result must appear in exactly one proof topic.");
+}
 
 const source = repo + "/blob/main/lean/";
 
 export default function Proofs() {
   const groups = topics.map((topic) => ({
     ...topic,
-    rows: topic.rows.map(({ name, file, line, html }) => ({
+    rows: topic.rows.map(({ id, name, file, line, html, terms }) => ({
+      id,
       name,
       file,
       line,
       href: source + file + "#L" + line,
       summary: parse(html),
-      terms: html.replace(/<[^>]+>/g, " "),
+      terms,
     })),
   }));
   return (
@@ -84,14 +103,14 @@ export default function Proofs() {
           </p>
           <p>
             Run these commands from the repository’s <code>lean</code>{" "}
-            directory. The two audits print the axioms used by the proofs in{" "}
-            <a href={source + "Audit.lean"}>the core model</a> and{" "}
-            <a href={source + "RotationAudit.lean"}>the rotation argument</a>.
+            directory. The four audits cover the original model and rotation
+            argument, <a href={source + "V2.md"}>directed information</a> and{" "}
+            <a href={source + "InformationValue.md"}>information value</a>.
           </p>
           <pre tabIndex={0}>
             <code>
               {
-                "lake exe cache get\nlake build\nlake env lean Audit.lean\nlake env lean RotationAudit.lean"
+                'set -e -o pipefail\nlake exe cache get\nlake build\nfor f in *Audit.lean; do lake env lean "$f" || exit 1; done | python3 check_axioms.py'
               }
             </code>
           </pre>

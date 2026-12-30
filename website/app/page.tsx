@@ -28,7 +28,7 @@ const titles = [
   [
     "03",
     "The formal proofs",
-    "Inspect the exact hypotheses behind 20 results checked in Lean 4.",
+    "Read the assumptions behind the original model and the new proofs of information value.",
     "/proofs/",
   ],
   [
