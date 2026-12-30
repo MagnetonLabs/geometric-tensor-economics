@@ -1,0 +1,443 @@
+.experiment {
+  color: var(--text);
+  font: 400 1rem/1.65 var(--sans);
+  font-variant-numeric: tabular-nums;
+  min-width: 0;
+}
+
+.experiment h2 {
+  margin: 0 0 14px;
+  font: 400 clamp(1.9rem, 3.3vw, 2.8rem)/1.14 var(--serif);
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.experiment p {
+  margin: 0;
+  font: inherit;
+  color: inherit;
+}
+.experiment .lead {
+  max-width: 69ch;
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+.experiment fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+.experiment button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  border: 0;
+  padding: 0;
+  min-height: 42px;
+}
+.experiment button:disabled {
+  color: var(--muted);
+  cursor: default;
+}
+.experiment button:focus-visible,
+.date input:focus-visible,
+.feeChoices input:focus-visible + span {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+.experiment strong {
+  font-weight: 650;
+  color: var(--text);
+}
+.sr,
+.feeChoices input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.experiment [data-favorable="true"] {
+  color: var(--teal);
+}
+.experiment [data-favorable="false"] {
+  color: var(--accent);
+}
+.track {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 10px;
+}
+.origin {
+  position: absolute;
+  width: 1px;
+  top: -9px;
+  bottom: -9px;
+  background: #737971;
+}
+.bar {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  min-width: 1px;
+  border-radius: 2px;
+  background: currentColor;
+}
+
+.comparison {
+  display: grid;
+  grid-template-columns: minmax(0, 1.9fr) minmax(260px, 1fr);
+  gap: clamp(24px, 4vw, 60px);
+  align-items: center;
+  margin: 36px 0 26px;
+}
+.windows {
+  width: 100%;
+}
+.windowBar {
+  min-width: 0;
+  position: relative;
+}
+.plotHead,
+.window {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr) 78px 50px;
+  gap: 9px;
+  align-items: center;
+  min-height: 44px;
+  text-align: right;
+  border-bottom: 1px solid var(--line);
+}
+.plotHead,
+.plotFoot,
+.axis,
+.models thead th {
+  font-size: 0.815rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+.plotHead > span:first-child,
+.date {
+  text-align: left;
+}
+.direction,
+.plotFoot,
+.axis {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.direction span:first-child {
+  color: var(--teal);
+}
+.direction span:last-child,
+.plotFoot button {
+  color: var(--accent);
+}
+.window {
+  font-size: 0.92rem;
+  cursor: pointer;
+}
+.window:hover,
+.models tr[data-expanded]:hover {
+  background: rgba(255, 255, 255, 0.035);
+}
+.window[data-off="true"] .bar {
+  background: transparent;
+  border: 1px dashed currentColor;
+  opacity: 0.55;
+}
+.window[data-off="true"] .number,
+.count {
+  color: var(--muted);
+}
+.window[data-off="true"] .number {
+  text-decoration: line-through;
+}
+.date {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.date input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--teal);
+  cursor: pointer;
+}
+.number {
+  font-weight: 600;
+}
+.plotFoot {
+  gap: 12px;
+  margin-top: 6px;
+}
+.plotFoot button {
+  flex-shrink: 0;
+}
+.reading {
+  border-left: 1px solid var(--line);
+  padding-left: clamp(20px, 3vw, 40px);
+}
+.reading .readingTitle,
+.reading .hint {
+  color: var(--muted);
+  font-size: 0.915rem;
+}
+.reading .big {
+  font: 400 clamp(2.9rem, 5.1vw, 4.2rem)/1.12 var(--serif);
+  letter-spacing: -0.04em;
+  margin: 5px 0 12px;
+}
+.big span {
+  font: 500 0.35em var(--sans);
+  letter-spacing: 0;
+}
+.reading .hint {
+  margin-top: 1em;
+}
+.notes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5%;
+  color: var(--muted);
+  font-size: 0.93rem;
+}
+.notes p {
+  max-width: 62ch;
+}
+.fees {
+  border-top: 1px solid var(--line);
+  margin-top: clamp(40px, 6vw, 80px);
+  padding-top: clamp(36px, 5vw, 70px);
+}
+.experiment .feeChoices {
+  margin: 28px 0 14px;
+}
+.feeChoices legend {
+  padding: 0;
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+.feeChoices > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.feeChoices label {
+  cursor: pointer;
+}
+.feeChoices label span {
+  display: block;
+  padding: 9px 1.2em;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  color: var(--text);
+  font-size: 0.9rem;
+  text-align: center;
+}
+.feeChoices label:hover span {
+  border-color: var(--accent);
+}
+.feeChoices input:checked + span {
+  background: var(--accent);
+  color: var(--bg);
+  border-color: var(--accent);
+  font-weight: 700;
+}
+.experiment .summary {
+  color: var(--muted);
+}
+.models {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 22px 0 28px;
+  font-size: 0.93rem;
+  line-height: 1.45;
+}
+.models th,
+.models td {
+  border-bottom: 1px solid var(--line);
+  text-align: right;
+  padding: 0 9px;
+}
+.models th:first-child {
+  text-align: left;
+  padding-left: 0;
+  width: 20%;
+}
+.models td:last-child,
+.models thead th:last-child {
+  padding-right: 0;
+}
+.models thead th {
+  padding-block: 12px;
+  white-space: nowrap;
+}
+.models tbody th {
+  font-weight: 500;
+}
+.models .returnsPlot {
+  width: 37%;
+  padding-inline: 16px;
+}
+.models button {
+  width: 100%;
+  min-height: 48px;
+}
+.models button:hover,
+.models button[aria-expanded="true"] {
+  color: var(--accent);
+}
+.models button svg {
+  color: var(--muted);
+  flex-shrink: 0;
+}
+.models button[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+.models .detail:last-child {
+  background: var(--surface);
+  text-align: left;
+  font-size: 0.91rem;
+  line-height: 1.6;
+  color: var(--muted);
+  padding: 20px 24px;
+}
+.detail dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 4vw;
+  margin: 12px 0;
+}
+.detail dt {
+  font-size: 0.8rem;
+}
+.detail dd {
+  margin: 0;
+  color: var(--text);
+  font-weight: 600;
+}
+.smallOnly {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .comparison {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .reading {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    align-items: center;
+    background: var(--surface);
+    padding: 20px;
+    border: 0;
+    border-radius: 8px;
+  }
+  .reading .hint {
+    margin-top: 0;
+  }
+  .extra {
+    display: none;
+  }
+  .smallOnly {
+    display: block;
+  }
+  .models th:first-child {
+    width: 26%;
+  }
+  .models .returnsPlot {
+    width: 40%;
+  }
+}
+
+@media (max-width: 650px) {
+  .experiment .lead,
+  .experiment .summary,
+  .reading,
+  .notes {
+    font-size: 0.95rem;
+  }
+  .comparison {
+    margin: 18px 0 26px;
+  }
+  .notes,
+  .reading {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .date {
+    gap: 6px;
+  }
+  .date input {
+    width: 14px;
+    height: 14px;
+  }
+  .plotHead,
+  .window {
+    grid-template-columns: 70px minmax(0, 1fr) 61px 37px;
+    gap: 4px;
+    font-size: 0.83rem;
+  }
+  .plotHead,
+  .plotFoot {
+    font-size: 0.75rem;
+  }
+  .direction span {
+    font-size: 0;
+  }
+  .direction span::before {
+    font-size: 0.75rem;
+  }
+  .direction span:first-child::before {
+    content: "Lower";
+  }
+  .direction span:last-child::before {
+    content: "Higher";
+  }
+  .feeChoices label {
+    flex: 1;
+  }
+  .feeChoices label span {
+    padding: 11px 4px;
+    font-size: 0.82rem;
+    white-space: nowrap;
+  }
+  .models .returnsPlot {
+    display: none;
+  }
+  .models,
+  .models thead th {
+    font-size: 0.83rem;
+  }
+  .models th,
+  .models td {
+    padding-inline: 5px;
+  }
+  .models th:first-child {
+    width: 46%;
+  }
+  .models button {
+    gap: 5px;
+  }
+  .models .detail:last-child {
+    padding: 14px;
+  }
+  .detail dl {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

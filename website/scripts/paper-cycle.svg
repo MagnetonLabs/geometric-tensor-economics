@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 275" width="700" height="275">
+  <title>Four venue labels and the forced midpoints</title>
+  <rect width="700" height="275" fill="white"/>
+  <g fill="none" stroke="#172327" stroke-width="2.5">
+    <path d="M91 50h140v140H91z M360 120h280"/>
+    <path stroke-width="2" stroke-dasharray="7 5" d="M91 50l140 140M91 190 231 50"/>
+    <path d="M500 154V133m-6 7 6-7 6 7"/>
+  </g>
+  <g fill="#172327">
+    <circle cx="91" cy="190" r="5"/><circle cx="231" cy="190" r="5"/>
+    <circle cx="231" cy="50" r="5"/><circle cx="91" cy="50" r="5"/>
+    <circle cx="360" cy="120" r="5"/><circle cx="500" cy="120" r="5"/><circle cx="640" cy="120" r="5"/>
+    <g font-family="Georgia, serif" font-size="22" text-anchor="middle">
+      <text x="72" y="212">1</text><text x="250" y="212">2</text>
+      <text x="250" y="43">3</text><text x="72" y="43">4</text>
+      <text x="360" y="103">1</text><text x="500" y="103">2</text><text x="640" y="103">3</text>
+      <text x="500" y="180">Venue 4 must also lie here</text>
+      <text x="161" y="246">Four venue labels</text><text x="500" y="246">Forced midpoints</text>
+    </g>
+  </g>
+</svg>

@@ -8,7 +8,7 @@ If two markets already carry the same report, how much should a third market pay
 
 **YonedaAI Research** develops the pricing model and proofs. **Magneton Labs** implements the GTE Alpha Discovery Engine (GTE-ADE). This is a research implementation. Live order submission is absent.
 
-[Paper on alphaXiv](https://www.alphaxiv.org/abs/2612.geometric-tensor-economics) · [PDF](paper/main.pdf) · [Companion blog](docs/gte-price-discovery.md) · [LaTeX](paper/main.tex) · [Lean results](lean/README.md) · [Pilot report](benchmarks/report.md) · [Feed guide](docs/feeds.md)
+[Research website](https://geometric-tensor-economics.vercel.app/) · [Interactive experiments](https://geometric-tensor-economics.vercel.app/experiments/) · [Paper on alphaXiv](https://www.alphaxiv.org/abs/2612.geometric-tensor-economics) · [PDF](paper/main.pdf) · [Companion blog](docs/gte-price-discovery.md) · [LaTeX](paper/main.tex) · [Lean results](lean/README.md) · [Pilot report](benchmarks/report.md) · [Feed guide](docs/feeds.md)
 
 **[Can Information Geometry Explain Bitcoin Price Discovery?](docs/gte-price-discovery.md)** explains why a duplicate predictor changed how we interpret the experiment.
 

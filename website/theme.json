@@ -1,0 +1,6 @@
+{
+ "name":"Copper on graphite",
+ "domain":"Mathematical economics",
+ "colors":{"bg":"#121514","surface":"#1b1f1d","accent":"#f2ad79","accentSecondary":"#86c9bc","text":"#f2ede3","textMuted":"#b2b7b0","border":"#363c38","codeBg":"#0d100f"},
+ "fonts":{"display":"Source Serif 4","body":"Manrope","numeric":"IBM Plex Mono"}
+}

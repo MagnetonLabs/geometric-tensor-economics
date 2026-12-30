@@ -1,0 +1,9 @@
+node_modules/
+.next/
+out/
+.vercel/
+generated/
+public/pdf/
+public/images/
+*.tsbuildinfo
+next-env.d.ts

@@ -1,0 +1,39 @@
+{
+  "name": "gte-research-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "prepare-content": "node scripts/content.mjs && node scripts/paper.mjs && node scripts/og.mjs",
+    "dev": "npm run prepare-content && next dev",
+    "build": "npm run prepare-content && next build --webpack",
+    "check": "node scripts/check.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/manrope": "6.0.0",
+    "@fontsource-variable/source-serif-4": "6.0.2",
+    "@fontsource/ibm-plex-mono": "6.0.1",
+    "csv-parse": "7.0.3",
+    "dompurify": "3.5.2",
+    "html-react-parser": "6.1.15",
+    "jsdom": "31.3.0",
+    "katex": "0.19.5",
+    "lucide-react": "1.96.0",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "sharp": "0.35.6"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@types/node": "24.19.5",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "playwright": "1.66.1",
+    "prettier": "3.10.3",
+    "typescript": "5.9.3"
+  }
+}
