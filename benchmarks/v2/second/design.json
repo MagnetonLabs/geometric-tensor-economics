@@ -1,0 +1,11 @@
+{
+  "note": "experiments/v2-repeat.md",
+  "note_sha256": "b0ffb36fea3c71a417656dfce8f430fa7f51e092eee1923bcf8cb9f630db71fb",
+  "recorded_utc_ns": 1798615652004928000,
+  "scope": "Descriptive stress test, no primary substitution or pooling",
+  "seal_encoding": "Python json.dumps sort_keys=True separators=(comma,colon) ensure_ascii=True allow_nan=False, UTF-8 without newline",
+  "seals": {
+    "first": "27d6c56c60ea6b2f8cddb84449778055af7d28537725bbf1b031b32226793fe2",
+    "second": "82174a8ea64a9d2ddbc007bd93014c30c141b9639a4986849b0b0e7f0e8015b8"
+  }
+}

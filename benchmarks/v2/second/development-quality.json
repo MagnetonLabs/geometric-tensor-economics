@@ -1,0 +1,793 @@
+{
+  "bytes": 34337675,
+  "clock_jumps": 0,
+  "coverage": {
+    "causes": {
+      "integrity_gap": 4,
+      "missing_or_stale": 74,
+      "partial_initial_interval": 1
+    },
+    "full_seconds": 5399,
+    "oldest_age_at_use_ms": {
+      "max": null,
+      "mean": null,
+      "min": null,
+      "n": 0,
+      "p50": null,
+      "p95": null,
+      "p99": null
+    },
+    "outage_ms": {
+      "max": 3000.0,
+      "mean": 1215.3846153846155,
+      "min": 1000.0,
+      "n": 65,
+      "p50": 1000.0,
+      "p95": 2000.0,
+      "p99": 3000.0
+    },
+    "receipt_age_at_use_ms": {
+      "max": 831.912042,
+      "mean": 127.40971122890434,
+      "min": 2.543625,
+      "n": 5321,
+      "p50": 89.522176,
+      "p95": 371.720192,
+      "p99": 645.922816
+    },
+    "reset_free_update_seconds": 5343,
+    "reset_seconds": 4,
+    "scheduled_seconds": 5400,
+    "six_mark_seconds": 5018,
+    "trade_seconds": 457,
+    "update_seconds": 5347,
+    "valid_seconds": 5321
+  },
+  "elapsed_seconds": 5399.87661775,
+  "first_receipt_utc_ns": 1798607923289222000,
+  "last_receipt_utc_ns": 1798613323209354000,
+  "limit": 5400,
+  "pair": "BTC/USD",
+  "records": 576994,
+  "replay_integrity": "passed",
+  "scheduled_seconds": 5400,
+  "schema": 1,
+  "sha256": "3f19126f514206af4dd6439707f9020df6086c56bceab68640f4292ab3991bfb",
+  "venues": {
+    "bitstamp": {
+      "book": {
+        "apparent_age_ms": {
+          "max": 822.414,
+          "mean": 78.50585011639258,
+          "min": 72.064,
+          "n": 53268,
+          "p50": 76.414976,
+          "p95": 88.211456,
+          "p99": 102.23616
+        },
+        "bound_exceeds_one_second": 0,
+        "clock_width_ms": {
+          "max": null,
+          "mean": null,
+          "min": null,
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "crc_verified": 0,
+        "depth_only_changed": 24554,
+        "events": 53268,
+        "exact_book_payload_repeat": 0,
+        "identity_conflict": null,
+        "impossible_interval": 0,
+        "initial": 4,
+        "interarrival_ms": {
+          "max": 2200.971916,
+          "mean": 101.35820731644358,
+          "min": 0.14525,
+          "n": 53267,
+          "p50": 100.27008,
+          "p95": 116.785152,
+          "p99": 197.132288
+        },
+        "missing_stamp": 0,
+        "negative_apparent_age": 0,
+        "no_probe": 53268,
+        "oldest_age_ms": {
+          "max": null,
+          "mean": null,
+          "min": null,
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "over_one_second_apparent": 0,
+        "repeated_snapshot_view": 2793,
+        "same_receipt": 0,
+        "same_timestamp_changed_view": 0,
+        "snapshots": 53268,
+        "source_time_regressions": 0,
+        "top_changed": 25917,
+        "unchanged": 2793,
+        "youngest_age_ms": {
+          "max": null,
+          "mean": null,
+          "min": null,
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        }
+      },
+      "clock": {
+        "clock_failures": null,
+        "probes": 0,
+        "rtt_ms": {
+          "max": null,
+          "mean": null,
+          "min": null,
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "source": null,
+        "usable_probes": 0
+      },
+      "coverage": {
+        "causes": {
+          "integrity_gap": 3,
+          "missing_or_stale": 3,
+          "partial_initial_interval": 1
+        },
+        "full_seconds": 5399,
+        "oldest_age_at_use_ms": {
+          "max": null,
+          "mean": null,
+          "min": null,
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "outage_ms": {
+          "max": 2000.0,
+          "mean": 1750.0,
+          "min": 1000.0,
+          "n": 4,
+          "p50": 2000.0,
+          "p95": 2000.0,
+          "p99": 2000.0
+        },
+        "receipt_age_at_use_ms": {
+          "max": 298.113334,
+          "mean": 80.96517249768219,
+          "min": 0.051334,
+          "n": 5393,
+          "p50": 80.740352,
+          "p95": 101.318656,
+          "p99": 126.877696
+        },
+        "reset_free_update_seconds": 5393,
+        "reset_seconds": 3,
+        "scheduled_seconds": 5400,
+        "six_mark_seconds": 5373,
+        "trade_seconds": 1137,
+        "update_seconds": 5396,
+        "valid_seconds": 5393
+      },
+      "scores": {
+        "changed_view": {
+          "denominator": 53264,
+          "fraction": 0.9475630820066085,
+          "n": 50471
+        },
+        "continuity": {
+          "denominator": 5396,
+          "fraction": 0.9994440326167532,
+          "n": 5393
+        },
+        "coverage": {
+          "denominator": 5400,
+          "fraction": 0.9987037037037036,
+          "n": 5393
+        },
+        "first_seen_trade": {
+          "denominator": 1897,
+          "fraction": 1.0,
+          "n": 1897
+        },
+        "quote_age_bounded": {
+          "denominator": 53268,
+          "fraction": 0.0,
+          "n": 0
+        },
+        "reset_incidence": {
+          "denominator": 5399,
+          "fraction": 0.0005556584552694943,
+          "n": 3
+        },
+        "timestamped_books": {
+          "denominator": 53268,
+          "fraction": 1.0,
+          "n": 53268
+        },
+        "within_one_second_bound": {
+          "denominator": 0,
+          "fraction": null,
+          "n": 0
+        }
+      },
+      "trade": {
+        "apparent_age_ms": {
+          "max": 337.128,
+          "mean": 94.351274644175,
+          "min": 80.911,
+          "n": 1897,
+          "p50": 88.4736,
+          "p95": 117.9648,
+          "p99": 191.36512
+        },
+        "bound_exceeds_one_second": 0,
+        "btc": {
+          "buy": 34.64952143,
+          "first_seen": 51.74148536,
+          "sell": 17.09196393
+        },
+        "clock_width_ms": {
+          "max": null,
+          "mean": null,
+          "min": null,
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "events": 1897,
+        "first_seen": 1897,
+        "identity_conflict": 0,
+        "impossible_interval": 0,
+        "interarrival_ms": {
+          "max": 38244.217084,
+          "mean": 2844.325785227848,
+          "min": 0.008583,
+          "n": 1896,
+          "p50": 1245.708288,
+          "p95": 11190.403072,
+          "p99": 18824.036352
+        },
+        "missing_stamp": 0,
+        "negative_apparent_age": 0,
+        "no_probe": 1897,
+        "oldest_age_ms": {
+          "max": null,
+          "mean": null,
+          "min": null,
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        },
+        "over_one_second_apparent": 0,
+        "repeated_identity": 0,
+        "repeated_trade_print": 4,
+        "same_receipt": 0,
+        "sequence_present": 0,
+        "source_time_regressions": 0,
+        "youngest_age_ms": {
+          "max": null,
+          "mean": null,
+          "min": null,
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null
+        }
+      },
+      "transport": {
+        "book_checksum_required": false,
+        "connections": 4,
+        "consecutive_trade_ids_required": false,
+        "contiguous_book_sequence": false,
+        "gap_categories": {
+          "book": 3
+        },
+        "gaps_per_hour": 2.0000456981737673,
+        "heartbeats": 0,
+        "lost_messages": null,
+        "reconnects": 3,
+        "recorder_gaps": 3
+      }
+    },
+    "coinbase": {
+      "book": {
+        "apparent_age_ms": {
+          "max": 849.52,
+          "mean": 58.67385133052502,
+          "min": 41.401,
+          "n": 87597,
+          "p50": 52.363264,
+          "p95": 90.046464,
+          "p99": 126.615552
+        },
+        "bound_exceeds_one_second": 2,
+        "clock_width_ms": {
+          "max": 477.991755,
+          "mean": 278.6347794858728,
+          "min": 253.897204,
+          "n": 87597,
+          "p50": 273.678336,
+          "p95": 306.70848,
+          "p99": 350.224384
+        },
+        "crc_verified": 0,
+        "depth_only_changed": 20234,
+        "events": 87597,
+        "exact_book_payload_repeat": 0,
+        "identity_conflict": null,
+        "impossible_interval": 0,
+        "initial": 1,
+        "interarrival_ms": {
+          "max": 859.204208,
+          "mean": 61.6381802650806,
+          "min": 0.0205,
+          "n": 87596,
+          "p50": 59.834368,
+          "p95": 84.54144,
+          "p99": 121.89696
+        },
+        "missing_stamp": 0,
+        "negative_apparent_age": 0,
+        "no_probe": 0,
+        "oldest_age_ms": {
+          "max": 1088.236352,
+          "mean": 288.8935340438371,
+          "min": 253.897204,
+          "n": 87597,
+          "p50": 282.066944,
+          "p95": 334.495744,
+          "p99": 404.750336
+        },
+        "over_one_second_apparent": 0,
+        "repeated_snapshot_view": 0,
+        "same_receipt": 0,
+        "same_timestamp_changed_view": 0,
+        "snapshots": 1,
+        "source_time_regressions": 0,
+        "top_changed": 35872,
+        "unchanged": 31490,
+        "youngest_age_ms": {
+          "max": 796.134564,
+          "mean": 10.258754557964314,
+          "min": 0.0,
+          "n": 87597,
+          "p50": 2.289664,
+          "p95": 40.30464,
+          "p99": 73.269248
+        }
+      },
+      "clock": {
+        "clock_failures": 0,
+        "probes": 179,
+        "rtt_ms": {
+          "max": 643.628375,
+          "mean": 224.63330473743017,
+          "min": 200.505625,
+          "n": 179,
+          "p50": 216.2688,
+          "p95": 277.348352,
+          "p99": 415.760384
+        },
+        "source": "rest_time",
+        "usable_probes": 178
+      },
+      "coverage": {
+        "causes": {
+          "integrity_gap": 1,
+          "partial_initial_interval": 1
+        },
+        "full_seconds": 5399,
+        "oldest_age_at_use_ms": {
+          "max": 686.540368,
+          "mean": 321.27803638125226,
+          "min": 259.242358,
+          "n": 5398,
+          "p50": 314.048512,
+          "p95": 388.497408,
+          "p99": 460.849152
+        },
+        "outage_ms": {
+          "max": 1000.0,
+          "mean": 1000.0,
+          "min": 1000.0,
+          "n": 2,
+          "p50": 1000.0,
+          "p95": 1000.0,
+          "p99": 1000.0
+        },
+        "receipt_age_at_use_ms": {
+          "max": 284.316084,
+          "mean": 33.04800380307521,
+          "min": 0.001084,
+          "n": 5398,
+          "p50": 31.29344,
+          "p95": 64.749568,
+          "p99": 116.129792
+        },
+        "reset_free_update_seconds": 5398,
+        "reset_seconds": 1,
+        "scheduled_seconds": 5400,
+        "six_mark_seconds": 5388,
+        "trade_seconds": 5157,
+        "update_seconds": 5399,
+        "valid_seconds": 5398
+      },
+      "scores": {
+        "changed_view": {
+          "denominator": 87596,
+          "fraction": 0.6405086990273529,
+          "n": 56106
+        },
+        "continuity": {
+          "denominator": 5399,
+          "fraction": 0.9998147805149101,
+          "n": 5398
+        },
+        "coverage": {
+          "denominator": 5400,
+          "fraction": 0.9996296296296296,
+          "n": 5398
+        },
+        "first_seen_trade": {
+          "denominator": 60785,
+          "fraction": 1.0,
+          "n": 60785
+        },
+        "quote_age_bounded": {
+          "denominator": 87597,
+          "fraction": 1.0,
+          "n": 87597
+        },
+        "reset_incidence": {
+          "denominator": 5399,
+          "fraction": 0.00018521948508983145,
+          "n": 1
+        },
+        "timestamped_books": {
+          "denominator": 87597,
+          "fraction": 1.0,
+          "n": 87597
+        },
+        "within_one_second_bound": {
+          "denominator": 87597,
+          "fraction": 0.9999771681678596,
+          "n": 87595
+        }
+      },
+      "trade": {
+        "apparent_age_ms": {
+          "max": 804.441,
+          "mean": 76.24526962243974,
+          "min": 43.359,
+          "n": 60785,
+          "p50": 60.358656,
+          "p95": 160.432128,
+          "p99": 277.348352
+        },
+        "bound_exceeds_one_second": 0,
+        "btc": {
+          "buy": 231.56328201,
+          "first_seen": 611.04507841,
+          "sell": 379.4817964
+        },
+        "clock_width_ms": {
+          "max": 427.991751,
+          "mean": 235.01782954319322,
+          "min": 206.563085,
+          "n": 60785,
+          "p50": 227.540992,
+          "p95": 285.73696,
+          "p99": 361.75872
+        },
+        "events": 60785,
+        "first_seen": 60785,
+        "identity_conflict": 0,
+        "impossible_interval": 0,
+        "interarrival_ms": {
+          "max": 4663.184834,
+          "mean": 88.82179893832259,
+          "min": 0.007042,
+          "n": 60784,
+          "p50": 0.037312,
+          "p95": 600.834048,
+          "p99": 1063.256064
+        },
+        "missing_stamp": 0,
+        "negative_apparent_age": 0,
+        "no_probe": 0,
+        "oldest_age_ms": {
+          "max": 993.16409,
+          "mean": 259.6462250163198,
+          "min": 207.271745,
+          "n": 60785,
+          "p50": 243.79392,
+          "p95": 357.040128,
+          "p99": 472.907776
+        },
+        "over_one_second_apparent": 0,
+        "repeated_identity": 0,
+        "repeated_trade_print": 1155,
+        "same_receipt": 0,
+        "sequence_present": 60785,
+        "source_time_regressions": 0,
+        "youngest_age_ms": {
+          "max": 751.049994,
+          "mean": 24.628395473126595,
+          "min": 0.0,
+          "n": 60785,
+          "p50": 9.404416,
+          "p95": 101.449728,
+          "p99": 209.977344
+        }
+      },
+      "transport": {
+        "book_checksum_required": false,
+        "connections": 1,
+        "consecutive_trade_ids_required": true,
+        "contiguous_book_sequence": false,
+        "gap_categories": {},
+        "gaps_per_hour": 0.0,
+        "heartbeats": 5399,
+        "lost_messages": null,
+        "reconnects": 0,
+        "recorder_gaps": 0
+      }
+    },
+    "kraken": {
+      "book": {
+        "apparent_age_ms": {
+          "max": 820.423,
+          "mean": 119.76518913450587,
+          "min": 65.613,
+          "n": 365248,
+          "p50": 88.080384,
+          "p95": 280.49408,
+          "p99": 449.839104
+        },
+        "bound_exceeds_one_second": 0,
+        "clock_width_ms": {
+          "max": 454.427447,
+          "mean": 163.9351707355386,
+          "min": 147.893508,
+          "n": 365248,
+          "p50": 156.762112,
+          "p95": 204.734464,
+          "p99": 248.250368
+        },
+        "crc_verified": 365248,
+        "depth_only_changed": 297057,
+        "events": 365248,
+        "exact_book_payload_repeat": 0,
+        "identity_conflict": null,
+        "impossible_interval": 0,
+        "initial": 1,
+        "interarrival_ms": {
+          "max": 3106.129333,
+          "mean": 14.782032017374544,
+          "min": 0.016083,
+          "n": 365247,
+          "p50": 0.03936,
+          "p95": 77.201408,
+          "p99": 216.793088
+        },
+        "missing_stamp": 0,
+        "negative_apparent_age": 0,
+        "no_probe": 0,
+        "oldest_age_ms": {
+          "max": 911.633563,
+          "mean": 211.28738002335675,
+          "min": 147.893508,
+          "n": 365248,
+          "p50": 179.044352,
+          "p95": 384.303104,
+          "p99": 545.25952
+        },
+        "over_one_second_apparent": 0,
+        "repeated_snapshot_view": 0,
+        "same_receipt": 0,
+        "same_timestamp_changed_view": 31058,
+        "snapshots": 1,
+        "source_time_regressions": 0,
+        "top_changed": 68142,
+        "unchanged": 48,
+        "youngest_age_ms": {
+          "max": 748.809187,
+          "mean": 47.35220928781814,
+          "min": 0.0,
+          "n": 365248,
+          "p50": 15.9744,
+          "p95": 206.307328,
+          "p99": 378.535936
+        }
+      },
+      "clock": {
+        "clock_failures": null,
+        "probes": 180,
+        "rtt_ms": {
+          "max": 790.640125,
+          "mean": 159.5795085611111,
+          "min": 144.302334,
+          "n": 180,
+          "p50": 148.11136,
+          "p95": 197.91872,
+          "p99": 444.596224
+        },
+        "source": "ws_pong",
+        "usable_probes": 179
+      },
+      "coverage": {
+        "causes": {
+          "missing_or_stale": 71,
+          "partial_initial_interval": 1
+        },
+        "full_seconds": 5399,
+        "oldest_age_at_use_ms": {
+          "max": 990.966664,
+          "mean": 264.04181837781533,
+          "min": 150.652817,
+          "n": 5328,
+          "p50": 217.317376,
+          "p95": 547.356672,
+          "p99": 812.6464
+        },
+        "outage_ms": {
+          "max": 3000.0,
+          "mean": 1180.327868852459,
+          "min": 1000.0,
+          "n": 61,
+          "p50": 1000.0,
+          "p95": 2000.0,
+          "p99": 3000.0
+        },
+        "receipt_age_at_use_ms": {
+          "max": 831.912042,
+          "mean": 91.26085133915166,
+          "min": 0.004334,
+          "n": 5328,
+          "p50": 42.008576,
+          "p95": 371.720192,
+          "p99": 645.922816
+        },
+        "reset_free_update_seconds": 5350,
+        "reset_seconds": 0,
+        "scheduled_seconds": 5400,
+        "six_mark_seconds": 5045,
+        "trade_seconds": 1870,
+        "update_seconds": 5350,
+        "valid_seconds": 5328
+      },
+      "scores": {
+        "changed_view": {
+          "denominator": 365247,
+          "fraction": 0.9998685820828097,
+          "n": 365199
+        },
+        "continuity": {
+          "denominator": 5350,
+          "fraction": 1.0,
+          "n": 5350
+        },
+        "coverage": {
+          "denominator": 5400,
+          "fraction": 0.9866666666666667,
+          "n": 5328
+        },
+        "first_seen_trade": {
+          "denominator": 7828,
+          "fraction": 1.0,
+          "n": 7828
+        },
+        "quote_age_bounded": {
+          "denominator": 365248,
+          "fraction": 1.0,
+          "n": 365248
+        },
+        "reset_incidence": {
+          "denominator": 5399,
+          "fraction": 0.0,
+          "n": 0
+        },
+        "timestamped_books": {
+          "denominator": 365248,
+          "fraction": 1.0,
+          "n": 365248
+        },
+        "within_one_second_bound": {
+          "denominator": 365248,
+          "fraction": 1.0,
+          "n": 365248
+        }
+      },
+      "trade": {
+        "apparent_age_ms": {
+          "max": 751.801,
+          "mean": 126.32384759836485,
+          "min": 67.268,
+          "n": 7828,
+          "p50": 91.881472,
+          "p95": 294.125568,
+          "p99": 476.577792
+        },
+        "bound_exceeds_one_second": 0,
+        "btc": {
+          "buy": 93.50191325,
+          "first_seen": 398.91546515,
+          "sell": 305.4135519
+        },
+        "clock_width_ms": {
+          "max": 452.612913,
+          "mean": 162.37813514575882,
+          "min": 148.732354,
+          "n": 7828,
+          "p50": 156.499968,
+          "p95": 197.656576,
+          "p99": 243.007488
+        },
+        "events": 7828,
+        "first_seen": 7828,
+        "identity_conflict": 0,
+        "impossible_interval": 0,
+        "interarrival_ms": {
+          "max": 19850.2715,
+          "mean": 688.6705703866105,
+          "min": 0.0,
+          "n": 7827,
+          "p50": 0.0,
+          "p95": 4232.052736,
+          "p99": 8539.602944
+        },
+        "missing_stamp": 0,
+        "negative_apparent_age": 0,
+        "no_probe": 0,
+        "oldest_age_ms": {
+          "max": 842.995909,
+          "mean": 216.72008753142566,
+          "min": 149.335288,
+          "n": 7828,
+          "p50": 182.714368,
+          "p95": 394.264576,
+          "p99": 572.522496
+        },
+        "over_one_second_apparent": 0,
+        "repeated_identity": 0,
+        "repeated_trade_print": 6,
+        "same_receipt": 4180,
+        "sequence_present": 7828,
+        "source_time_regressions": 0,
+        "youngest_age_ms": {
+          "max": 680.206507,
+          "mean": 54.341952385666836,
+          "min": 0.0,
+          "n": 7828,
+          "p50": 20.15232,
+          "p95": 223.608832,
+          "p99": 408.420352
+        }
+      },
+      "transport": {
+        "book_checksum_required": true,
+        "connections": 1,
+        "consecutive_trade_ids_required": true,
+        "contiguous_book_sequence": false,
+        "gap_categories": {},
+        "gaps_per_hour": 0.0,
+        "heartbeats": 5384,
+        "lost_messages": null,
+        "reconnects": 0,
+        "recorder_gaps": 0
+      }
+    }
+  }
+}
