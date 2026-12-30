@@ -49,6 +49,11 @@ const topics = [
     description:
       "An impossible neutral state can create an apparent interaction between two sources. The proofs show why that effect persists as a fixed table is repeated and when smoothing alone can raise a log score.",
   },
+  {
+    title: "Missing quotes",
+    description:
+      "If one of three quotes disappears, the other two bound the median. Compare two fixed forecasts across every value the missing quote could take.",
+  },
 ].map((topic) => ({
   ...topic,
   rows: proofs.filter((p) => p.topic === topic.title),
@@ -108,10 +113,11 @@ export default function Proofs() {
           </p>
           <p>
             Run these commands from the repository’s <code>lean</code>{" "}
-            directory. The five audits cover the original model and rotation
+            directory. The six audits cover the original model and rotation
             argument, <a href={source + "V2.md"}>directed information</a>,{" "}
-            <a href={source + "InformationValue.md"}>information value</a> and{" "}
-            <a href={source + "Support.md"}>support and smoothing</a>.
+            <a href={source + "InformationValue.md"}>information value</a>,{" "}
+            <a href={source + "Support.md"}>support and smoothing</a> and{" "}
+            <a href={source + "MedianBounds.md"}>missing quotes</a>.
           </p>
           <pre tabIndex={0}>
             <code>

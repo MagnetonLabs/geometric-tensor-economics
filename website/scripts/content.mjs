@@ -210,6 +210,12 @@ const modules = [
     guide: "Support.md",
     topics: new Map([["Audited declarations", "Support and smoothing"]]),
   },
+  {
+    name: "MedianBounds",
+    namespace: "GTE.MedianBounds",
+    guide: "MedianBounds.md",
+    topics: new Map([["Audited declarations", "Missing quotes"]]),
+  },
 ];
 
 function descriptions(module) {

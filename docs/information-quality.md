@@ -96,6 +96,8 @@ At five seconds the combined Coinbase MSE was 2.6156 bp² for prices and 2.5956 
 
 This sensitivity check concerns **the Coinbase target in development**. An observed five-second Coinbase change cannot recover a missing change in the three-venue median. All reported evaluation losses use the prespecified common filter. At decision time the interruption is still unknown. A trading simulation must attempt each eligible action even when a subsequent loss is unobservable.
 
+The [three-venue endpoint calculation](median-bounds.md) uses different information. All three quotes were visible at 151 of the 199 interrupted endpoints. At the remaining 48 the two surviving quotes bound the median. Across those possible completions the five-second gain from adding liquidity to A is about 0.01799–0.02121 bp² for all 3,272 in-range forecasts. This is about 22–34% smaller than on the original 3,073. It remains below the imbalance control in forecast quality. The tiny tree augmentation difference changes sign when the 151 known endpoints enter the calculation. These development ranges concern missing observations only and give no confidence level.
+
 The [aggregate record](../benchmarks/v2/first/development-clock.json) gives both targets' passage bins using a volatility split at 0.127594 log bp. The passage threshold is one log bp. Among 1,639 low-variation and 1,638 high-variation input histories, 105 and 211 median changes respectively reached an absolute log bp by the next second. Unresolved counts were 239 and 161. Over the full 5,400 ticks we checked the Coinbase and Kraken books for bounded, recent origins before any inventory, depth or fill constraints. At 72 ticks we lacked both required bounds or a usable book, and at 265 ticks the largest possible separation exceeded 500 ms. The other 5,063 passed this clock screen. This is a necessary condition for the route simulation, not a count of opportunities.
 
 ## Redundancy and the support for interactions
@@ -217,6 +219,12 @@ All six development means were negative. The data comparisons have much larger v
 The 1% reference is ordinary ridge for the full procedure, C for C minus D and A for the other four contrasts. The two data comparisons would detect approximately 0.08773 and 0.08942 bp² at the five-test cutoff. Joint attribution requires the stricter 23-test family. For data this implies about 5.30 and 5.51 **days per window** to detect 1% under similar conditions. The fixed study is too short for those small effects. With 4,999 resamples the Monte Carlo standard error near the first Holm cutoff of 0.05/23 is approximately 0.00066. Borderline decisions are unstable.
 
 These estimates address one comparison at a conservative cutoff. They assume comparable activity and dependence. The no-change MSE ranged from 1.7931 to 4.3802 across the four folds. Marginal residual intervals from development can therefore have different coverage at another time. Between the first and last folds A minus C moved from −0.3496 to +0.0084 bp², A minus B from −0.1210 to nearly zero, C minus D from −0.1757 to −0.0334 and ridge minus full from −0.2225 to about −0.0068. Pooling expanding fits combines changes in training precision with market variation, so the variance may transfer poorly to a frozen fit. A null result alone cannot establish equivalence or exclude smaller gains.
+
+The [liquidity-only planning calculation](liquidity-service.md) concerns the first step in the measurement sequence. Its estimated duration at 120 seconds is 45,840 scheduled seconds for one comparison, rising to 89,160 at the 23-comparison cutoff. These are conditional development estimates for the contents of one group. The timing of even a small number of missed forecasts can change its usefulness at the desk.
+
+## Local processing time
+
+On the [one-row replay](decision-time.md), the median time from a prepared whole-second frame to all 52 five-second forecasts was 12.50 ms, with a maximum of 36.41 ms across 3,277 eligible development rows. The signs of all 170,404 forecasts agreed with the batch run. Both calculations use the same normalized observations. The delay to receive and prepare those observations and the time for any order to reach a market remain unmeasured.
 
 ## Recheck the measurements
 

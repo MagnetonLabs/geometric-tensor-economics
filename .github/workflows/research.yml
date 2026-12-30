@@ -57,7 +57,7 @@ jobs:
       - name: Check theorem dependencies
         run: |
           set -euo pipefail
-          for module in Audit RotationAudit DirectedAudit InformationValueAudit SupportAudit; do
+          for module in Audit RotationAudit DirectedAudit InformationValueAudit SupportAudit MedianBoundsAudit; do
             lake env lean "$module.lean" || exit 1
           done | tee audit.txt | python3 check_axioms.py
           cat audit.txt

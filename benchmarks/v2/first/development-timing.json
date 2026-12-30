@@ -1,0 +1,91 @@
+{
+  "arch": "arm64",
+  "clock": "perf_counter_ns",
+  "cpu": "Apple M5 Max",
+  "deployment_latency_measured": false,
+  "development_result_sha256": "5f256ad5a1b350d99ab173cb70f515d1f387300996cd0896b2833d48f58dc7d9",
+  "development_tape_sha256": "3f19126f514206af4dd6439707f9020df6086c56bceab68640f4292ab3991bfb",
+  "eligible_seconds": 3277,
+  "eligible_slot_seconds": 333,
+  "eligible_without_complete_outcome": 204,
+  "fold_starts": [
+    1800,
+    2700,
+    3600,
+    4500
+  ],
+  "forecasts": 170404,
+  "horizon_s": 5,
+  "max_abs_error_bp": 5.329070518200751e-15,
+  "methods_per_target": 26,
+  "milliseconds": {
+    "features": {
+      "at_or_over_simulator_delay": 0,
+      "maximum": 0.979333,
+      "mean": 0.4925077992065914,
+      "n": 3277,
+      "p50": 0.476042,
+      "p95": 0.5624163999999999,
+      "p99": 0.747249999999998
+    },
+    "model_family": {
+      "at_or_over_simulator_delay": 0,
+      "maximum": 35.879042,
+      "mean": 12.4330940021361,
+      "n": 3277,
+      "p50": 12.021,
+      "p95": 13.943791399999997,
+      "p99": 20.697486999999995
+    },
+    "total": {
+      "at_or_over_simulator_delay": 0,
+      "maximum": 36.411,
+      "mean": 12.925601801342692,
+      "n": 3277,
+      "p50": 12.497,
+      "p95": 14.531225,
+      "p99": 21.31054199999992
+    }
+  },
+  "os_release": "27.3.0",
+  "packages": {
+    "httpx": "0.29.0",
+    "numpy": "2.6.0",
+    "pandas": "3.1.2",
+    "scikit-learn": "1.10.0",
+    "scipy": "1.18.1",
+    "threadpoolctl": "3.8.0",
+    "websockets": "17.4"
+  },
+  "platform": "Darwin",
+  "python": "3.12.9",
+  "runtime": {
+    "detected_pools": [
+      {
+        "architecture": null,
+        "internal_api": "openmp",
+        "num_threads": 1,
+        "user_api": "openmp",
+        "version": null
+      }
+    ],
+    "gc_enabled": true,
+    "interleaved_replay_and_parity": true,
+    "nice": 15,
+    "threadpool_limit": 1,
+    "warm_up_rows_removed": 0
+  },
+  "scheduled_seconds": 3600,
+  "scope": "Development only. From a ready whole-second frame through all outputs, excluding feed processing, fitting, audit, routing and fills.",
+  "sign_differences": 0,
+  "signed_triggers": 0,
+  "simulator_delay_ms": 250.0,
+  "slot_seconds": 360,
+  "targets": [
+    "consensus",
+    "coinbase"
+  ],
+  "tolerance_bp": 1e-08,
+  "trigger_above_spread_bp": 22,
+  "trigger_mismatches": 0
+}

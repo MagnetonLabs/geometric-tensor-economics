@@ -1,0 +1,1697 @@
+{
+  "horizons": {
+    "1": {
+      "common": 3233,
+      "gain_bp2": {
+        "combined": {
+          "all_in_range": {
+            "lower": -0.014096423970617208,
+            "n": 3276,
+            "status": "bounded",
+            "upper": -0.012793196879962417
+          },
+          "common": {
+            "lower": -0.013523530284129108,
+            "n": 3233,
+            "status": "bounded",
+            "upper": -0.013523530284129106
+          },
+          "observed_endpoints": {
+            "lower": -0.013523530284129108,
+            "n": 3233,
+            "status": "bounded",
+            "upper": -0.013523530284129106
+          },
+          "partial": {
+            "lower": -0.05717003532912941,
+            "n": 43,
+            "status": "bounded",
+            "upper": 0.042117684414709936
+          },
+          "recovered": {
+            "lower": null,
+            "n": 0,
+            "status": "empty",
+            "upper": null
+          },
+          "width_by_missing_venue": {
+            "bitstamp": 3.380929458547737e-05,
+            "coinbase": 0.0,
+            "kraken": 0.0012694177960693126
+          }
+        },
+        "data_advanced": {
+          "all_in_range": {
+            "lower": -0.01509150115153499,
+            "n": 3276,
+            "status": "bounded",
+            "upper": -0.013046905083916115
+          },
+          "common": {
+            "lower": -0.014185534557027885,
+            "n": 3233,
+            "status": "bounded",
+            "upper": -0.014185534557027884
+          },
+          "observed_endpoints": {
+            "lower": -0.014185534557027885,
+            "n": 3233,
+            "status": "bounded",
+            "upper": -0.014185534557027884
+          },
+          "partial": {
+            "lower": -0.08320754766412722,
+            "n": 43,
+            "status": "bounded",
+            "upper": 0.07256214344097572
+          },
+          "recovered": {
+            "lower": null,
+            "n": 0,
+            "status": "empty",
+            "upper": null
+          },
+          "width_by_missing_venue": {
+            "bitstamp": 0.00010969780184836537,
+            "coinbase": 0.0,
+            "kraken": 0.0019348982657705072
+          }
+        },
+        "data_simple": {
+          "all_in_range": {
+            "lower": -0.0061546606495377154,
+            "n": 3276,
+            "status": "bounded",
+            "upper": -0.0043710566245437925
+          },
+          "common": {
+            "lower": -0.005310057942248907,
+            "n": 3233,
+            "status": "bounded",
+            "upper": -0.0053100579422489065
+          },
+          "observed_endpoints": {
+            "lower": -0.005310057942248907,
+            "n": 3233,
+            "status": "bounded",
+            "upper": -0.0053100579422489065
+          },
+          "partial": {
+            "lower": -0.0696569990836009,
+            "n": 43,
+            "status": "bounded",
+            "upper": 0.06622874012291277
+          },
+          "recovered": {
+            "lower": null,
+            "n": 0,
+            "status": "empty",
+            "upper": null
+          },
+          "width_by_missing_venue": {
+            "bitstamp": 6.592604348982034e-05,
+            "coinbase": 0.0,
+            "kraken": 0.0017176779815041012
+          }
+        },
+        "full_vs_imbalance": {
+          "all_in_range": {
+            "lower": -0.011843976661945938,
+            "n": 3276,
+            "status": "bounded",
+            "upper": -0.00872708971025364
+          },
+          "common": {
+            "lower": -0.010862274938783422,
+            "n": 3233,
+            "status": "bounded",
+            "upper": -0.01086227493878342
+          },
+          "observed_endpoints": {
+            "lower": -0.010862274938783422,
+            "n": 3233,
+            "status": "bounded",
+            "upper": -0.01086227493878342
+          },
+          "partial": {
+            "lower": -0.08565424808018818,
+            "n": 43,
+            "status": "bounded",
+            "upper": 0.1518090461929274
+          },
+          "recovered": {
+            "lower": null,
+            "n": 0,
+            "status": "empty",
+            "upper": null
+          },
+          "width_by_missing_venue": {
+            "bitstamp": 0.00012078700801704428,
+            "coinbase": 0.0,
+            "kraken": 0.002996099943675254
+          }
+        },
+        "full_vs_zero": {
+          "all_in_range": {
+            "lower": 0.01606333448091437,
+            "n": 3276,
+            "status": "bounded",
+            "upper": 0.019823933003331642
+          },
+          "common": {
+            "lower": 0.017708152166112847,
+            "n": 3233,
+            "status": "bounded",
+            "upper": 0.01770815216611285
+          },
+          "observed_endpoints": {
+            "lower": 0.017708152166112847,
+            "n": 3233,
+            "status": "bounded",
+            "upper": 0.01770815216611285
+          },
+          "partial": {
+            "lower": -0.1076040045015665,
+            "n": 43,
+            "status": "bounded",
+            "upper": 0.1789011294388749
+          },
+          "recovered": {
+            "lower": null,
+            "n": 0,
+            "status": "empty",
+            "upper": null
+          },
+          "width_by_missing_venue": {
+            "bitstamp": 5.321314599993248e-05,
+            "coinbase": 0.0,
+            "kraken": 0.0037073853764173384
+          }
+        },
+        "geometry": {
+          "all_in_range": {
+            "lower": -0.012577829229877097,
+            "n": 3276,
+            "status": "bounded",
+            "upper": -0.01119284789866938
+          },
+          "common": {
+            "lower": -0.011979913637971911,
+            "n": 3233,
+            "status": "bounded",
+            "upper": -0.01197991363797191
+          },
+          "observed_endpoints": {
+            "lower": -0.011979913637971911,
+            "n": 3233,
+            "status": "bounded",
+            "upper": -0.01197991363797191
+          },
+          "partial": {
+            "lower": -0.057532738732887986,
+            "n": 43,
+            "status": "bounded",
+            "upper": 0.047983513384239354
+          },
+          "recovered": {
+            "lower": null,
+            "n": 0,
+            "status": "empty",
+            "upper": null
+          },
+          "width_by_missing_venue": {
+            "bitstamp": 4.072747887330726e-05,
+            "coinbase": 0.0,
+            "kraken": 0.001344253852334408
+          }
+        },
+        "interaction": {
+          "all_in_range": {
+            "lower": -0.009146211876277172,
+            "n": 3276,
+            "status": "bounded",
+            "upper": -0.008466477085092423
+          },
+          "common": {
+            "lower": -0.008875476614778978,
+            "n": 3233,
+            "status": "bounded",
+            "upper": -0.008875476614778976
+          },
+          "observed_endpoints": {
+            "lower": -0.008875476614778978,
+            "n": 3233,
+            "status": "bounded",
+            "upper": -0.008875476614778976
+          },
+          "partial": {
+            "lower": -0.029501725839618142,
+            "n": 43,
+            "status": "bounded",
+            "upper": 0.02228458057715477
+          },
+          "recovered": {
+            "lower": null,
+            "n": 0,
+            "status": "empty",
+            "upper": null
+          },
+          "width_by_missing_venue": {
+            "bitstamp": 4.3771758358545027e-05,
+            "coinbase": 0.0,
+            "kraken": 0.0006359630328262032
+          }
+        },
+        "liquidity": {
+          "all_in_range": {
+            "lower": 0.005256466441373111,
+            "n": 3276,
+            "status": "bounded",
+            "upper": 0.007130027943476999
+          },
+          "common": {
+            "lower": 0.006357089474070044,
+            "n": 3233,
+            "status": "bounded",
+            "upper": 0.006357089474070045
+          },
+          "observed_endpoints": {
+            "lower": 0.006357089474070044,
+            "n": 3233,
+            "status": "bounded",
+            "upper": 0.006357089474070045
+          },
+          "partial": {
+            "lower": -0.07749502808674745,
+            "n": 43,
+            "status": "bounded",
+            "upper": 0.06524421565493473
+          },
+          "recovered": {
+            "lower": null,
+            "n": 0,
+            "status": "empty",
+            "upper": null
+          },
+          "width_by_missing_venue": {
+            "bitstamp": 2.736043624376633e-05,
+            "coinbase": 0.0,
+            "kraken": 0.0018462010658601205
+          }
+        },
+        "liquidity_vs_imbalance": {
+          "all_in_range": {
+            "lower": 0.011869197678587858,
+            "n": 3276,
+            "status": "bounded",
+            "upper": 0.014396586502127731
+          },
+          "common": {
+            "lower": 0.01283177106687058,
+            "n": 3233,
+            "status": "bounded",
+            "upper": 0.012831771066870582
+          },
+          "observed_endpoints": {
+            "lower": 0.01283177106687058,
+            "n": 3233,
+            "status": "bounded",
+            "upper": 0.012831771066870582
+          },
+          "partial": {
+            "lower": -0.06050288986369233,
+            "n": 43,
+            "status": "bounded",
+            "upper": 0.132048872599485
+          },
+          "recovered": {
+            "lower": null,
+            "n": 0,
+            "status": "empty",
+            "upper": null
+          },
+          "width_by_missing_venue": {
+            "bitstamp": 4.697866095183305e-05,
+            "coinbase": 0.0,
+            "kraken": 0.00248041016258804
+          }
+        },
+        "liquidity_vs_zero": {
+          "all_in_range": {
+            "lower": 0.03983847199200297,
+            "n": 3276,
+            "status": "bounded",
+            "upper": 0.0428856460451582
+          },
+          "common": {
+            "lower": 0.041402198171766845,
+            "n": 3233,
+            "status": "bounded",
+            "upper": 0.04140219817176685
+          },
+          "observed_endpoints": {
+            "lower": 0.041402198171766845,
+            "n": 3233,
+            "status": "bounded",
+            "upper": 0.04140219817176685
+          },
+          "partial": {
+            "lower": -0.07773191729117404,
+            "n": 43,
+            "status": "bounded",
+            "upper": 0.1544202268515359
+          },
+          "recovered": {
+            "lower": null,
+            "n": 0,
+            "status": "empty",
+            "upper": null
+          },
+          "width_by_missing_venue": {
+            "bitstamp": 2.059520106527875e-05,
+            "coinbase": 0.0,
+            "kraken": 0.0030265788520899488
+          }
+        },
+        "representation_prices": {
+          "all_in_range": {
+            "lower": -0.009590448993068325,
+            "n": 3276,
+            "status": "bounded",
+            "upper": -0.009118800301876165
+          },
+          "common": {
+            "lower": -0.009427495315262657,
+            "n": 3233,
+            "status": "bounded",
+            "upper": -0.009427495315262656
+          },
+          "observed_endpoints": {
+            "lower": -0.009427495315262657,
+            "n": 3233,
+            "status": "bounded",
+            "upper": -0.009427495315262656
+          },
+          "partial": {
+            "lower": -0.02184229179180604,
+            "n": 43,
+            "status": "bounded",
+            "upper": 0.014090757332508131
+          },
+          "recovered": {
+            "lower": null,
+            "n": 0,
+            "status": "empty",
+            "upper": null
+          },
+          "width_by_missing_venue": {
+            "bitstamp": 6.407970361392505e-06,
+            "coinbase": 0.0,
+            "kraken": 0.0004652407208307654
+          }
+        },
+        "representation_rich": {
+          "all_in_range": {
+            "lower": -0.01859023580365183,
+            "n": 3276,
+            "status": "bounded",
+            "upper": -0.017731702452662253
+          },
+          "common": {
+            "lower": -0.018302971930041635,
+            "n": 3233,
+            "status": "bounded",
+            "upper": -0.01830297193004163
+          },
+          "observed_endpoints": {
+            "lower": -0.018302971930041635,
+            "n": 3233,
+            "status": "bounded",
+            "upper": -0.01830297193004163
+          },
+          "partial": {
+            "lower": -0.04018847076601828,
+            "n": 43,
+            "status": "bounded",
+            "upper": 0.025219791044257
+          },
+          "recovered": {
+            "lower": null,
+            "n": 0,
+            "status": "empty",
+            "upper": null
+          },
+          "width_by_missing_venue": {
+            "bitstamp": 3.736378799715252e-05,
+            "coinbase": 0.0,
+            "kraken": 0.0008211695629924191
+          }
+        },
+        "tensor": {
+          "all_in_range": {
+            "lower": -0.0006625004382875704,
+            "n": 3276,
+            "status": "bounded",
+            "upper": -0.0002824320234778478
+          },
+          "common": {
+            "lower": -0.00047683354631507626,
+            "n": 3233,
+            "status": "bounded",
+            "upper": -0.0004768335463150762
+          },
+          "observed_endpoints": {
+            "lower": -0.00047683354631507626,
+            "n": 3233,
+            "status": "bounded",
+            "upper": -0.0004768335463150762
+          },
+          "partial": {
+            "lower": -0.014622060013800913,
+            "n": 43,
+            "status": "bounded",
+            "upper": 0.0143338499144933
+          },
+          "recovered": {
+            "lower": null,
+            "n": 0,
+            "status": "empty",
+            "upper": null
+          },
+          "width_by_missing_venue": {
+            "bitstamp": 8.691359864350545e-06,
+            "coinbase": 0.0,
+            "kraken": 0.000371377054945372
+          }
+        },
+        "trees": {
+          "all_in_range": {
+            "lower": 0.005126236887675518,
+            "n": 3276,
+            "status": "bounded",
+            "upper": 0.005769732923307433
+          },
+          "common": {
+            "lower": 0.005479672206498697,
+            "n": 3233,
+            "status": "bounded",
+            "upper": 0.005479672206498698
+          },
+          "observed_endpoints": {
+            "lower": 0.005479672206498697,
+            "n": 3233,
+            "status": "bounded",
+            "upper": 0.005479672206498698
+          },
+          "partial": {
+            "lower": -0.021447167432215985,
+            "n": 43,
+            "status": "bounded",
+            "upper": 0.02757825146848513
+          },
+          "recovered": {
+            "lower": null,
+            "n": 0,
+            "status": "empty",
+            "upper": null
+          },
+          "width_by_missing_venue": {
+            "bitstamp": 3.525734571291462e-05,
+            "coinbase": 0.0,
+            "kraken": 0.0006082386899189987
+          }
+        }
+      },
+      "in_range": 3276,
+      "missing": {
+        "bitstamp": 1,
+        "kraken": 42
+      },
+      "partial": 43,
+      "past_end": 1,
+      "predicted": 3277,
+      "recovered": 0,
+      "scheduled": 3600
+    },
+    "30": {
+      "common": 2338,
+      "gain_bp2": {
+        "combined": {
+          "all_in_range": {
+            "lower": -0.4815545718485965,
+            "n": 3247,
+            "status": "bounded",
+            "upper": -0.47132426930509663
+          },
+          "common": {
+            "lower": -0.778125761706909,
+            "n": 2338,
+            "status": "bounded",
+            "upper": -0.7781257617069088
+          },
+          "observed_endpoints": {
+            "lower": -0.5046368163833174,
+            "n": 3184,
+            "status": "bounded",
+            "upper": -0.5046368163833173
+          },
+          "partial": {
+            "lower": 0.6850147392395155,
+            "n": 63,
+            "status": "bounded",
+            "upper": 1.2122812846164035
+          },
+          "recovered": {
+            "lower": 0.2511754225842444,
+            "n": 846,
+            "status": "bounded",
+            "upper": 0.25117542258424447
+          },
+          "width_by_missing_venue": {
+            "bitstamp": 0.0003367958715325167,
+            "coinbase": 0.0,
+            "kraken": 0.009893506671967306
+          }
+        },
+        "data_advanced": {
+          "all_in_range": {
+            "lower": -2.3420576902386046,
+            "n": 3247,
+            "status": "bounded",
+            "upper": -2.322462304677922
+          },
+          "common": {
+            "lower": -2.922648686384678,
+            "n": 2338,
+            "status": "bounded",
+            "upper": -2.9226486863846777
+          },
+          "observed_endpoints": {
+            "lower": -2.401355111056419,
+            "n": 3184,
+            "status": "bounded",
+            "upper": -2.4013551110564184
+          },
+          "partial": {
+            "lower": 0.6548151333156792,
+            "n": 63,
+            "status": "bounded",
+            "upper": 1.664755084355938
+          },
+          "recovered": {
+            "lower": -0.9607116369222933,
+            "n": 846,
+            "status": "bounded",
+            "upper": -0.9607116369222932
+          },
+          "width_by_missing_venue": {
+            "bitstamp": 0.0017821972088983534,
+            "coinbase": 0.0,
+            "kraken": 0.017813188351784214
+          }
+        },
+        "data_simple": {
+          "all_in_range": {
+            "lower": -2.162664116086707,
+            "n": 3247,
+            "status": "bounded",
+            "upper": -2.141298699510512
+          },
+          "common": {
+            "lower": -2.580187608346704,
+            "n": 2338,
+            "status": "bounded",
+            "upper": -2.5801876083467037
+          },
+          "observed_endpoints": {
+            "lower": -2.1762367835733616,
+            "n": 3184,
+            "status": "bounded",
+            "upper": -2.176236783573361
+          },
+          "partial": {
+            "lower": -1.4767058100944985,
+            "n": 63,
+            "status": "bounded",
+            "upper": -0.3755390224293766
+          },
+          "recovered": {
+            "lower": -1.0598809581359208,
+            "n": 846,
+            "status": "bounded",
+            "upper": -1.0598809581359205
+          },
+          "width_by_missing_venue": {
+            "bitstamp": 0.0019263614153265177,
+            "coinbase": 0.0,
+            "kraken": 0.019439055160867715
+          }
+        },
+        "full_vs_imbalance": {
+          "all_in_range": {
+            "lower": -2.547350859569619,
+            "n": 3247,
+            "status": "bounded",
+            "upper": -2.5191229516333578
+          },
+          "common": {
+            "lower": -2.9749302419765877,
+            "n": 2338,
+            "status": "bounded",
+            "upper": -2.9749302419765873
+          },
+          "observed_endpoints": {
+            "lower": -2.591296995592614,
+            "n": 3184,
+            "status": "bounded",
+            "upper": -2.5912969955926135
+          },
+          "partial": {
+            "lower": -0.32632709612174066,
+            "n": 63,
+            "status": "bounded",
+            "upper": 1.1285303176725214
+          },
+          "recovered": {
+            "lower": -1.5310906953021532,
+            "n": 846,
+            "status": "bounded",
+            "upper": -1.531090695302153
+          },
+          "width_by_missing_venue": {
+            "bitstamp": 0.0023437239212683566,
+            "coinbase": 0.0,
+            "kraken": 0.02588418401499235
+          }
+        },
+        "full_vs_zero": {
+          "all_in_range": {
+            "lower": -2.5221189850715717,
+            "n": 3247,
+            "status": "bounded",
+            "upper": -2.497263300833711
+          },
+          "common": {
+            "lower": -3.119358663043679,
+            "n": 2338,
+            "status": "bounded",
+            "upper": -3.1193586630436787
+          },
+          "observed_endpoints": {
+            "lower": -2.57310898566243,
+            "n": 3184,
+            "status": "bounded",
+            "upper": -2.5731089856624294
+          },
+          "partial": {
+            "lower": 0.054899457488621024,
+            "n": 63,
+            "status": "bounded",
+            "upper": 1.3359535324145377
+          },
+          "recovered": {
+            "lower": -1.0634969930887175,
+            "n": 846,
+            "status": "bounded",
+            "upper": -1.0634969930887173
+          },
+          "width_by_missing_venue": {
+            "bitstamp": 0.0023223831971355786,
+            "coinbase": 0.0,
+            "kraken": 0.022533301040724832
+          }
+        },
+        "geometry": {
+          "all_in_range": {
+            "lower": -0.43828292312784606,
+            "n": 3247,
+            "status": "bounded",
+            "upper": -0.4290218406541397
+          },
+          "common": {
+            "lower": -0.6933259409767298,
+            "n": 2338,
+            "status": "bounded",
+            "upper": -0.6933259409767297
+          },
+          "observed_endpoints": {
+            "lower": -0.45763343657080374,
+            "n": 3184,
+            "status": "bounded",
+            "upper": -0.4576334365708037
+          },
+          "partial": {
+            "lower": 0.5396858832590934,
+            "n": 63,
+            "status": "bounded",
+            "upper": 1.0169991339277349
+          },
+          "recovered": {
+            "lower": 0.19372480846590467,
+            "n": 846,
+            "status": "bounded",
+            "upper": 0.1937248084659047
+          },
+          "width_by_missing_venue": {
+            "bitstamp": 0.0002685057787462451,
+            "coinbase": 0.0,
+            "kraken": 0.008992576694960067
+          }
+        },
+        "interaction": {
+          "all_in_range": {
+            "lower": -0.18603442377633936,
+            "n": 3247,
+            "status": "bounded",
+            "upper": -0.17452275554296795
+          },
+          "common": {
+            "lower": -0.3424610780379736,
+            "n": 2338,
+            "status": "bounded",
+            "upper": -0.34246107803797354
+          },
+          "observed_endpoints": {
+            "lower": -0.225118327483057,
+            "n": 3184,
+            "status": "bounded",
+            "upper": -0.22511832748305696
+          },
+          "partial": {
+            "lower": 1.7892536619726918,
+            "n": 63,
+            "status": "bounded",
+            "upper": 2.3825613882228005
+          },
+          "recovered": {
+            "lower": 0.09916932121362738,
+            "n": 846,
+            "status": "bounded",
+            "upper": 0.0991693212136274
+          },
+          "width_by_missing_venue": {
+            "bitstamp": 0.00028836283368145304,
+            "coinbase": 0.0,
+            "kraken": 0.011223305399689916
+          }
+        },
+        "liquidity": {
+          "all_in_range": {
+            "lower": -1.3422863531693923,
+            "n": 3247,
+            "status": "bounded",
+            "upper": -1.3258809909328315
+          },
+          "common": {
+            "lower": -1.4038925588832312,
+            "n": 2338,
+            "status": "bounded",
+            "upper": -1.403892558883231
+          },
+          "observed_endpoints": {
+            "lower": -1.3450447547562043,
+            "n": 3184,
+            "status": "bounded",
+            "upper": -1.345044754756204
+          },
+          "partial": {
+            "lower": -1.2028776126549485,
+            "n": 63,
+            "status": "bounded",
+            "upper": -0.3573504510341307
+          },
+          "recovered": {
+            "lower": -1.182413352807045,
+            "n": 846,
+            "status": "bounded",
+            "upper": -1.1824133528070448
+          },
+          "width_by_missing_venue": {
+            "bitstamp": 0.0010398358760479284,
+            "coinbase": 0.0,
+            "kraken": 0.015365526360512438
+          }
+        },
+        "liquidity_vs_imbalance": {
+          "all_in_range": {
+            "lower": -1.4459030995785294,
+            "n": 3247,
+            "status": "bounded",
+            "upper": -1.4263104224590375
+          },
+          "common": {
+            "lower": -1.18592314960631,
+            "n": 2338,
+            "status": "bounded",
+            "upper": -1.1859231496063098
+          },
+          "observed_endpoints": {
+            "lower": -1.4439591857586567,
+            "n": 3184,
+            "status": "bounded",
+            "upper": -1.4439591857586564
+          },
+          "partial": {
+            "lower": -1.5441478869193908,
+            "n": 63,
+            "status": "bounded",
+            "upper": -0.5343475280782939
+          },
+          "recovered": {
+            "lower": -2.1570658672293264,
+            "n": 846,
+            "status": "bounded",
+            "upper": -2.157065867229326
+          },
+          "width_by_missing_venue": {
+            "bitstamp": 0.001299810617971032,
+            "coinbase": 0.0,
+            "kraken": 0.018292866501520528
+          }
+        },
+        "liquidity_vs_zero": {
+          "all_in_range": {
+            "lower": -1.42245035011271,
+            "n": 3247,
+            "status": "bounded",
+            "upper": -1.4026716466271625
+          },
+          "common": {
+            "lower": -1.3303515706734015,
+            "n": 2338,
+            "status": "bounded",
+            "upper": -1.3303515706734013
+          },
+          "observed_endpoints": {
+            "lower": -1.4257711758284723,
+            "n": 3184,
+            "status": "bounded",
+            "upper": -1.4257711758284721
+          },
+          "partial": {
+            "lower": -1.2546168726684577,
+            "n": 63,
+            "status": "bounded",
+            "upper": -0.23522877397684908
+          },
+          "recovered": {
+            "lower": -1.6894721650158908,
+            "n": 846,
+            "status": "bounded",
+            "upper": -1.6894721650158906
+          },
+          "width_by_missing_venue": {
+            "bitstamp": 0.001278469893838254,
+            "coinbase": 0.0,
+            "kraken": 0.018500233591708815
+          }
+        },
+        "representation_prices": {
+          "all_in_range": {
+            "lower": -0.5283901214520302,
+            "n": 3247,
+            "status": "bounded",
+            "upper": -0.5170720307684239
+          },
+          "common": {
+            "lower": -0.6299143505438456,
+            "n": 2338,
+            "status": "bounded",
+            "upper": -0.6299143505438455
+          },
+          "observed_endpoints": {
+            "lower": -0.5163323431689016,
+            "n": 3184,
+            "status": "bounded",
+            "upper": -0.5163323431689015
+          },
+          "partial": {
+            "lower": -1.1377864080152258,
+            "n": 63,
+            "status": "bounded",
+            "upper": -0.5544556072268253
+          },
+          "recovered": {
+            "lower": -0.2024378594305813,
+            "n": 846,
+            "status": "bounded",
+            "upper": -0.20243785943058126
+          },
+          "width_by_missing_venue": {
+            "bitstamp": 0.0008021015336074138,
+            "coinbase": 0.0,
+            "kraken": 0.010515989149998751
+          }
+        },
+        "representation_rich": {
+          "all_in_range": {
+            "lower": -0.7087524985450966,
+            "n": 3247,
+            "status": "bounded",
+            "upper": -0.6972668329946647
+          },
+          "common": {
+            "lower": -0.9723754285818191,
+            "n": 2338,
+            "status": "bounded",
+            "upper": -0.972375428581819
+          },
+          "observed_endpoints": {
+            "lower": -0.7414506706519586,
+            "n": 3184,
+            "status": "bounded",
+            "upper": -0.7414506706519585
+          },
+          "partial": {
+            "lower": 0.9438027393636111,
+            "n": 63,
+            "status": "bounded",
+            "upper": 1.5357702955898302
+          },
+          "recovered": {
+            "lower": -0.1032685382169539,
+            "n": 846,
+            "status": "bounded",
+            "upper": -0.10326853821695389
+          },
+          "width_by_missing_venue": {
+            "bitstamp": 0.0005137386999259609,
+            "coinbase": 0.0,
+            "kraken": 0.010971926850505758
+          }
+        },
+        "tensor": {
+          "all_in_range": {
+            "lower": -0.08637191429954716,
+            "n": 3247,
+            "status": "bounded",
+            "upper": -0.08310108095656701
+          },
+          "common": {
+            "lower": -0.1221558180841103,
+            "n": 2338,
+            "status": "bounded",
+            "upper": -0.12215581808411029
+          },
+          "observed_endpoints": {
+            "lower": -0.0876807210259752,
+            "n": 3184,
+            "status": "bounded",
+            "upper": -0.08768072102597518
+          },
+          "partial": {
+            "lower": -0.020225237840072654,
+            "n": 63,
+            "status": "bounded",
+            "upper": 0.14835247429733178
+          },
+          "recovered": {
+            "lower": 0.007594428999934813,
+            "n": 846,
+            "status": "bounded",
+            "upper": 0.007594428999934814
+          },
+          "width_by_missing_venue": {
+            "bitstamp": 4.6936825815504995e-05,
+            "coinbase": 0.0,
+            "kraken": 0.003223896517164624
+          }
+        },
+        "trees": {
+          "all_in_range": {
+            "lower": 0.30585826113873926,
+            "n": 3247,
+            "status": "bounded",
+            "upper": 0.31464264600977676
+          },
+          "common": {
+            "lower": 0.09951048944276081,
+            "n": 2338,
+            "status": "bounded",
+            "upper": 0.09951048944276082
+          },
+          "observed_endpoints": {
+            "lower": 0.30660292585550913,
+            "n": 3184,
+            "status": "bounded",
+            "upper": 0.3066029258555092
+          },
+          "partial": {
+            "lower": 0.26822314275468967,
+            "n": 63,
+            "status": "bounded",
+            "upper": 0.7209675503143474
+          },
+          "recovered": {
+            "lower": 0.8789222123011422,
+            "n": 846,
+            "status": "bounded",
+            "upper": 0.8789222123011423
+          },
+          "width_by_missing_venue": {
+            "bitstamp": 0.00011478071637622356,
+            "coinbase": 0.0,
+            "kraken": 0.008669604154661175
+          }
+        }
+      },
+      "in_range": 3247,
+      "missing": {
+        "bitstamp": 2,
+        "kraken": 61
+      },
+      "partial": 63,
+      "past_end": 30,
+      "predicted": 3277,
+      "recovered": 846,
+      "scheduled": 3600
+    },
+    "5": {
+      "common": 3073,
+      "gain_bp2": {
+        "combined": {
+          "all_in_range": {
+            "lower": -0.08769753914366718,
+            "n": 3272,
+            "status": "bounded",
+            "upper": -0.08592307971994209
+          },
+          "common": {
+            "lower": -0.08800286053001731,
+            "n": 3073,
+            "status": "bounded",
+            "upper": -0.0880028605300173
+          },
+          "observed_endpoints": {
+            "lower": -0.08615058922000286,
+            "n": 3224,
+            "status": "bounded",
+            "upper": -0.08615058922000285
+          },
+          "partial": {
+            "lower": -0.19160100901645344,
+            "n": 48,
+            "status": "bounded",
+            "upper": -0.07064202496586137
+          },
+          "recovered": {
+            "lower": -0.04845502805659642,
+            "n": 151,
+            "status": "bounded",
+            "upper": -0.04845502805659641
+          },
+          "width_by_missing_venue": {
+            "bitstamp": 6.956558184191557e-05,
+            "coinbase": 0.0,
+            "kraken": 0.001704893841883151
+          }
+        },
+        "data_advanced": {
+          "all_in_range": {
+            "lower": -0.14446266179794642,
+            "n": 3272,
+            "status": "bounded",
+            "upper": -0.140000160739593
+          },
+          "common": {
+            "lower": -0.1384532827811363,
+            "n": 3073,
+            "status": "bounded",
+            "upper": -0.13845328278113628
+          },
+          "observed_endpoints": {
+            "lower": -0.13925182735633998,
+            "n": 3224,
+            "status": "bounded",
+            "upper": -0.13925182735633995
+          },
+          "partial": {
+            "lower": -0.4944570417925117,
+            "n": 48,
+            "status": "bounded",
+            "upper": -0.19026321964809018
+          },
+          "recovered": {
+            "lower": -0.15550300271793518,
+            "n": 151,
+            "status": "bounded",
+            "upper": -0.15550300271793516
+          },
+          "width_by_missing_venue": {
+            "bitstamp": 0.00020091176315217615,
+            "coinbase": 0.0,
+            "kraken": 0.004261589295201196
+          }
+        },
+        "data_simple": {
+          "all_in_range": {
+            "lower": -0.12025247084375319,
+            "n": 3272,
+            "status": "bounded",
+            "upper": -0.11576337037398676
+          },
+          "common": {
+            "lower": -0.11166225874254374,
+            "n": 3073,
+            "status": "bounded",
+            "upper": -0.11166225874254372
+          },
+          "observed_endpoints": {
+            "lower": -0.11487193657012534,
+            "n": 3224,
+            "status": "bounded",
+            "upper": -0.11487193657012533
+          },
+          "partial": {
+            "lower": -0.48164502288909056,
+            "n": 48,
+            "status": "bounded",
+            "upper": -0.17563800753334613
+          },
+          "recovered": {
+            "lower": -0.18019206878309413,
+            "n": 151,
+            "status": "bounded",
+            "upper": -0.1801920687830941
+          },
+          "width_by_missing_venue": {
+            "bitstamp": 0.00012563009637686707,
+            "coinbase": 0.0,
+            "kraken": 0.004363470373389554
+          }
+        },
+        "full_vs_imbalance": {
+          "all_in_range": {
+            "lower": -0.2731600300844274,
+            "n": 3272,
+            "status": "bounded",
+            "upper": -0.2680418114908529
+          },
+          "common": {
+            "lower": -0.2664710811328706,
+            "n": 3073,
+            "status": "bounded",
+            "upper": -0.26647108113287055
+          },
+          "observed_endpoints": {
+            "lower": -0.2681296579890656,
+            "n": 3224,
+            "status": "bounded",
+            "upper": -0.2681296579890655
+          },
+          "partial": {
+            "lower": -0.6110333558228986,
+            "n": 48,
+            "status": "bounded",
+            "upper": -0.26214145502757097
+          },
+          "recovered": {
+            "lower": -0.30188334460553673,
+            "n": 151,
+            "status": "bounded",
+            "upper": -0.3018833446055367
+          },
+          "width_by_missing_venue": {
+            "bitstamp": 0.0002482259229664565,
+            "coinbase": 0.0,
+            "kraken": 0.004869992670608032
+          }
+        },
+        "full_vs_zero": {
+          "all_in_range": {
+            "lower": -0.17800562619176227,
+            "n": 3272,
+            "status": "bounded",
+            "upper": -0.17025789515903855
+          },
+          "common": {
+            "lower": -0.16583027659459523,
+            "n": 3073,
+            "status": "bounded",
+            "upper": -0.1658302765945952
+          },
+          "observed_endpoints": {
+            "lower": -0.17108437984867111,
+            "n": 3224,
+            "status": "bounded",
+            "upper": -0.1710843798486711
+          },
+          "partial": {
+            "lower": -0.6428826722360529,
+            "n": 48,
+            "status": "bounded",
+            "upper": -0.11474567350538722
+          },
+          "recovered": {
+            "lower": -0.2780106003769834,
+            "n": 151,
+            "status": "bounded",
+            "upper": -0.27801060037698333
+          },
+          "width_by_missing_venue": {
+            "bitstamp": 0.0003279899249202835,
+            "coinbase": 0.0,
+            "kraken": 0.007419741107803417
+          }
+        },
+        "geometry": {
+          "all_in_range": {
+            "lower": -0.07693025162344641,
+            "n": 3272,
+            "status": "bounded",
+            "upper": -0.0752809736762245
+          },
+          "common": {
+            "lower": -0.07731614910625226,
+            "n": 3073,
+            "status": "bounded",
+            "upper": -0.07731614910625224
+          },
+          "observed_endpoints": {
+            "lower": -0.07565308890365403,
+            "n": 3224,
+            "status": "bounded",
+            "upper": -0.07565308890365402
+          },
+          "partial": {
+            "lower": -0.16271301430283439,
+            "n": 48,
+            "status": "bounded",
+            "upper": -0.05028723423387441
+          },
+          "recovered": {
+            "lower": -0.0418081617342214,
+            "n": 151,
+            "status": "bounded",
+            "upper": -0.041808161734221395
+          },
+          "width_by_missing_venue": {
+            "bitstamp": 3.0644865786240315e-05,
+            "coinbase": 0.0,
+            "kraken": 0.0016186330814356663
+          }
+        },
+        "interaction": {
+          "all_in_range": {
+            "lower": -0.024993829954791612,
+            "n": 3272,
+            "status": "bounded",
+            "upper": -0.02345315136500787
+          },
+          "common": {
+            "lower": -0.026791024038592577,
+            "n": 3073,
+            "status": "bounded",
+            "upper": -0.026791024038592574
+          },
+          "observed_endpoints": {
+            "lower": -0.024379890786214636,
+            "n": 3224,
+            "status": "bounded",
+            "upper": -0.024379890786214633
+          },
+          "partial": {
+            "lower": -0.06623007744421176,
+            "n": 48,
+            "status": "bounded",
+            "upper": 0.03879284642604656
+          },
+          "recovered": {
+            "lower": 0.024689066065158947,
+            "n": 151,
+            "status": "bounded",
+            "upper": 0.02468906606515895
+          },
+          "width_by_missing_venue": {
+            "bitstamp": 7.528166677530909e-05,
+            "coinbase": 0.0,
+            "kraken": 0.0014653969230084315
+          }
+        },
+        "liquidity": {
+          "all_in_range": {
+            "lower": 0.017987329282200586,
+            "n": 3272,
+            "status": "bounded",
+            "upper": 0.02120658172561343
+          },
+          "common": {
+            "lower": 0.027319225220669038,
+            "n": 3073,
+            "status": "bounded",
+            "upper": 0.02731922522066904
+          },
+          "observed_endpoints": {
+            "lower": 0.022764939349752187,
+            "n": 3224,
+            "status": "bounded",
+            "upper": 0.02276493934975219
+          },
+          "partial": {
+            "lower": -0.3029088135883487,
+            "n": 48,
+            "status": "bounded",
+            "upper": -0.08346310536237318
+          },
+          "recovered": {
+            "lower": -0.06991930224844306,
+            "n": 151,
+            "status": "bounded",
+            "upper": -0.06991930224844305
+          },
+          "width_by_missing_venue": {
+            "bitstamp": 0.00011427118060451363,
+            "coinbase": 0.0,
+            "kraken": 0.003104981262808329
+          }
+        },
+        "liquidity_vs_imbalance": {
+          "all_in_range": {
+            "lower": -0.06808109526370133,
+            "n": 3272,
+            "status": "bounded",
+            "upper": -0.06444430970247096
+          },
+          "common": {
+            "lower": -0.06142961006419869,
+            "n": 3073,
+            "status": "bounded",
+            "upper": -0.061429610064198684
+          },
+          "observed_endpoints": {
+            "lower": -0.06444538572097151,
+            "n": 3224,
+            "status": "bounded",
+            "upper": -0.0644453857209715
+          },
+          "partial": {
+            "lower": -0.3122795862170547,
+            "n": 48,
+            "status": "bounded",
+            "upper": -0.06437203712651865
+          },
+          "recovered": {
+            "lower": -0.12581941613993097,
+            "n": 151,
+            "status": "bounded",
+            "upper": -0.12581941613993095
+          },
+          "width_by_missing_venue": {
+            "bitstamp": 9.240604851233397e-05,
+            "coinbase": 0.0,
+            "kraken": 0.003544379512718023
+          }
+        },
+        "liquidity_vs_zero": {
+          "all_in_range": {
+            "lower": 0.027413661774628114,
+            "n": 3272,
+            "status": "bounded",
+            "upper": 0.032999253483679006
+          },
+          "common": {
+            "lower": 0.03921119447407664,
+            "n": 3073,
+            "status": "bounded",
+            "upper": 0.039211194474076644
+          },
+          "observed_endpoints": {
+            "lower": 0.03259989241942292,
+            "n": 3224,
+            "status": "bounded",
+            "upper": 0.032599892419422925
+          },
+          "partial": {
+            "lower": -0.3209281632007564,
+            "n": 48,
+            "status": "bounded",
+            "upper": 0.05982300496621256
+          },
+          "recovered": {
+            "lower": -0.10194667191137766,
+            "n": 151,
+            "status": "bounded",
+            "upper": -0.10194667191137764
+          },
+          "width_by_missing_venue": {
+            "bitstamp": 4.292606680457531e-05,
+            "coinbase": 0.0,
+            "kraken": 0.005542665642246314
+          }
+        },
+        "representation_prices": {
+          "all_in_range": {
+            "lower": -0.05771930970688971,
+            "n": 3272,
+            "status": "bounded",
+            "upper": -0.05548134833449933
+          },
+          "common": {
+            "lower": -0.05666395889277524,
+            "n": 3073,
+            "status": "bounded",
+            "upper": -0.056663958892775236
+          },
+          "observed_endpoints": {
+            "lower": -0.056462068698997614,
+            "n": 3224,
+            "status": "bounded",
+            "upper": -0.05646206869899761
+          },
+          "partial": {
+            "lower": -0.14216399740364252,
+            "n": 48,
+            "status": "bounded",
+            "upper": 0.010390369480968203
+          },
+          "recovered": {
+            "lower": -0.052353402702450154,
+            "n": 151,
+            "status": "bounded",
+            "upper": -0.05235340270245015
+          },
+          "width_by_missing_venue": {
+            "bitstamp": 0.000303103659877054,
+            "coinbase": 0.0,
+            "kraken": 0.0019348577125133234
+          }
+        },
+        "representation_rich": {
+          "all_in_range": {
+            "lower": -0.08224607439488031,
+            "n": 3272,
+            "status": "bounded",
+            "upper": -0.07940156496630821
+          },
+          "common": {
+            "lower": -0.08345498293136783,
+            "n": 3073,
+            "status": "bounded",
+            "upper": -0.08345498293136781
+          },
+          "observed_endpoints": {
+            "lower": -0.08084195948521225,
+            "n": 3224,
+            "status": "bounded",
+            "upper": -0.08084195948521224
+          },
+          "partial": {
+            "lower": -0.17655579249425196,
+            "n": 48,
+            "status": "bounded",
+            "upper": 0.01734493355341244
+          },
+          "recovered": {
+            "lower": -0.027664336637291207,
+            "n": 151,
+            "status": "bounded",
+            "upper": -0.027664336637291204
+          },
+          "width_by_missing_venue": {
+            "bitstamp": 0.00022782199310174487,
+            "coinbase": 0.0,
+            "kraken": 0.002616687435470349
+          }
+        },
+        "tensor": {
+          "all_in_range": {
+            "lower": -0.009815209738467988,
+            "n": 3272,
+            "status": "bounded",
+            "upper": -0.009052522397524304
+          },
+          "common": {
+            "lower": -0.009767875963679958,
+            "n": 3073,
+            "status": "bounded",
+            "upper": -0.009767875963679956
+          },
+          "observed_endpoints": {
+            "lower": -0.009151543537694574,
+            "n": 3224,
+            "status": "bounded",
+            "upper": -0.009151543537694573
+          },
+          "partial": {
+            "lower": -0.054391456223748955,
+            "n": 48,
+            "status": "bounded",
+            "upper": -0.002401602482754557
+          },
+          "recovered": {
+            "lower": 0.0033914335818622464,
+            "n": 151,
+            "status": "bounded",
+            "upper": 0.003391433581862247
+          },
+          "width_by_missing_venue": {
+            "bitstamp": 3.3971654581409533e-05,
+            "coinbase": 0.0,
+            "kraken": 0.0007287156863622736
+          }
+        },
+        "trees": {
+          "all_in_range": {
+            "lower": 0.0003237833403316161,
+            "n": 3272,
+            "status": "bounded",
+            "upper": 0.0025136067062091452
+          },
+          "common": {
+            "lower": -0.0007019345303513889,
+            "n": 3073,
+            "status": "bounded",
+            "upper": -0.0007019345303513888
+          },
+          "observed_endpoints": {
+            "lower": 0.0013485427063972086,
+            "n": 3224,
+            "status": "bounded",
+            "upper": 0.0013485427063972088
+          },
+          "partial": {
+            "lower": -0.0685058874137407,
+            "n": 48,
+            "status": "bounded",
+            "upper": 0.08076707202691087
+          },
+          "recovered": {
+            "lower": 0.04307779137214847,
+            "n": 151,
+            "status": "bounded",
+            "upper": 0.043077791372148476
+          },
+          "width_by_missing_venue": {
+            "bitstamp": 6.495010970480127e-05,
+            "coinbase": 0.0,
+            "kraken": 0.0021248732561727278
+          }
+        }
+      },
+      "in_range": 3272,
+      "missing": {
+        "bitstamp": 2,
+        "kraken": 46
+      },
+      "partial": 48,
+      "past_end": 5,
+      "predicted": 3277,
+      "recovered": 151,
+      "scheduled": 3600
+    }
+  },
+  "loss_differences": {
+    "combined": [
+      [
+        "linear",
+        "gte"
+      ]
+    ],
+    "data_advanced": [
+      [
+        "B",
+        "D"
+      ]
+    ],
+    "data_simple": [
+      [
+        "A",
+        "C"
+      ]
+    ],
+    "full_vs_imbalance": [
+      [
+        "imbalance",
+        "gte"
+      ]
+    ],
+    "full_vs_zero": [
+      [
+        "zero",
+        "gte"
+      ]
+    ],
+    "geometry": [
+      [
+        "tensor",
+        "gte"
+      ]
+    ],
+    "interaction": [
+      [
+        "C",
+        "D"
+      ],
+      [
+        "B",
+        "A"
+      ]
+    ],
+    "liquidity": [
+      [
+        "A",
+        "prices_depth"
+      ]
+    ],
+    "liquidity_vs_imbalance": [
+      [
+        "imbalance",
+        "prices_depth"
+      ]
+    ],
+    "liquidity_vs_zero": [
+      [
+        "zero",
+        "prices_depth"
+      ]
+    ],
+    "representation_prices": [
+      [
+        "A",
+        "B"
+      ]
+    ],
+    "representation_rich": [
+      [
+        "C",
+        "D"
+      ]
+    ],
+    "tensor": [
+      [
+        "geometry",
+        "gte"
+      ]
+    ],
+    "trees": [
+      [
+        "boost",
+        "boost_gte"
+      ]
+    ]
+  },
+  "run": "first",
+  "schema": 1,
+  "scope": "Development only. Endpoint sensitivity of fixed paired forecasts, no inference or trading test.",
+  "seal_sha256": "27d6c56c60ea6b2f8cddb84449778055af7d28537725bbf1b031b32226793fe2"
+}

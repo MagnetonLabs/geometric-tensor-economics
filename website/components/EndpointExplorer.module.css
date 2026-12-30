@@ -1,0 +1,152 @@
+.controls {
+  display: flex;
+  align-items: flex-end;
+  gap: 18px 30px;
+  flex-wrap: wrap;
+  margin: 24px 0 16px;
+}
+.comparison {
+  display: grid;
+  gap: 7px;
+  flex: 1 1 330px;
+  min-width: 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+.comparison select {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #55615a;
+  border-radius: 5px;
+  padding: 10px;
+  line-height: 1.4;
+  color: var(--text);
+  background-color: var(--surface);
+  cursor: pointer;
+}
+.plot {
+  border: var(--border);
+  background: var(--surface);
+  border-radius: 8px;
+  padding: var(--pad);
+  margin-bottom: 18px;
+}
+.plot figcaption,
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+}
+.plot figcaption {
+  color: var(--soft);
+  font-size: 14px;
+  padding-bottom: 18px;
+}
+.row {
+  display: grid;
+  grid-template-columns: minmax(174px, 1fr) 1.6fr 26ch;
+  padding: 18px 0;
+  border-top: var(--border);
+}
+.plot small {
+  display: block;
+  color: var(--muted);
+  font: 400 12px/1.55 var(--mono);
+}
+.axis {
+  position: relative;
+  height: 2px;
+  background: #525b54;
+}
+.zero {
+  position: absolute;
+  top: -20px;
+  height: 42px;
+  border-left: 1px dashed var(--muted);
+}
+.range,
+.point {
+  position: absolute;
+  top: 50%;
+  background: var(--teal);
+}
+.point {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+.range {
+  height: 9px;
+  min-width: 1px;
+  background: var(--accent);
+  transform: translateY(-50%);
+}
+.range::before,
+.range::after {
+  content: "";
+  display: block;
+  position: absolute;
+  inset: -3px auto -3px 0;
+  width: 2px;
+  background: inherit;
+}
+.range::after {
+  inset-inline: auto 0;
+}
+.row strong {
+  text-align: right;
+  color: var(--teal);
+  font: 500 14px/1.6 var(--mono);
+}
+.row:last-of-type strong {
+  color: var(--accent);
+}
+.plot p {
+  padding-top: 16px;
+  border-top: var(--border);
+  font-size: 14px;
+}
+.plot p b {
+  color: var(--text);
+}
+@media (max-width: 810px) {
+  .row {
+    grid-template-columns: 1fr auto;
+    gap: 16px;
+  }
+  .axis {
+    grid-column: 1/-1;
+    grid-row: 2;
+    margin: 5px 0 10px;
+  }
+  .zero {
+    height: 26px;
+    top: -12px;
+  }
+}
+@media (max-width: 540px) {
+  .row {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .row strong {
+    text-align: left;
+  }
+  .axis {
+    grid-row: 3;
+  }
+  .controls [role="group"] {
+    width: 100%;
+  }
+  .controls button {
+    padding: 10px 7px;
+    flex: 1 0 auto;
+    font-size: 13px;
+  }
+  .comparison select {
+    font-size: 13px;
+  }
+}

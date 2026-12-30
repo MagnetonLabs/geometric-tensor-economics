@@ -3,6 +3,7 @@ import { ArrowUpRight, ArrowRight } from "lucide-react";
 import { meta, paperUrl, repo } from "../../lib/site";
 import revision from "../../generated/revision.json";
 import InformationExplorer from "../../components/InformationExplorer";
+import EndpointExplorer from "../../components/EndpointExplorer";
 import QualityExplorer, {
   type Quality,
 } from "../../components/QualityExplorer";
@@ -83,6 +84,7 @@ export default function Information() {
       </header>
       <InformationExplorer bundle={bundle} />
       {bundle.quality && <QualityExplorer evidence={bundle.quality} />}
+      {bundle.quality && <EndpointExplorer data={bundle.quality.endpoints} />}
       <section className={s.references} aria-labelledby="resources">
         <h2 id="resources">Trace the evidence</h2>
         <nav aria-label="Evidence and protocols">
@@ -118,6 +120,12 @@ export default function Information() {
           )}
           <a href={guide + "docs/information-quality.md"}>
             Information quality report <ArrowUpRight aria-hidden />
+          </a>
+          <a href={guide + "docs/liquidity-service.md"}>
+            Missed forecasts and uptime <ArrowUpRight aria-hidden />
+          </a>
+          <a href={guide + "docs/decision-time.md"}>
+            Local processing time <ArrowUpRight aria-hidden />
           </a>
           <a href={guide + "docs/information-plan.md"}>
             What to collect next <ArrowUpRight aria-hidden />

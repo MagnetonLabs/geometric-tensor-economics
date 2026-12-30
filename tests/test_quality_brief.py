@@ -9,13 +9,19 @@ from experiments import quality_brief as q
 
 FILES = {
     q.PATHS: ["report", "deadlines"],
-    q.DEV: ["seal", "development", "development-measurement", "development-clock"],
+    q.DEV: [
+        "seal",
+        "development",
+        "development-measurement",
+        "development-clock",
+        "development-bounds",
+    ],
 }
 
 
 @pytest.fixture
 def root(tmp_path):
-    # Only the six listed, immutable public documents. Never copy recording folders.
+    # Only the listed aggregate documents. Never copy recording folders.
     for directory, stems in FILES.items():
         (tmp_path / directory).mkdir(parents=True)
         for stem in stems:
@@ -63,6 +69,23 @@ def test_consistent_physical_partitions(root):
 @pytest.mark.parametrize(
     ("path", "field"),
     [
+        ("development-bounds", "horizons.5.partial"),
+        ("development-bounds", "horizons.5.missing.kraken"),
+        (
+            "development-bounds",
+            "horizons.30.gain_bp2.data_simple.observed_endpoints.upper",
+        ),
+        ("development-bounds", "horizons.1.gain_bp2.geometry.common.lower"),
+        ("development-bounds", "horizons.1.gain_bp2.tensor.recovered.n"),
+        ("development-bounds", "horizons.5.gain_bp2.interaction.all_in_range.upper"),
+        (
+            "development-bounds",
+            "horizons.5.gain_bp2.liquidity.width_by_missing_venue.coinbase",
+        ),
+        (
+            "development-bounds",
+            "horizons.5.gain_bp2.liquidity.width_by_missing_venue.kraken",
+        ),
         ("development-clock", "coinbase.5.interrupted_peers_only.n"),
         ("development-clock", "coinbase.1.interrupted_peers_only.down"),
         ("development-clock", "coinbase.30.coinbase_observable.mse_bp2.A"),
@@ -90,6 +113,23 @@ def test_altered_aggregates_rejected(root, path, field):
     part[k] += 1
     file.write_text(json.dumps(data))
     with pytest.raises(ValueError):
+        q.brief(root)
+
+
+def test_median_pair_definitions_and_partial_rows(root):
+    from experiments import median_bounds as b
+
+    pairs = q.median_summary.CONTRASTS
+    assert pairs == json.loads(json.dumps(b.PAIRS))
+    report = q.brief(root)
+    for item in report["endpoints"].values():
+        assert item["n"] == item["observed"] + item["partial"]
+        assert len(item["comparisons"]) == len(pairs)
+    path = root / q.DEV / "development-bounds.json"
+    data = json.loads(path.read_text())
+    data["loss_differences"]["interaction"][1].reverse()
+    path.write_text(json.dumps(data))
+    with pytest.raises(ValueError, match="interaction"):
         q.brief(root)
 
 

@@ -8,6 +8,7 @@ import json
 import math
 from pathlib import Path
 
+from experiments import median_summary
 from experiments import public_check as check
 
 DEV = Path("benchmarks/v2/first")
@@ -186,12 +187,20 @@ def brief(root=check.ROOT, *, expected_seal_sha256=None):
                 dev["pooled"]["coinbase"][h],
                 reference["validation"]["horizons"][h],
             )
+    with check._section("Median endpoints"):
+        endpoints = median_summary.project(
+            check._read(root, DEV, "development-bounds"),
+            check._digest(seal),
+            dev,
+            reference,
+        )
     with check._section("Delivery"):
         timing = _delivery(
             check._read(root, PATHS, "report"), check._read(root, PATHS, "deadlines")
         )
     return dict(
-        scope="Two descriptive controls only. Neither is an evaluation period.",
+        scope="Descriptive controls only. No evaluation period is included.",
+        endpoints=endpoints,
         selection=cohorts,
         delivery=timing,
     )

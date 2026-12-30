@@ -124,6 +124,83 @@ async function checkMeasurement(page, width) {
   }
   await deadline.getByRole("button", { name: "1 sec", exact: true }).click();
 }
+async function checkEndpoints(page, width) {
+  const section = page.locator("#missing-quotes");
+  assert.equal(await section.count(), Number(!!bundle.quality));
+  if (!bundle.quality) return;
+  const rows = bundle.quality.endpoints;
+  const picker = section.getByRole("combobox", { name: "Forecast comparison" });
+  assert.deepEqual(
+    (
+      await picker
+        .locator("option")
+        .evaluateAll((els) => els.map((e) => e.value))
+    ).sort(),
+    Object.keys(rows["5"].comparisons).sort(),
+  );
+  const fmt = (x) =>
+    (x < 0 ? "−" : x > 0 ? "+" : "") +
+    (x && Math.abs(x) < 0.000005
+      ? Math.abs(x).toExponential(2)
+      : Math.abs(x).toFixed(5));
+  const clock = section.getByRole("group", { name: "Median endpoint horizon" });
+  for (const h of ["1", "30", "5"]) {
+    await clock
+      .getByRole("button", {
+        name: h + (h === "1" ? " second" : " seconds"),
+        exact: true,
+      })
+      .click();
+    const row = rows[h];
+    const keys =
+      width === 1440 || width === 375
+        ? Object.keys(row.comparisons)
+        : ["data_simple", "interaction", "liquidity", "trees"];
+    for (const key of keys) {
+      await picker.selectOption(key);
+      const selected = section.locator(
+        'figure[data-endpoint-comparison="' +
+          key +
+          '"][data-seconds="' +
+          h +
+          '"]',
+      );
+      await selected.waitFor();
+      const { common, observed, lower, upper } = row.comparisons[key];
+      assert.deepEqual(await selected.locator("strong").allTextContents(), [
+        fmt(common),
+        fmt(observed),
+        fmt(lower) + " to " + fmt(upper),
+      ]);
+      assert.deepEqual(
+        await selected.locator("div small").allTextContents(),
+        [row.common, row.observed, row.n].map(
+          (n) => n.toLocaleString("en-US") + " forecasts",
+        ),
+      );
+      const reversed = (lower > 0 && common < 0) || (upper < 0 && common > 0);
+      assert.equal(
+        (await selected.locator("p b").textContent()).includes("sign reverses"),
+        reversed,
+      );
+      assert.ok(
+        (await page.evaluate(() => document.documentElement.scrollWidth)) <=
+          width,
+      );
+      if (
+        dump &&
+        h === "5" &&
+        (key === "trees" || key === "liquidity") &&
+        (width === 1440 || width === 375)
+      ) {
+        await section.screenshot({
+          path: dump + "/endpoint-" + key + "-" + width + ".png",
+        });
+      }
+    }
+  }
+  await picker.selectOption("liquidity");
+}
 async function checkInformation(page, width) {
   const selector = page.getByRole("group", {
     name: "Choose an evaluation period",
@@ -144,6 +221,12 @@ async function checkInformation(page, width) {
     await page.locator("#window-comparison").count(),
     Number(Boolean(bundle.comparison)),
   );
+  // Reserved for the five cross-window tests, even when only the
+  // development diagnostic is present on this page.
+  assert.equal(
+    await page.locator("[data-comparison]").count(),
+    bundle.comparison ? 5 : 0,
+  );
   if (bundle.comparison) {
     const labels = {
       positive: "Repeated positive",
@@ -151,10 +234,11 @@ async function checkInformation(page, width) {
       reversed: "Reversed",
       unresolved: "Unresolved",
     };
-    const rows = page.locator("[data-comparison]");
+    const group = page.locator('section[aria-labelledby="window-comparison"]');
+    const rows = group.locator("[data-comparison]");
     assert.equal(await rows.count(), 5);
     for (const [key, sign] of Object.entries(bundle.comparison.signs)) {
-      const row = page.locator('[data-comparison="' + key + '"]');
+      const row = group.locator('[data-comparison="' + key + '"]');
       assert.equal(
         await row.locator("[data-repeated]").textContent(),
         labels[sign],
@@ -512,12 +596,20 @@ try {
           .getByRole("heading", { name: "leader_limit", exact: true })
           .waitFor();
         await page.getByText("1 theorem", { exact: true }).waitFor();
+        await page
+          .getByRole("searchbox")
+          .fill("GTE.MedianBounds.aggregate_width");
+        await page
+          .getByRole("heading", { name: "aggregate_width", exact: true })
+          .waitFor();
+        await page.getByText("1 theorem", { exact: true }).waitFor();
         await page.getByRole("searchbox").fill("log(9)/3");
         await page
           .getByRole("heading", { name: "leader_limit", exact: true })
           .waitFor();
       } else if (route === "/information/") {
         await checkMeasurement(page, width);
+        await checkEndpoints(page, width);
         await checkInformation(page, width);
       } else if (route === "/sources/") {
         const search = page.getByRole("searchbox");

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { repo } from "../lib/site";
+import type { Endpoints } from "./EndpointExplorer";
 import s from "./InformationExplorer.module.css";
 import q from "./QualityExplorer.module.css";
 
@@ -20,6 +21,7 @@ type Arrival = {
 };
 
 export type Quality = {
+  endpoints: Endpoints;
   selection: Record<string, Record<string, Group>>;
   delivery: {
     cohorts: Record<string, Record<string, Arrival>>;
@@ -89,8 +91,8 @@ export default function QualityExplorer({ evidence }: { evidence: Quality }) {
           <div className={s.kicker}>01 · Development sample</div>
           <h3>Which moves get counted?</h3>
           <p>
-            Compare Coinbase moves when both other books passed the checks,
-            when one failed and across all observable Coinbase paths.
+            Compare Coinbase moves when both other books passed the checks, when
+            one failed and across all observable Coinbase paths.
           </p>
           <div
             className={s.options}

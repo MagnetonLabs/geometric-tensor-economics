@@ -1,0 +1,72 @@
+{
+  "arch": "arm64",
+  "budget_ms": 250.0,
+  "clock": "perf_counter_ns",
+  "cpu": "Apple M5 Max",
+  "deployment_latency_measured": false,
+  "development_result_sha256": "5f256ad5a1b350d99ab173cb70f515d1f387300996cd0896b2833d48f58dc7d9",
+  "development_tape_sha256": "3f19126f514206af4dd6439707f9020df6086c56bceab68640f4292ab3991bfb",
+  "eligible_seconds": 3277,
+  "eligible_slot_seconds": 333,
+  "fold_starts": [
+    1800,
+    2700,
+    3600,
+    4500
+  ],
+  "forecasts": 170404,
+  "horizon_s": 5,
+  "max_abs_error_bp": 5.329070518200751e-15,
+  "methods_per_target": 26,
+  "milliseconds": {
+    "features": {
+      "at_or_over_budget": 0,
+      "maximum": 1.112833,
+      "mean": 0.48053567989014345,
+      "n": 3277,
+      "p50": 0.470334,
+      "p95": 0.5344672,
+      "p99": 0.6143498399999999
+    },
+    "model_family": {
+      "at_or_over_budget": 0,
+      "maximum": 36.271333,
+      "mean": 12.38102627586207,
+      "n": 3277,
+      "p50": 12.091708,
+      "p95": 13.526924399999999,
+      "p99": 17.38784807999992
+    },
+    "total": {
+      "at_or_over_budget": 0,
+      "maximum": 36.769583,
+      "mean": 12.861561955752213,
+      "n": 3277,
+      "p50": 12.562333,
+      "p95": 14.049966399999999,
+      "p99": 17.908776159999892
+    }
+  },
+  "packages": {
+    "httpx": "0.29.0",
+    "numpy": "2.6.0",
+    "pandas": "3.1.2",
+    "scikit-learn": "1.10.0",
+    "scipy": "1.18.1",
+    "threadpoolctl": "3.8.0",
+    "websockets": "17.4"
+  },
+  "platform": "Darwin",
+  "python": "3.12.9",
+  "scheduled_seconds": 3600,
+  "scope": "Development only. From a ready whole-second frame through all outputs, excluding feed processing, fitting, audit, routing and fills.",
+  "sign_differences": 0,
+  "signed_triggers": 0,
+  "slot_seconds": 360,
+  "targets": [
+    "consensus",
+    "coinbase"
+  ],
+  "tolerance_bp": 1e-08,
+  "trigger_mismatches": 0
+}

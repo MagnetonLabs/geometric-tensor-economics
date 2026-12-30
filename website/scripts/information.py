@@ -107,7 +107,12 @@ def read_quality(seals, simulated):
     for folder, names in (
         (
             quality_brief.DEV,
-            ("development", "development-clock", "development-measurement"),
+            (
+                "development",
+                "development-clock",
+                "development-measurement",
+                "development-bounds",
+            ),
         ),
         (quality_brief.PATHS, ("report", "deadlines")),
     ):

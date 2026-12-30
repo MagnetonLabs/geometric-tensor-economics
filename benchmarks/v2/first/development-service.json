@@ -1,0 +1,406 @@
+{
+  "bounds_sha256": "ecad11284708953944b4818812ec1362e190119cdabb1ae02a5c5f4319d79f3e",
+  "control": "A",
+  "extra": "prices_depth",
+  "gains_bp2": {
+    "all_in_range": {
+      "burst": {
+        "fallbacks_max": 60,
+        "fallbacks_min": 32,
+        "lower": 0.000604798969183089,
+        "positions": 3541,
+        "seconds": 60,
+        "upper": 0.03897344314561
+      },
+      "first_nonpositive": {
+        "every_completion_same_set": 8,
+        "some_completion": 7
+      },
+      "first_nonpositive_burst_s": {
+        "every_completion_same_set": 233,
+        "some_completion": 81
+      },
+      "n": 3272,
+      "scenarios": [
+        {
+          "arbitrary": {
+            "lower": 0.017987329282200586,
+            "upper": 0.02120658172561343
+          },
+          "fallbacks": 0,
+          "uniform_expectation": {
+            "lower": 0.017987329282200586,
+            "upper": 0.02120658172561343
+          },
+          "used": 3272
+        },
+        {
+          "arbitrary": {
+            "lower": 0.014105831526035069,
+            "upper": 0.025745591698587512
+          },
+          "fallbacks": 1,
+          "uniform_expectation": {
+            "lower": 0.017981831932175462,
+            "upper": 0.021200100496479687
+          },
+          "used": 3271
+        },
+        {
+          "arbitrary": {
+            "lower": -0.0399893461410313,
+            "upper": 0.07798769205262517
+          },
+          "fallbacks": 32,
+          "uniform_expectation": {
+            "lower": 0.01781141408139667,
+            "upper": 0.020999182393333593
+          },
+          "used": 3240
+        },
+        {
+          "arbitrary": {
+            "lower": -0.1506174731577503,
+            "upper": 0.18301869253734265
+          },
+          "fallbacks": 163,
+          "uniform_expectation": {
+            "lower": 0.017091261228105628,
+            "upper": 0.020150141376813008
+          },
+          "used": 3109
+        },
+        {
+          "arbitrary": {
+            "lower": -0.2280024705118822,
+            "upper": 0.24868236652456413
+          },
+          "fallbacks": 327,
+          "uniform_expectation": {
+            "lower": 0.01618969582398555,
+            "upper": 0.019087219798878837
+          },
+          "used": 2945
+        },
+        {
+          "arbitrary": {
+            "lower": -0.347102254997163,
+            "upper": 0.3662336890574162
+          },
+          "fallbacks": 1636,
+          "uniform_expectation": {
+            "lower": 0.008993664641100293,
+            "upper": 0.010603290862806715
+          },
+          "used": 1636
+        },
+        {
+          "arbitrary": {
+            "lower": 0.0,
+            "upper": 0.0
+          },
+          "fallbacks": 3272,
+          "uniform_expectation": {
+            "lower": 0.0,
+            "upper": 0.0
+          },
+          "used": 0
+        }
+      ],
+      "scheduled": 3600
+    },
+    "common": {
+      "burst": {
+        "fallbacks_max": 60,
+        "fallbacks_min": 21,
+        "lower": 0.008811044555458086,
+        "positions": 3541,
+        "seconds": 60,
+        "upper": 0.046236625339845336
+      },
+      "first_nonpositive": {
+        "every_completion_same_set": 10,
+        "some_completion": 10
+      },
+      "first_nonpositive_burst_s": {
+        "every_completion_same_set": 590,
+        "some_completion": 590
+      },
+      "n": 3073,
+      "scenarios": [
+        {
+          "arbitrary": {
+            "lower": 0.027319225220669038,
+            "upper": 0.02731922522066904
+          },
+          "fallbacks": 0,
+          "uniform_expectation": {
+            "lower": 0.027319225220669038,
+            "upper": 0.02731922522066904
+          },
+          "used": 3073
+        },
+        {
+          "arbitrary": {
+            "lower": 0.023186371117781445,
+            "upper": 0.03215217043107294
+          },
+          "fallbacks": 1,
+          "uniform_expectation": {
+            "lower": 0.027310335137616427,
+            "upper": 0.02731033513761643
+          },
+          "used": 3072
+        },
+        {
+          "arbitrary": {
+            "lower": -0.031613726757112895,
+            "upper": 0.08513924324207901
+          },
+          "fallbacks": 30,
+          "uniform_expectation": {
+            "lower": 0.027052522729090752,
+            "upper": 0.027052522729090756
+          },
+          "used": 3043
+        },
+        {
+          "arbitrary": {
+            "lower": -0.14451337532649322,
+            "upper": 0.1935198389983159
+          },
+          "fallbacks": 153,
+          "uniform_expectation": {
+            "lower": 0.02595904251361978,
+            "upper": 0.025959042513619784
+          },
+          "used": 2920
+        },
+        {
+          "arbitrary": {
+            "lower": -0.22543372526118943,
+            "upper": 0.2620027428705873
+          },
+          "fallbacks": 307,
+          "uniform_expectation": {
+            "lower": 0.024589969723517915,
+            "upper": 0.02458996972351792
+          },
+          "used": 2766
+        },
+        {
+          "arbitrary": {
+            "lower": -0.3549740082935197,
+            "upper": 0.382290957515057
+          },
+          "fallbacks": 1536,
+          "uniform_expectation": {
+            "lower": 0.013664057651860823,
+            "upper": 0.013664057651860824
+          },
+          "used": 1537
+        },
+        {
+          "arbitrary": {
+            "lower": 0.0,
+            "upper": 0.0
+          },
+          "fallbacks": 3073,
+          "uniform_expectation": {
+            "lower": 0.0,
+            "upper": 0.0
+          },
+          "used": 0
+        }
+      ],
+      "scheduled": 3600
+    }
+  },
+  "horizon_s": 5,
+  "planning_complete_paths": [
+    {
+      "active_blocks": 60,
+      "alpha": 0.05,
+      "block": 60,
+      "coverage": 0.8536111111111111,
+      "effect": 0.025925458557871997,
+      "effective_n": 1665.8306439991761,
+      "family": 1,
+      "full_blocks": 60,
+      "iid_variance": 2.1292016729559444,
+      "long_run_variance": 3.9277922786230444,
+      "mean": 0.02731922522066903,
+      "minimum_detectable_effect": 0.09253943486190276,
+      "n": 3073,
+      "planning_variance": 3.9277922786230444,
+      "power": 0.8,
+      "required_seconds": 45900,
+      "scheduled": 3600,
+      "status": "ok"
+    },
+    {
+      "active_blocks": 60,
+      "alpha": 0.05,
+      "block": 60,
+      "coverage": 0.8536111111111111,
+      "effect": 0.025925458557871997,
+      "effective_n": 1665.8306439991761,
+      "family": 5,
+      "full_blocks": 60,
+      "iid_variance": 2.1292016729559444,
+      "long_run_variance": 3.9277922786230444,
+      "mean": 0.02731922522066903,
+      "minimum_detectable_effect": 0.11288214234181708,
+      "n": 3073,
+      "planning_variance": 3.9277922786230444,
+      "power": 0.8,
+      "required_seconds": 68280,
+      "scheduled": 3600,
+      "status": "ok"
+    },
+    {
+      "active_blocks": 60,
+      "alpha": 0.05,
+      "block": 60,
+      "coverage": 0.8536111111111111,
+      "effect": 0.025925458557871997,
+      "effective_n": 1665.8306439991761,
+      "family": 23,
+      "full_blocks": 60,
+      "iid_variance": 2.1292016729559444,
+      "long_run_variance": 3.9277922786230444,
+      "mean": 0.02731922522066903,
+      "minimum_detectable_effect": 0.12905264329405075,
+      "n": 3073,
+      "planning_variance": 3.9277922786230444,
+      "power": 0.8,
+      "required_seconds": 89220,
+      "scheduled": 3600,
+      "status": "ok"
+    },
+    {
+      "active_blocks": 30,
+      "alpha": 0.05,
+      "block": 120,
+      "coverage": 0.8536111111111111,
+      "effect": 0.025925458557871997,
+      "effective_n": 1668.5717002581641,
+      "family": 1,
+      "full_blocks": 30,
+      "iid_variance": 2.1292016729559444,
+      "long_run_variance": 3.921339874085883,
+      "mean": 0.02731922522066903,
+      "minimum_detectable_effect": 0.09246339376148284,
+      "n": 3073,
+      "planning_variance": 3.921339874085883,
+      "power": 0.8,
+      "required_seconds": 45840,
+      "scheduled": 3600,
+      "status": "ok"
+    },
+    {
+      "active_blocks": 30,
+      "alpha": 0.05,
+      "block": 120,
+      "coverage": 0.8536111111111111,
+      "effect": 0.025925458557871997,
+      "effective_n": 1668.5717002581641,
+      "family": 5,
+      "full_blocks": 30,
+      "iid_variance": 2.1292016729559444,
+      "long_run_variance": 3.921339874085883,
+      "mean": 0.02731922522066903,
+      "minimum_detectable_effect": 0.11278938532061591,
+      "n": 3073,
+      "planning_variance": 3.921339874085883,
+      "power": 0.8,
+      "required_seconds": 68160,
+      "scheduled": 3600,
+      "status": "ok"
+    },
+    {
+      "active_blocks": 30,
+      "alpha": 0.05,
+      "block": 120,
+      "coverage": 0.8536111111111111,
+      "effect": 0.025925458557871997,
+      "effective_n": 1668.5717002581641,
+      "family": 23,
+      "full_blocks": 30,
+      "iid_variance": 2.1292016729559444,
+      "long_run_variance": 3.921339874085883,
+      "mean": 0.02731922522066903,
+      "minimum_detectable_effect": 0.12894659871940187,
+      "n": 3073,
+      "planning_variance": 3.921339874085883,
+      "power": 0.8,
+      "required_seconds": 89160,
+      "scheduled": 3600,
+      "status": "ok"
+    },
+    {
+      "active_blocks": 12,
+      "alpha": 0.05,
+      "block": 300,
+      "coverage": 0.8536111111111111,
+      "effect": 0.025925458557871997,
+      "effective_n": 1612.8958822563156,
+      "family": 1,
+      "full_blocks": 12,
+      "iid_variance": 2.1292016729559444,
+      "long_run_variance": 4.056701249581231,
+      "mean": 0.02731922522066903,
+      "minimum_detectable_effect": 0.09404573388952067,
+      "n": 3073,
+      "planning_variance": 4.056701249581231,
+      "power": 0.8,
+      "required_seconds": 47400,
+      "scheduled": 3600,
+      "status": "ok"
+    },
+    {
+      "active_blocks": 12,
+      "alpha": 0.05,
+      "block": 300,
+      "coverage": 0.8536111111111111,
+      "effect": 0.025925458557871997,
+      "effective_n": 1612.8958822563156,
+      "family": 5,
+      "full_blocks": 12,
+      "iid_variance": 2.1292016729559444,
+      "long_run_variance": 4.056701249581231,
+      "mean": 0.02731922522066903,
+      "minimum_detectable_effect": 0.1147195672353087,
+      "n": 3073,
+      "planning_variance": 4.056701249581231,
+      "power": 0.8,
+      "required_seconds": 70500,
+      "scheduled": 3600,
+      "status": "ok"
+    },
+    {
+      "active_blocks": 12,
+      "alpha": 0.05,
+      "block": 300,
+      "coverage": 0.8536111111111111,
+      "effect": 0.025925458557871997,
+      "effective_n": 1612.8958822563156,
+      "family": 23,
+      "full_blocks": 12,
+      "iid_variance": 2.1292016729559444,
+      "long_run_variance": 4.056701249581231,
+      "mean": 0.02731922522066903,
+      "minimum_detectable_effect": 0.13115328148570865,
+      "n": 3073,
+      "planning_variance": 4.056701249581231,
+      "power": 0.8,
+      "required_seconds": 92400,
+      "scheduled": 3600,
+      "status": "ok"
+    }
+  ],
+  "reference_a_mse_bp2": 2.5925458557871996,
+  "scope": "Post hoc development sensitivity. Hypothetical fallback to A. No observed service deadlines, inference or orders.",
+  "seal_sha256": "27d6c56c60ea6b2f8cddb84449778055af7d28537725bbf1b031b32226793fe2",
+  "target": "consensus"
+}

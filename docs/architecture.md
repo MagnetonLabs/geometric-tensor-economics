@@ -64,7 +64,7 @@ Missing cost is unknown, even for a public endpoint. An identical trade delivere
 
 The [same-trade control](delivery-deadlines.md) uses two paths on one host and checks timing independently of content. The [development selection check](information-quality.md#the-coinbase-paths-we-can-recover) restores a venue's own observable outcomes when a peer interruption removes the common label. Both checks feed the [public arithmetic verification](../experiments/quality_brief.py). Neither changes a feature, forecast or trading rule.
 
-The prospective comparison approximates availability by local receipt. A desk also needs the completion time of parsing, normalization and computation. A remote receiver supplies a second observation point. Its recording becomes an input to the desk only when the desk actually receives and processes it. The [next decision study](information-plan.md#next-study-after-both-windows) distinguishes primary production, dissemination, local readiness, a decision, order arrival and the later observation of an outcome.
+The [incremental replay](decision-time.md) checks row-by-row predictions and measures local computation once the final input frame is ready. The prospective comparison approximates availability by local receipt. A desk also needs the completion time of parsing, normalization and computation. A remote receiver supplies a second observation point. Its recording becomes an input to the desk only when the desk actually receives and processes it. The [next decision study](information-plan.md#next-study-after-both-windows) distinguishes primary production, dissemination, local readiness, a decision, order arrival and the later observation of an outcome.
 
 ## Boundaries for the next observation
 
