@@ -3,6 +3,8 @@ import {
   writeFileSync as write,
   copyFileSync as copy,
   mkdirSync as mkdir,
+  lstatSync,
+  rmSync,
 } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -49,6 +51,27 @@ if (
     "PDF changed from the alphaXiv release. Check the publication version before updating the site.",
   );
 write("public/pdf/geometric-tensor-economics.pdf", pdf);
+
+// A private draft and an artificial rehearsal must stay out of the export.
+// Only a separate publication record for two checked market reports opts in.
+const revisionPath = "/pdf/the-value-of-market-information.pdf";
+rmSync("public" + revisionPath, { force: true });
+let revision = { href: null, sha256: null };
+if (lstatSync("../paper/v2/publication.json", { throwIfNoEntry: false })) {
+  const record = JSON.parse(
+    execFileSync("python3", ["-m", "experiments.paper_release", "--check"], {
+      cwd: "..",
+      encoding: "utf8",
+    }),
+  );
+  const buffer = read("../paper/v2/main.pdf");
+  const hash = createHash("sha256").update(buffer).digest("hex");
+  if (hash !== record.pdf_sha256)
+    throw Error("The working paper changed during the build.");
+  write("public" + revisionPath, buffer, { flag: "wx" });
+  revision = { href: revisionPath, sha256: hash };
+}
+json("revision", revision);
 const abstract = text("../paper/main.tex")
   .split("\\begin{abstract}")[1]
   .split("\\end{abstract}")[0]

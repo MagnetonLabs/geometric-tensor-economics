@@ -11,7 +11,7 @@ BASE = Path("benchmarks/v2")
 RUNS = ("first", "second")
 sys.path.insert(0, str(ROOT))
 
-from experiments import public_check, v2_repeat, v2_report  # noqa: E402
+from experiments import public_check, quality_brief, v2_repeat, v2_report  # noqa: E402
 
 
 def present(run, name):
@@ -100,6 +100,30 @@ def read_study(run, seals):
     }
 
 
+def read_quality(seals, simulated):
+    """A missing optional measurement stays absent. Reject a changed seal."""
+    if simulated or "first" not in seals:
+        return None
+    for folder, names in (
+        (
+            quality_brief.DEV,
+            ("development", "development-clock", "development-measurement"),
+        ),
+        (quality_brief.PATHS, ("report", "deadlines")),
+    ):
+        for name in names:
+            path = ROOT / folder / (name + ".json")
+            if path.resolve() != path:
+                raise ValueError("Unexpected aggregate link")
+            try:
+                path.stat()
+            except FileNotFoundError:
+                return None
+    return quality_brief.brief(
+        ROOT, expected_seal_sha256=public_check._digest(seals["first"])
+    )
+
+
 def read_bundle():
     seals = {
         run: public_check._read(ROOT, BASE / run, "seal")
@@ -157,6 +181,7 @@ def read_bundle():
         }
     return {
         "synthetic": simulated,
+        "quality": read_quality(seals, simulated),
         "scheduled_each": design["scheduled_each"] if design else None,
         "studies": studies,
         "comparison": comparison,

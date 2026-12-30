@@ -60,6 +60,12 @@ A sequential test adds depth, then quote activity, then transactions and joint q
 
 Missing cost is unknown, even for a public endpoint. An identical trade delivered earlier can improve availability while adding no new trade ID. A source can predict dispersion yet leave the conditional mean unchanged. The [Lean examples](../lean/InformationValue.md) distinguish these questions.
 
+## Which clock is the observer using?
+
+The [same-trade control](delivery-deadlines.md) uses two paths on one host and checks timing independently of content. The [development selection check](information-quality.md#the-coinbase-paths-we-can-recover) restores a venue's own observable outcomes when a peer interruption removes the common label. Both checks feed the [public arithmetic verification](../experiments/quality_brief.py). Neither changes a feature, forecast or trading rule.
+
+The prospective comparison approximates availability by local receipt. A desk also needs the completion time of parsing, normalization and computation. A remote receiver supplies a second observation point. Its recording becomes an input to the desk only when the desk actually receives and processes it. The [next decision study](information-plan.md#next-study-after-both-windows) distinguishes primary production, dissemination, local readiness, a decision, order arrival and the later observation of an outcome.
+
 ## Boundaries for the next observation
 
 A second independent receiver would help separate venue timing from local network effects. A corporate-release study needs original publication and first usable receipt, amended versions, point-in-time expectations, constituents, adjustments and contemporaneous controls. The [industry experiment](../benchmarks/industries/README.md) uses daily portfolio returns. It does not supply any of these intraday clocks. Keep new source studies separate from the held-out BTC/USD campaign and leave the forecasting methods fixed until a new source earns further investigation.

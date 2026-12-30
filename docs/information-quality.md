@@ -74,6 +74,30 @@ Coinbase alone stayed observable throughout **every interrupted path** in this t
 
 The passage task records the first observed move of at least one log bp, no move by 30 seconds or loss of observation before resolution. An interruption competes with observing a threshold crossing. The resulting probabilities describe observed hits before a gap. They cannot identify passage times through unobserved intervals.
 
+### The Coinbase paths we can recover
+
+A post hoc [development check](../experiments/development_clock.py) preserved the 3,277 predictions and reconstructed the Coinbase midquote before masking it on future readings at the other two venues. Coinbase alone was usable at all 3,600 validation ticks. The 323 seconds without an eligible three-venue input still have no predictions. Every restored observation requires a valid Coinbase book at each second through the endpoint. No forecast crosses the end of the recording. All 26 original forecasts agree with the original common-path losses within $10^{-12}$ absolute or relative tolerance. We changed no model and made no selection using these additional outcomes.
+
+| Horizon | Paths | Count | Unchanged | Mean absolute move, log bp | Liquidity gain, bp² |
+|---|---|---:|---:|---:|---:|
+| 1 s | Common | 3,233 | 1,806 | 0.291 | +0.0044 |
+| | Peer interruption | 43 | 40 | 0.011 | −0.0240 |
+| | Combined | 3,276 | 1,846 | 0.287 | +0.0040 |
+| 5 s | Common | 3,073 | 368 | 1.126 | +0.0270 |
+| | Peer interruption | 199 | 89 | 0.376 | −0.0877 |
+| | Combined | 3,272 | 457 | 1.080 | +0.0200 |
+| 30 s | Common | 2,338 | 2 | 3.148 | −1.4330 |
+| | Peer interruption | 909 | 2 | 2.980 | −1.2444 |
+| | Combined | 3,247 | 4 | 3.101 | −1.3802 |
+
+Liquidity gain is A's mean squared error minus the error after adding liquidity variables. At five seconds the gain on the larger sample was about 26% smaller than on common paths. In the 199 excluded cases, 44.7% of moves were flat compared with 12.0% among retained cases. At thirty seconds only two additional paths were flat. The effects of filtering depend on the horizon. Overlapping paths share interruptions, so the counts cannot be treated as independent events.
+
+At five seconds the combined Coinbase MSE was 2.6156 bp² for prices and 2.5956 with liquidity. No change (2.5649) and the three-venue imbalance model (2.5037) both had smaller errors. The apparent benefit over A does not clear those alternatives.
+
+This sensitivity check concerns **the Coinbase target in development**. An observed five-second Coinbase change cannot recover a missing change in the three-venue median. All reported evaluation losses use the prespecified common filter. At decision time the interruption is still unknown. A trading simulation must attempt each eligible action even when a subsequent loss is unobservable.
+
+The [aggregate record](../benchmarks/v2/first/development-clock.json) gives both targets' passage bins using a volatility split at 0.127594 log bp. The passage threshold is one log bp. Among 1,639 low-variation and 1,638 high-variation input histories, 105 and 211 median changes respectively reached an absolute log bp by the next second. Unresolved counts were 239 and 161. Over the full 5,400 ticks we checked the Coinbase and Kraken books for bounded, recent origins before any inventory, depth or fill constraints. At 72 ticks we lacked both required bounds or a usable book, and at 265 ticks the largest possible separation exceeded 500 ms. The other 5,063 passed this clock screen. This is a necessary condition for the route simulation, not a count of opportunities.
+
 ## Redundancy and the support for interactions
 
 An instrument can move on two venues in the same direction without a shared information event. On 5,018 six-mark histories the contemporaneous associations were as follows. The pressure code combines signed changes in displayed queues and aggressive trades relative to depth. A single order can affect both components. Equality can reflect common neutral states. The correlations of the ternary pressure codes were 0.478, 0.467 and 0.439 in table order.
@@ -105,9 +129,9 @@ The [fitted support counts](../benchmarks/v2/first/development.json) at one and 
 
 The corresponding consensus had 2,471 flat paths at one second, 521 at five and 11 at thirty. These counts concern the forecast benchmark. The individual tables estimate venue-specific directional laws.
 
-For training row $t$, the geometry and tensor features use expanding counts from $s$ with $s+h<t$. Downstream fitting excludes the first 300 scheduled seconds. At second 300 at most 283 complete five-second paths can contribute across 54 contexts and 162 cells per table. This upper bound subtracts the 4,495 downstream targets from 4,778 paths before allowing for strict maturity. Early rows use sparser tables with more influential smoothing. Only subsequent predictions use the full frozen tables, so the feature distribution can shift between training and evaluation. Uneven flat rates and empty cells matter. In the [planted-signal controls](v2-synthetic.md), smoothing and centering could produce nonzero coordinates without a genuine interaction.
+For training row $t$, the geometry and tensor features use expanding counts from $s$ with $s+h<t$. Downstream fitting excludes the first 300 scheduled seconds. At second 300 the [training reconstruction](../benchmarks/v2/first/development-columns.json) found 278 complete five-second paths strictly mature across 54 combinations and 162 cells per table. The other five of the 283 earlier eligible decisions had outcomes at or after that cutoff. Early rows use sparser tables with more influential smoothing. Only subsequent predictions use the full frozen tables, so the feature distribution can shift between training and evaluation. Uneven flat rates and empty cells matter. In the [planted-signal controls](v2-synthetic.md), smoothing and centering could produce nonzero coordinates without a genuine interaction.
 
-A separate [delivery comparison](receipt-overlap.md) found a second risk. Of 30,000 HTTP row deliveries, 26,207 repeated previously delivered IDs. The 2,739 interior IDs observed over both HTTP and WebSocket agreed on price, size and maker side, even though 1,305 differed by one microsecond in their reported times. Under a three-second poll schedule the median first arrival over WebSocket was 3.985 seconds earlier. A duplicate record can be useful as a fallback while still describing just one trade.
+A separate [delivery comparison](receipt-overlap.md) found a second risk. Of 30,000 HTTP row deliveries, 26,207 repeated previously delivered IDs. The 2,739 interior IDs observed over both HTTP and WebSocket agreed on price, size and maker side, even though 1,305 differed by one microsecond in their reported times. Under a three-second poll schedule the median first arrival over WebSocket was 3.985 seconds earlier. The [delivery deadline check](delivery-deadlines.md) shows why both identity and local time matter. One second after the first matching copy, only 93 of the 2,739 pairs were available through both paths. Last-trade prices differed for 140.536 of 150 elapsed seconds. Their median absolute difference over time was 0.925 bp. These were past trades on one exchange. A second delivery can help detect an error or cover an outage while still describing just one trade.
 
 ## What changes between models?
 
@@ -124,6 +148,10 @@ The [four-cell experiment](../experiments/information-protocol.md) uses standard
 | Imbalance | Five-level imbalance at each venue | None | 3 |
 
 These counts exclude the intercept. They describe supplied columns before projection and duplicate removal. They do not measure effective degrees of freedom. Ridge differs from C in the price codes. The full procedure differs from D in those codes, the omission of price G and T, and extra book-shape information. D adds 54 columns to C while B adds 27 to A. This asymmetry makes the interaction sensitive to the variance cost of fitting the additional coefficients.
+
+Price codes matter. A and C can subtract a price symbol from its context to isolate the indicator that a venue is at or above the median. C can also subtract that symbol from the market context to isolate the sign of imbalance. The ordinary 81-column ridge omits the price symbol. A lone linear slope on a ternary code still cannot generally encode whether a change was flat. A performance gain from a nonlinear main effect would be compatible with no interaction between the two sources.
+
+For the final five-second median fit, projection left 85.75% of the standardized sum of squares in B's geometry block and 71.93% in its subsequent interaction block. D retained 75.31% and 76.04%. Full GTE retained 63.83% in its 27-column geometry block, including six Wasserstein distances, and 87.00% in its subsequent interaction block. All candidate added columns survived the sequential independence screen on these training rows. Early training encodings change as counts grow, unlike the frozen table at prediction time. Noise and changing counts can leave large residuals even when a feature is unhelpful.
 
 Let $L_i$ denote mean squared error of method $i$ on a common sample. For a given intervention, positive control-minus-candidate differences favor it. The data comparisons are $L_A-L_C$ and $L_B-L_D$. The representation comparisons are $L_A-L_B$ and $L_C-L_D$. The interaction $(L_C-L_D)-(L_A-L_B)=(L_B-L_D)-(L_A-L_C)$ measures how much more the representation helps with rich inputs. It can be positive when both representation gains are negative.
 
@@ -189,6 +217,12 @@ All six development means were negative. The data comparisons have much larger v
 The 1% reference is ordinary ridge for the full procedure, C for C minus D and A for the other four contrasts. The two data comparisons would detect approximately 0.08773 and 0.08942 bp² at the five-test cutoff. Joint attribution requires the stricter 23-test family. For data this implies about 5.30 and 5.51 **days per window** to detect 1% under similar conditions. The fixed study is too short for those small effects. With 4,999 resamples the Monte Carlo standard error near the first Holm cutoff of 0.05/23 is approximately 0.00066. Borderline decisions are unstable.
 
 These estimates address one comparison at a conservative cutoff. They assume comparable activity and dependence. The no-change MSE ranged from 1.7931 to 4.3802 across the four folds. Marginal residual intervals from development can therefore have different coverage at another time. Between the first and last folds A minus C moved from −0.3496 to +0.0084 bp², A minus B from −0.1210 to nearly zero, C minus D from −0.1757 to −0.0334 and ridge minus full from −0.2225 to about −0.0068. Pooling expanding fits combines changes in training precision with market variation, so the variance may transfer poorly to a frozen fit. A null result alone cannot establish equivalence or exclude smaller gains.
+
+## Recheck the measurements
+
+Run `python3 -m experiments.quality_brief` with Python 3.12 or later from the repository root. It uses the public development and overlap aggregates to check record links, counts, timing denominators and the weighted losses across disjoint groups. The [interactive view](https://geometric-tensor-economics.vercel.app/information/#measurement) reads the same summaries. These checks cannot recover the original measurements or validate timing against an independent observer.
+
+With the original private development recording and sealed runtime, use `uv run --locked python -m experiments.training_columns --run first --check` and `uv run --locked python -m experiments.development_clock --run first --check`. Each command rebuilds the relevant quantities without opening an evaluation recording. The [two-delivery guide](delivery-deadlines.md) covers the separate control and its independent recount.
 
 ## Methodological context
 

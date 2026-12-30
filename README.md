@@ -32,7 +32,7 @@ Run the [offline walkthrough](docs/offline-example.md) to generate artificial or
 * The [hourly follow-up](benchmarks/validation/README.md) reconciles seven trades at half of starting capital. Both sides together cost 70.007 bp of initial capital at 10 bp per side. The net loss was 0.629%. No change beat the fitted ridge forecasts on squared error.
 * In a [separate equity test](benchmarks/industries/README.md), a zero relative-return forecast also beat both ridge models across twelve industry portfolios. These portfolios have different economic risks.
 * The [ten-second snapshot check](benchmarks/books/README.md) found 783 gross-positive quotes among 1,714 eligible directed comparisons. None covered the assumed fees, adverse fills and rebalancing. Only 97 of 359 transitions met the forecast rules.
-* The [Coinbase delivery comparison](docs/receipt-overlap.md) matched 2,739 trade IDs on two paths. Additional deliveries are evidence about availability. Count each trade once.
+* The [Coinbase delivery comparison](docs/receipt-overlap.md) matched 2,739 trade IDs on two paths. Only 93 pairs arrived on both within a second of the first copy. Compare [delivery deadlines](docs/delivery-deadlines.md) and [which paths the quality rules excluded](docs/information-quality.md#the-coinbase-paths-we-can-recover).
 
 The [original model](lean/README.md), [directed comparisons](lean/V2.md), [information value](lean/InformationValue.md) and [effect of impossible states](lean/Support.md) have 83 audited declarations. Lean checks algebra and finite-law implications under explicit assumptions. It cannot verify the meaning of a market variable.
 
@@ -75,6 +75,7 @@ uv run python -m pytest -q
 uv run ruff check src tests experiments dashboard
 uv run --locked python -m experiments.v2_rehearsal
 uv run --locked python -m experiments.v2_repeat --design-only
+uv run --locked python -m experiments.quality_brief
 (cd lean && set -e -o pipefail && lake exe cache get && lake build && (for audit in *Audit.lean; do lake env lean "$audit" || exit 1; done) | python3 check_axioms.py)
 (cd paper && latexmk -g -pdf -interaction=nonstopmode -halt-on-error main.tex)
 ```

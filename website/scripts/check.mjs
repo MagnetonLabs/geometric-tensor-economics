@@ -9,6 +9,8 @@ const dump = process.env.SCREENSHOTS;
 const readJson = (path) =>
   JSON.parse(readFileSync(new URL(path, import.meta.url), "utf8"));
 const proofs = readJson("../generated/proofs.json");
+const revisionPath = "/pdf/the-value-of-market-information.pdf";
+const revision = readJson("../generated/revision.json");
 const bundle = JSON.parse(
   execFileSync("python3", ["scripts/information.py"], {
     cwd: new URL("../", import.meta.url),
@@ -36,6 +38,91 @@ function waitForSources(page, expected) {
     },
     expected.map((row) => row.id).sort(),
   );
+}
+async function checkMeasurement(page, width) {
+  await page
+    .locator('main a[href$="/blob/main/docs/information-quality.md"]')
+    .waitFor();
+  assert.equal(
+    await page.locator("#measurement").count(),
+    Number(Boolean(bundle.quality)),
+  );
+  if (!bundle.quality) return;
+  assert.equal(bundle.synthetic, false);
+  const q = bundle.quality;
+  const clock = page.getByRole("group", {
+    name: "Coinbase observation horizon",
+  });
+  const deadline = page.getByRole("group", {
+    name: "Time since first receipt",
+  });
+  await page.locator('main a[href="#measurement"]').click();
+  await page.locator("#measurement").scrollIntoViewIfNeeded();
+  if (dump) {
+    await page
+      .locator('section[aria-labelledby="measurement-title"]')
+      .screenshot({ path: dump + "/quality-" + width + ".png" });
+  }
+  for (const t of ["1", "30", "5"]) {
+    const button = clock.getByRole("button", {
+      name: t + " " + (t === "1" ? "second" : "seconds"),
+      exact: true,
+    });
+    await button.click();
+    const row = page.locator('[data-horizon-check="' + t + '"]');
+    await row.waitFor();
+    assert.equal(await button.getAttribute("aria-pressed"), "true");
+    for (const [group, v] of Object.entries(q.selection[t])) {
+      const actual = row.locator('[data-group="' + group + '"]');
+      assert.equal(
+        await actual.locator("strong").textContent(),
+        v.mean_abs_bp?.toFixed(3) ?? "—",
+      );
+      assert.ok(
+        (await actual.locator("small").textContent()).includes(
+          v.n.toLocaleString("en-US") + " paths",
+        ),
+      );
+      if (v.depth_gain_bp2 !== null)
+        assert.ok(
+          (await actual.locator("small").textContent()).includes(
+            (v.depth_gain_bp2 > 0 ? "+" : v.depth_gain_bp2 < 0 ? "−" : "") +
+              Math.abs(v.depth_gain_bp2).toFixed(4) +
+              " bp²",
+          ),
+        );
+    }
+  }
+  for (const [i, t] of ["0", "250", "1000", "5000", "30000"].entries()) {
+    const button = deadline.getByRole("button").nth(i);
+    await button.click();
+    const row = page.locator('[data-deadline-check="' + t + '"]');
+    await row.waitFor();
+    assert.equal(await button.getAttribute("aria-pressed"), "true");
+    for (const [key, counts] of Object.entries(q.delivery.cohorts)) {
+      const data = counts[t];
+      const actual = row.locator('[data-arrival="' + key + '"]');
+      assert.equal(
+        await actual.locator("strong").textContent(),
+        data.eligible
+          ? (100 * (data.both / data.eligible)).toFixed(1) + "%"
+          : "—",
+      );
+      assert.ok(
+        (await actual.locator("small").textContent()).includes(
+          data.both.toLocaleString("en-US") +
+            " of " +
+            data.eligible.toLocaleString("en-US") +
+            " IDs",
+        ),
+      );
+    }
+    assert.ok(
+      (await page.evaluate(() => document.documentElement.scrollWidth)) <=
+        width,
+    );
+  }
+  await deadline.getByRole("button", { name: "1 sec", exact: true }).click();
 }
 async function checkInformation(page, width) {
   const selector = page.getByRole("group", {
@@ -167,9 +254,12 @@ async function checkPeriod(page, width, period) {
   for (const suffix of [
     "/blob/main/docs/information-quality.md",
     aggregate,
-    "/blob/main/paper/v2/main.pdf",
+    ...(revision.href ? [revision.href] : []),
   ])
-    await page.locator('main a[href$="' + suffix + '"]').waitFor();
+    await page
+      .locator('main a[href$="' + suffix + '"]')
+      .first()
+      .waitFor();
   await page.getByText(study.report_sha256, { exact: false }).waitFor();
   if (period === "second")
     await page.getByText(/These descriptive checks/).waitFor();
@@ -244,6 +334,33 @@ try {
       .digest("hex"),
     "b3210e95e68187039f11df7d6cd214874a699f06fc33e31ea07cbf6ba69015b1",
   );
+  const hasRevision = existsSync(
+    new URL("../../paper/v2/publication.json", import.meta.url),
+  );
+  const published = await fetch(base + revisionPath);
+  if (hasRevision) {
+    assert.ok(!bundle.synthetic && bundle.comparison);
+    const record = JSON.parse(
+      execFileSync("python3", ["-m", "experiments.paper_release", "--check"], {
+        cwd: new URL("../../", import.meta.url),
+        encoding: "utf8",
+      }),
+    );
+    assert.deepEqual(revision, {
+      href: revisionPath,
+      sha256: record.pdf_sha256,
+    });
+    assert.equal(published.status, 200);
+    assert.equal(
+      createHash("sha256")
+        .update(Buffer.from(await published.arrayBuffer()))
+        .digest("hex"),
+      record.pdf_sha256,
+    );
+  } else {
+    assert.deepEqual(revision, { href: null, sha256: null });
+    assert.equal(published.status, 404);
+  }
   for (const width of widths) {
     const context = await browser.newContext({
       viewport: { width, height: 960 },
@@ -301,6 +418,10 @@ try {
           });
       }
 
+      if (route === "/" || route === "/information/") {
+        const links = page.locator('main a[href="' + revisionPath + '"]');
+        assert.equal((await links.count()) > 0, hasRevision);
+      }
       if (i === 0) {
         const slider = page.getByRole("slider");
         await slider.press("Home");
@@ -396,6 +517,7 @@ try {
           .getByRole("heading", { name: "leader_limit", exact: true })
           .waitFor();
       } else if (route === "/information/") {
+        await checkMeasurement(page, width);
         await checkInformation(page, width);
       } else if (route === "/sources/") {
         const search = page.getByRole("searchbox");

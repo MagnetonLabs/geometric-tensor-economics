@@ -2,6 +2,7 @@ import { ArrowRight, BookOpen, Download, ArrowUpRight } from "lucide-react";
 import Geometry from "../components/Geometry";
 import { site, alpha, meta, paperUrl, pdf, blogUrl } from "../lib/site";
 import study from "../generated/results.json";
+import revision from "../generated/revision.json";
 
 export const metadata = meta(
   site + " — YonedaAI Research",
@@ -15,7 +16,7 @@ const gain = study.diagnostics.delta_bp2;
 const titles = [
   [
     "01",
-    "The paper",
+    "The original paper",
     "Follow the argument from the cost of a shared bit to a market quote.",
     paperUrl,
   ],
@@ -37,6 +38,22 @@ const titles = [
     "Trace how observations become forecasts and how we account for costs.",
     "/engine/",
   ],
+  [
+    "05",
+    "The information study",
+    "Compare forecasts with and without order books, trades and delivery times.",
+    "/information/",
+  ],
+  ...(revision.href
+    ? [
+        [
+          "06",
+          "The Value of Market Information",
+          "Read the follow-up working paper with the two forecast periods, data quality checks and cost simulations (PDF).",
+          revision.href,
+        ],
+      ]
+    : []),
 ];
 export default function Home() {
   return (
@@ -60,7 +77,7 @@ export default function Home() {
           </p>
           <div className="actions">
             <a className="action" href={paperUrl}>
-              <BookOpen /> Read the paper
+              <BookOpen /> Read the original paper
             </a>
             <a className="action secondary" download href={pdf}>
               <Download /> Download PDF

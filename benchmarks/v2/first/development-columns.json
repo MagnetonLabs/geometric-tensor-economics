@@ -1,0 +1,869 @@
+{
+  "horizons": {
+    "1": [
+      {
+        "B": {
+          "base": 24,
+          "geometry": {
+            "columns": 21,
+            "kept": 21,
+            "nonconstant": 21,
+            "residual_share": 0.8267049876477327,
+            "retained_share": 0.8267049876477327
+          },
+          "interaction": {
+            "columns": 6,
+            "kept": 6,
+            "nonconstant": 6,
+            "residual_share": 0.6226477693610997,
+            "retained_share": 0.6226477693610997
+          }
+        },
+        "D": {
+          "base": 87,
+          "geometry": {
+            "columns": 42,
+            "kept": 42,
+            "nonconstant": 42,
+            "residual_share": 0.725262233895427,
+            "retained_share": 0.725262233895427
+          },
+          "interaction": {
+            "columns": 12,
+            "kept": 12,
+            "nonconstant": 12,
+            "residual_share": 0.6430368572126636,
+            "retained_share": 0.6430368572126636
+          }
+        },
+        "full": {
+          "base": 81,
+          "geometry": {
+            "columns": 27,
+            "kept": 27,
+            "nonconstant": 27,
+            "residual_share": 0.6249607130029408,
+            "retained_share": 0.6249607130029408
+          },
+          "interaction": {
+            "columns": 6,
+            "kept": 6,
+            "nonconstant": 6,
+            "residual_share": 0.753964827894133,
+            "retained_share": 0.753964827894133
+          }
+        },
+        "mature_before_first_row": 286,
+        "observations": 1445,
+        "training_end": 1800,
+        "warmup_end": 300
+      },
+      {
+        "B": {
+          "base": 24,
+          "geometry": {
+            "columns": 21,
+            "kept": 21,
+            "nonconstant": 21,
+            "residual_share": 0.8367800639736196,
+            "retained_share": 0.8367800639736196
+          },
+          "interaction": {
+            "columns": 6,
+            "kept": 6,
+            "nonconstant": 6,
+            "residual_share": 0.622330608598673,
+            "retained_share": 0.622330608598673
+          }
+        },
+        "D": {
+          "base": 87,
+          "geometry": {
+            "columns": 42,
+            "kept": 42,
+            "nonconstant": 42,
+            "residual_share": 0.7367366681656695,
+            "retained_share": 0.7367366681656695
+          },
+          "interaction": {
+            "columns": 12,
+            "kept": 12,
+            "nonconstant": 12,
+            "residual_share": 0.6675027409703495,
+            "retained_share": 0.6675027409703495
+          }
+        },
+        "full": {
+          "base": 81,
+          "geometry": {
+            "columns": 27,
+            "kept": 27,
+            "nonconstant": 27,
+            "residual_share": 0.6351316876333942,
+            "retained_share": 0.6351316876333942
+          },
+          "interaction": {
+            "columns": 6,
+            "kept": 6,
+            "nonconstant": 6,
+            "residual_share": 0.7873843807215201,
+            "retained_share": 0.7873843807215201
+          }
+        },
+        "mature_before_first_row": 286,
+        "observations": 2295,
+        "training_end": 2700,
+        "warmup_end": 300
+      },
+      {
+        "B": {
+          "base": 24,
+          "geometry": {
+            "columns": 21,
+            "kept": 21,
+            "nonconstant": 21,
+            "residual_share": 0.841766315462889,
+            "retained_share": 0.841766315462889
+          },
+          "interaction": {
+            "columns": 6,
+            "kept": 6,
+            "nonconstant": 6,
+            "residual_share": 0.6597855272753187,
+            "retained_share": 0.6597855272753187
+          }
+        },
+        "D": {
+          "base": 87,
+          "geometry": {
+            "columns": 42,
+            "kept": 42,
+            "nonconstant": 42,
+            "residual_share": 0.7400618416133719,
+            "retained_share": 0.7400618416133719
+          },
+          "interaction": {
+            "columns": 12,
+            "kept": 12,
+            "nonconstant": 12,
+            "residual_share": 0.7037047955451112,
+            "retained_share": 0.7037047955451112
+          }
+        },
+        "full": {
+          "base": 81,
+          "geometry": {
+            "columns": 27,
+            "kept": 27,
+            "nonconstant": 27,
+            "residual_share": 0.6361484832228612,
+            "retained_share": 0.6361484832228612
+          },
+          "interaction": {
+            "columns": 6,
+            "kept": 6,
+            "nonconstant": 6,
+            "residual_share": 0.8101712110232764,
+            "retained_share": 0.8101712110232764
+          }
+        },
+        "mature_before_first_row": 286,
+        "observations": 3121,
+        "training_end": 3600,
+        "warmup_end": 300
+      },
+      {
+        "B": {
+          "base": 24,
+          "geometry": {
+            "columns": 21,
+            "kept": 21,
+            "nonconstant": 21,
+            "residual_share": 0.8450797467558123,
+            "retained_share": 0.8450797467558123
+          },
+          "interaction": {
+            "columns": 6,
+            "kept": 6,
+            "nonconstant": 6,
+            "residual_share": 0.6629717705422064,
+            "retained_share": 0.6629717705422064
+          }
+        },
+        "D": {
+          "base": 87,
+          "geometry": {
+            "columns": 42,
+            "kept": 42,
+            "nonconstant": 42,
+            "residual_share": 0.7360680981920723,
+            "retained_share": 0.7360680981920723
+          },
+          "interaction": {
+            "columns": 12,
+            "kept": 12,
+            "nonconstant": 12,
+            "residual_share": 0.7150072094172963,
+            "retained_share": 0.7150072094172963
+          }
+        },
+        "full": {
+          "base": 81,
+          "geometry": {
+            "columns": 27,
+            "kept": 27,
+            "nonconstant": 27,
+            "residual_share": 0.632727245201933,
+            "retained_share": 0.632727245201933
+          },
+          "interaction": {
+            "columns": 6,
+            "kept": 6,
+            "nonconstant": 6,
+            "residual_share": 0.8217916059783896,
+            "retained_share": 0.8217916059783896
+          }
+        },
+        "mature_before_first_row": 286,
+        "observations": 3907,
+        "training_end": 4500,
+        "warmup_end": 300
+      },
+      {
+        "B": {
+          "base": 24,
+          "geometry": {
+            "columns": 21,
+            "kept": 21,
+            "nonconstant": 21,
+            "residual_share": 0.8480496382884135,
+            "retained_share": 0.8480496382884135
+          },
+          "interaction": {
+            "columns": 6,
+            "kept": 6,
+            "nonconstant": 6,
+            "residual_share": 0.6735576794433868,
+            "retained_share": 0.6735576794433868
+          }
+        },
+        "D": {
+          "base": 87,
+          "geometry": {
+            "columns": 42,
+            "kept": 42,
+            "nonconstant": 42,
+            "residual_share": 0.7366808488820589,
+            "retained_share": 0.7366808488820589
+          },
+          "interaction": {
+            "columns": 12,
+            "kept": 12,
+            "nonconstant": 12,
+            "residual_share": 0.728620604712026,
+            "retained_share": 0.728620604712026
+          }
+        },
+        "full": {
+          "base": 81,
+          "geometry": {
+            "columns": 27,
+            "kept": 27,
+            "nonconstant": 27,
+            "residual_share": 0.6309273243849468,
+            "retained_share": 0.6309273243849468
+          },
+          "interaction": {
+            "columns": 6,
+            "kept": 6,
+            "nonconstant": 6,
+            "residual_share": 0.8340894247515384,
+            "retained_share": 0.8340894247515384
+          }
+        },
+        "mature_before_first_row": 286,
+        "observations": 4679,
+        "training_end": 5400,
+        "warmup_end": 300
+      }
+    ],
+    "30": [
+      {
+        "B": {
+          "base": 24,
+          "geometry": {
+            "columns": 21,
+            "kept": 21,
+            "nonconstant": 21,
+            "residual_share": 0.9331386385167635,
+            "retained_share": 0.9331386385167635
+          },
+          "interaction": {
+            "columns": 6,
+            "kept": 6,
+            "nonconstant": 6,
+            "residual_share": 0.6005904943201217,
+            "retained_share": 0.6005904943201217
+          }
+        },
+        "D": {
+          "base": 87,
+          "geometry": {
+            "columns": 42,
+            "kept": 42,
+            "nonconstant": 42,
+            "residual_share": 0.8350643479224684,
+            "retained_share": 0.8350643479224684
+          },
+          "interaction": {
+            "columns": 12,
+            "kept": 12,
+            "nonconstant": 12,
+            "residual_share": 0.5734169265909748,
+            "retained_share": 0.5734169265909748
+          }
+        },
+        "full": {
+          "base": 81,
+          "geometry": {
+            "columns": 27,
+            "kept": 27,
+            "nonconstant": 27,
+            "residual_share": 0.7153859532803635,
+            "retained_share": 0.7153859532803635
+          },
+          "interaction": {
+            "columns": 6,
+            "kept": 6,
+            "nonconstant": 6,
+            "residual_share": 0.678063737976909,
+            "retained_share": 0.678063737976909
+          }
+        },
+        "mature_before_first_row": 228,
+        "observations": 1242,
+        "training_end": 1800,
+        "warmup_end": 300
+      },
+      {
+        "B": {
+          "base": 24,
+          "geometry": {
+            "columns": 21,
+            "kept": 21,
+            "nonconstant": 21,
+            "residual_share": 0.9417389566453959,
+            "retained_share": 0.9417389566453959
+          },
+          "interaction": {
+            "columns": 6,
+            "kept": 6,
+            "nonconstant": 6,
+            "residual_share": 0.6433319318560604,
+            "retained_share": 0.6433319318560604
+          }
+        },
+        "D": {
+          "base": 87,
+          "geometry": {
+            "columns": 42,
+            "kept": 42,
+            "nonconstant": 42,
+            "residual_share": 0.8499452717557353,
+            "retained_share": 0.8499452717557353
+          },
+          "interaction": {
+            "columns": 12,
+            "kept": 12,
+            "nonconstant": 12,
+            "residual_share": 0.633761106203861,
+            "retained_share": 0.633761106203861
+          }
+        },
+        "full": {
+          "base": 81,
+          "geometry": {
+            "columns": 27,
+            "kept": 27,
+            "nonconstant": 27,
+            "residual_share": 0.7262396580950528,
+            "retained_share": 0.7262396580950528
+          },
+          "interaction": {
+            "columns": 6,
+            "kept": 6,
+            "nonconstant": 6,
+            "residual_share": 0.7402892998541859,
+            "retained_share": 0.7402892998541859
+          }
+        },
+        "mature_before_first_row": 228,
+        "observations": 1910,
+        "training_end": 2700,
+        "warmup_end": 300
+      },
+      {
+        "B": {
+          "base": 24,
+          "geometry": {
+            "columns": 21,
+            "kept": 21,
+            "nonconstant": 21,
+            "residual_share": 0.9486852831885851,
+            "retained_share": 0.9486852831885851
+          },
+          "interaction": {
+            "columns": 6,
+            "kept": 6,
+            "nonconstant": 6,
+            "residual_share": 0.6787001678134931,
+            "retained_share": 0.6787001678134931
+          }
+        },
+        "D": {
+          "base": 87,
+          "geometry": {
+            "columns": 42,
+            "kept": 42,
+            "nonconstant": 42,
+            "residual_share": 0.862194220827836,
+            "retained_share": 0.862194220827836
+          },
+          "interaction": {
+            "columns": 12,
+            "kept": 12,
+            "nonconstant": 12,
+            "residual_share": 0.673674303190488,
+            "retained_share": 0.673674303190488
+          }
+        },
+        "full": {
+          "base": 81,
+          "geometry": {
+            "columns": 27,
+            "kept": 27,
+            "nonconstant": 27,
+            "residual_share": 0.7335817897697821,
+            "retained_share": 0.7335817897697821
+          },
+          "interaction": {
+            "columns": 6,
+            "kept": 6,
+            "nonconstant": 6,
+            "residual_share": 0.7705657297557084,
+            "retained_share": 0.7705657297557084
+          }
+        },
+        "mature_before_first_row": 228,
+        "observations": 2553,
+        "training_end": 3600,
+        "warmup_end": 300
+      },
+      {
+        "B": {
+          "base": 24,
+          "geometry": {
+            "columns": 21,
+            "kept": 21,
+            "nonconstant": 21,
+            "residual_share": 0.9472715679542449,
+            "retained_share": 0.9472715679542449
+          },
+          "interaction": {
+            "columns": 6,
+            "kept": 6,
+            "nonconstant": 6,
+            "residual_share": 0.6790926064769277,
+            "retained_share": 0.6790926064769277
+          }
+        },
+        "D": {
+          "base": 87,
+          "geometry": {
+            "columns": 42,
+            "kept": 42,
+            "nonconstant": 42,
+            "residual_share": 0.8611239762510761,
+            "retained_share": 0.8611239762510761
+          },
+          "interaction": {
+            "columns": 12,
+            "kept": 12,
+            "nonconstant": 12,
+            "residual_share": 0.6856718028655105,
+            "retained_share": 0.6856718028655105
+          }
+        },
+        "full": {
+          "base": 81,
+          "geometry": {
+            "columns": 27,
+            "kept": 27,
+            "nonconstant": 27,
+            "residual_share": 0.7330062646367946,
+            "retained_share": 0.7330062646367946
+          },
+          "interaction": {
+            "columns": 6,
+            "kept": 6,
+            "nonconstant": 6,
+            "residual_share": 0.7838255311440134,
+            "retained_share": 0.7838255311440134
+          }
+        },
+        "mature_before_first_row": 228,
+        "observations": 3081,
+        "training_end": 4500,
+        "warmup_end": 300
+      },
+      {
+        "B": {
+          "base": 24,
+          "geometry": {
+            "columns": 21,
+            "kept": 21,
+            "nonconstant": 21,
+            "residual_share": 0.9440192255720096,
+            "retained_share": 0.9440192255720096
+          },
+          "interaction": {
+            "columns": 6,
+            "kept": 6,
+            "nonconstant": 6,
+            "residual_share": 0.6980916252948691,
+            "retained_share": 0.6980916252948691
+          }
+        },
+        "D": {
+          "base": 87,
+          "geometry": {
+            "columns": 42,
+            "kept": 42,
+            "nonconstant": 42,
+            "residual_share": 0.8615142708037938,
+            "retained_share": 0.8615142708037938
+          },
+          "interaction": {
+            "columns": 12,
+            "kept": 12,
+            "nonconstant": 12,
+            "residual_share": 0.6999296784715437,
+            "retained_share": 0.6999296784715437
+          }
+        },
+        "full": {
+          "base": 81,
+          "geometry": {
+            "columns": 27,
+            "kept": 27,
+            "nonconstant": 27,
+            "residual_share": 0.7355086259707384,
+            "retained_share": 0.7355086259707384
+          },
+          "interaction": {
+            "columns": 6,
+            "kept": 6,
+            "nonconstant": 6,
+            "residual_share": 0.7887262604545374,
+            "retained_share": 0.7887262604545374
+          }
+        },
+        "mature_before_first_row": 228,
+        "observations": 3610,
+        "training_end": 5400,
+        "warmup_end": 300
+      }
+    ],
+    "5": [
+      {
+        "B": {
+          "base": 24,
+          "geometry": {
+            "columns": 21,
+            "kept": 21,
+            "nonconstant": 21,
+            "residual_share": 0.8813340707468174,
+            "retained_share": 0.8813340707468174
+          },
+          "interaction": {
+            "columns": 6,
+            "kept": 6,
+            "nonconstant": 6,
+            "residual_share": 0.6461351110456286,
+            "retained_share": 0.6461351110456286
+          }
+        },
+        "D": {
+          "base": 87,
+          "geometry": {
+            "columns": 42,
+            "kept": 42,
+            "nonconstant": 42,
+            "residual_share": 0.7517657267055654,
+            "retained_share": 0.7517657267055654
+          },
+          "interaction": {
+            "columns": 12,
+            "kept": 12,
+            "nonconstant": 12,
+            "residual_share": 0.6662691307896583,
+            "retained_share": 0.6662691307896583
+          }
+        },
+        "full": {
+          "base": 81,
+          "geometry": {
+            "columns": 27,
+            "kept": 27,
+            "nonconstant": 27,
+            "residual_share": 0.6363150272971895,
+            "retained_share": 0.6363150272971895
+          },
+          "interaction": {
+            "columns": 6,
+            "kept": 6,
+            "nonconstant": 6,
+            "residual_share": 0.7942324973487899,
+            "retained_share": 0.7942324973487899
+          }
+        },
+        "mature_before_first_row": 278,
+        "observations": 1417,
+        "training_end": 1800,
+        "warmup_end": 300
+      },
+      {
+        "B": {
+          "base": 24,
+          "geometry": {
+            "columns": 21,
+            "kept": 21,
+            "nonconstant": 21,
+            "residual_share": 0.8734494906186175,
+            "retained_share": 0.8734494906186175
+          },
+          "interaction": {
+            "columns": 6,
+            "kept": 6,
+            "nonconstant": 6,
+            "residual_share": 0.663925341138368,
+            "retained_share": 0.663925341138368
+          }
+        },
+        "D": {
+          "base": 87,
+          "geometry": {
+            "columns": 42,
+            "kept": 42,
+            "nonconstant": 42,
+            "residual_share": 0.7599727475075563,
+            "retained_share": 0.7599727475075563
+          },
+          "interaction": {
+            "columns": 12,
+            "kept": 12,
+            "nonconstant": 12,
+            "residual_share": 0.7060139733412545,
+            "retained_share": 0.7060139733412545
+          }
+        },
+        "full": {
+          "base": 81,
+          "geometry": {
+            "columns": 27,
+            "kept": 27,
+            "nonconstant": 27,
+            "residual_share": 0.6464662148018249,
+            "retained_share": 0.6464662148018249
+          },
+          "interaction": {
+            "columns": 6,
+            "kept": 6,
+            "nonconstant": 6,
+            "residual_share": 0.8330205541267157,
+            "retained_share": 0.8330205541267157
+          }
+        },
+        "mature_before_first_row": 278,
+        "observations": 2239,
+        "training_end": 2700,
+        "warmup_end": 300
+      },
+      {
+        "B": {
+          "base": 24,
+          "geometry": {
+            "columns": 21,
+            "kept": 21,
+            "nonconstant": 21,
+            "residual_share": 0.866510434841761,
+            "retained_share": 0.866510434841761
+          },
+          "interaction": {
+            "columns": 6,
+            "kept": 6,
+            "nonconstant": 6,
+            "residual_share": 0.7040752935131411,
+            "retained_share": 0.7040752935131411
+          }
+        },
+        "D": {
+          "base": 87,
+          "geometry": {
+            "columns": 42,
+            "kept": 42,
+            "nonconstant": 42,
+            "residual_share": 0.7615476413296551,
+            "retained_share": 0.7615476413296551
+          },
+          "interaction": {
+            "columns": 12,
+            "kept": 12,
+            "nonconstant": 12,
+            "residual_share": 0.7412379223472715,
+            "retained_share": 0.7412379223472715
+          }
+        },
+        "full": {
+          "base": 81,
+          "geometry": {
+            "columns": 27,
+            "kept": 27,
+            "nonconstant": 27,
+            "residual_share": 0.6453881732390913,
+            "retained_share": 0.6453881732390913
+          },
+          "interaction": {
+            "columns": 6,
+            "kept": 6,
+            "nonconstant": 6,
+            "residual_share": 0.8569074607975845,
+            "retained_share": 0.8569074607975845
+          }
+        },
+        "mature_before_first_row": 278,
+        "observations": 3032,
+        "training_end": 3600,
+        "warmup_end": 300
+      },
+      {
+        "B": {
+          "base": 24,
+          "geometry": {
+            "columns": 21,
+            "kept": 21,
+            "nonconstant": 21,
+            "residual_share": 0.8611996278404063,
+            "retained_share": 0.8611996278404063
+          },
+          "interaction": {
+            "columns": 6,
+            "kept": 6,
+            "nonconstant": 6,
+            "residual_share": 0.7096540783401722,
+            "retained_share": 0.7096540783401722
+          }
+        },
+        "D": {
+          "base": 87,
+          "geometry": {
+            "columns": 42,
+            "kept": 42,
+            "nonconstant": 42,
+            "residual_share": 0.7550018441354615,
+            "retained_share": 0.7550018441354615
+          },
+          "interaction": {
+            "columns": 12,
+            "kept": 12,
+            "nonconstant": 12,
+            "residual_share": 0.7500451990153554,
+            "retained_share": 0.7500451990153554
+          }
+        },
+        "full": {
+          "base": 81,
+          "geometry": {
+            "columns": 27,
+            "kept": 27,
+            "nonconstant": 27,
+            "residual_share": 0.6403092379180642,
+            "retained_share": 0.6403092379180642
+          },
+          "interaction": {
+            "columns": 6,
+            "kept": 6,
+            "nonconstant": 6,
+            "residual_share": 0.8636544557918777,
+            "retained_share": 0.8636544557918777
+          }
+        },
+        "mature_before_first_row": 278,
+        "observations": 3768,
+        "training_end": 4500,
+        "warmup_end": 300
+      },
+      {
+        "B": {
+          "base": 24,
+          "geometry": {
+            "columns": 21,
+            "kept": 21,
+            "nonconstant": 21,
+            "residual_share": 0.8574828686393418,
+            "retained_share": 0.8574828686393418
+          },
+          "interaction": {
+            "columns": 6,
+            "kept": 6,
+            "nonconstant": 6,
+            "residual_share": 0.7193192915652946,
+            "retained_share": 0.7193192915652946
+          }
+        },
+        "D": {
+          "base": 87,
+          "geometry": {
+            "columns": 42,
+            "kept": 42,
+            "nonconstant": 42,
+            "residual_share": 0.7530546955190758,
+            "retained_share": 0.7530546955190758
+          },
+          "interaction": {
+            "columns": 12,
+            "kept": 12,
+            "nonconstant": 12,
+            "residual_share": 0.7604150181696941,
+            "retained_share": 0.7604150181696941
+          }
+        },
+        "full": {
+          "base": 81,
+          "geometry": {
+            "columns": 27,
+            "kept": 27,
+            "nonconstant": 27,
+            "residual_share": 0.6383484232929407,
+            "retained_share": 0.6383484232929407
+          },
+          "interaction": {
+            "columns": 6,
+            "kept": 6,
+            "nonconstant": 6,
+            "residual_share": 0.8699917045455148,
+            "retained_share": 0.8699917045455148
+          }
+        },
+        "mature_before_first_row": 278,
+        "observations": 4495,
+        "training_end": 5400,
+        "warmup_end": 300
+      }
+    ]
+  },
+  "run": "first",
+  "schema": 1,
+  "scope": "Development only. Consensus training rows. Fractions of standardized block sum of squares.",
+  "seal_sha256": "27d6c56c60ea6b2f8cddb84449778055af7d28537725bbf1b031b32226793fe2"
+}

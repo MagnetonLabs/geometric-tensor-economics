@@ -16,6 +16,8 @@ jobs:
       - name: Check the methods and both seals
         if: ${{ hashFiles('benchmarks/v2/second/design.json') != '' }}
         run: uv run --locked python -m experiments.v2_repeat --design-only
+      - name: Reconcile development and delivery measurements
+        run: uv run --locked python -m experiments.quality_brief
       - name: Verify each available campaign and the joint report
         run: |
           set -euo pipefail
@@ -26,6 +28,10 @@ jobs:
           done
           if test -f benchmarks/v2/comparison.json; then
             uv run --locked python -m experiments.v2_repeat | cmp - benchmarks/v2/comparison.json
+          fi
+          if test -d paper/v2; then
+            uv run --locked python -m experiments.manuscript --check
+            uv run --locked python -m experiments.paper_release --check
           fi
       - name: Replay the original panel when available
         if: ${{ hashFiles('data/pilot/bars.csv') != '' }}
@@ -50,19 +56,22 @@ jobs:
       - run: lake build
       - name: Check theorem dependencies
         run: |
-          lake env lean Audit.lean > audit.txt
-          lake env lean RotationAudit.lean >> audit.txt
-          lake env lean DirectedAudit.lean >> audit.txt
-          lake env lean InformationValueAudit.lean >> audit.txt
-          lake env lean SupportAudit.lean >> audit.txt
+          set -euo pipefail
+          for module in Audit RotationAudit DirectedAudit InformationValueAudit SupportAudit; do
+            lake env lean "$module.lean" || exit 1
+          done | tee audit.txt | python3 check_axioms.py
           cat audit.txt
-          python3 check_axioms.py < audit.txt
   paper:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get update && sudo apt-get install -y latexmk texlive-latex-extra texlive-fonts-recommended lmodern texlive-pictures
       - run: |
-          cd paper
-          latexmk -g -pdf -interaction=nonstopmode -halt-on-error main.tex
-          if grep -E 'undefined references|undefined citations|Overfull' main.log; then exit 1; fi
+          set -euo pipefail
+          build_paper() (
+            cd "$1"
+            latexmk -g -pdf -interaction=nonstopmode -halt-on-error main.tex
+            if grep -E 'undefined references|undefined citations|Overfull' main.log; then exit 1; fi
+          )
+          build_paper paper
+          if test -d paper/v2; then build_paper paper/v2; fi

@@ -28,6 +28,8 @@ The checks cover the PDF hash, bibliography, cross-references, heading and envir
 
 The static build and browser checks verify both seals against the [repeat commitment](../experiments/v2-repeat.md) when both are present. For each available report, they run `python3 -m experiments.public_check --run first` or the equivalent for `second` and project selected fields from the matching snapshot. A failed check stops the build. With both reports present, `experiments.v2_repeat.compare` must also pass against the displayed SHA-256 digests. The comparison keeps the two periods’ tests separate.
 
+The follow-up working paper is a separate download. Drafts are excluded. A `paper/v2/publication.json` enables the link only when `python3 -m experiments.paper_release --check` at the repository root verifies the saved PDF, TeX, bibliography and comparison digests and regenerates matching tables from both market reports. Verify before recompiling, since TeX can change PDF metadata. The file record checks identity, without authenticating authorship or proving the PDF was computed from those sources. The browser suite compares the downloaded bytes at both PDF addresses and requires a 404 for an unreleased revision.
+
 Use the same revision and public aggregates when testing a deployed site. These checks cover design and aggregate consistency. They cannot independently replay the measurements. They require no credentials or raw observations.
 
 Only serve the contents of the generated **out** directory. Keep trailing slashes, resolve directory indexes and use 404.html for missing pages. Never publish the repository root or local monitoring services.
